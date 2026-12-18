@@ -2,7 +2,7 @@
 """gg2_v4l150_1m: Greengenes2 2022.10 16S V4 ASVs of length 150.
 
 Input: dataset/genomic_survey/gg2_strings.txt and gg2_ids.txt, written by
-    python3 -I scripts/c1_extract.py gg2 --out dataset/genomic_survey --seed 1
+    python3 -I scripts/data/extract_genomic.py gg2 --out dataset/genomic_survey --seed 1
 (2022.10.seqs.fna.gz; upper-case; sequences with any non-ACGT character dropped; exact
 duplicates removed; shuffled with seed 1). Only sequences of length exactly 150 are kept
 (the largest length class, 8,337,254 distinct; mixing the 90/100/150 bp trims lowers the

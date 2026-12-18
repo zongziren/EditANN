@@ -24,7 +24,7 @@ python3 dataset/proteingym/prepare.py --cap 5000 --n-heldout 2000 --seed 1
 #   -> strings.txt, record_ids.txt (<DMS_id>:<mutant>), heldout_strings.txt, heldout_record_ids.txt, prepare.json
 python3 dataset/proteingym/embed.py --in dataset/proteingym/strings.txt --out dataset/proteingym/vectors.fvecs --procs 4 --threads 8
 python3 dataset/proteingym/embed.py --in dataset/proteingym/heldout_strings.txt --out dataset/proteingym/heldout_vectors.fvecs --procs 4 --threads 8
-scripts/prepare_queries.sh proteingym
+scripts/data/prepare_queries.sh proteingym
 ```
 
 Embedding: `biohub/esm2_t12_35M_UR50D` (MIT; formerly `facebook/esm2_t12_35M_UR50D`), revision 6fbf070e65b0b7291e7bbcd451118c216cff79d8, mean

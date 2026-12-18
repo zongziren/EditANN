@@ -34,7 +34,11 @@ exp/                      C++17 implementation (CMake project)
                           make_test_dataset, pgvector_bench, diagnostics
   third_party/            hnswlib (vendored), ACORN patch and pgvector setup notes
 dataset/                  per-dataset preparation scripts, READMEs and manifests (no data files)
-scripts/                  data preparation, experiment job scripts (phase6_*), reports, paper tables
+scripts/
+  common/                 config.sh (per-dataset settings), run_job.sh (job runner), build_at_commit.sh
+  data/                   dataset construction, embeddings, queries and ground truth, index build
+  run/                    experiment job scripts, one per experiment of the paper
+  report/                 reports, paper tables and figures (they only read result files)
 ```
 
 ## Requirements
@@ -54,7 +58,7 @@ cmake --build exp/build -j
 ```
 
 Add `-DEDITANN_ACORN_DIR=<patched ACORN tree>` to enable the ACORN baselines and
-`-DEDITANN_PG_DIR=<PostgreSQL prefix>` to build the pgvector client. `scripts/build_at_commit.sh [commit]`
+`-DEDITANN_PG_DIR=<PostgreSQL prefix>` to build the pgvector client. `scripts/common/build_at_commit.sh [commit]`
 builds a given commit into `exp/build_commits/<sha>/` (with both options when the dependencies are
 found) and runs the tests; the experiment scripts use it so that every result can be traced to a commit.
 
@@ -90,55 +94,66 @@ code points) and a query file whose lines are `<string> <f1> ... <fD>`; see `dat
 
 `dataset/README.md` describes the eight datasets (two system logs, two protein collections, two DNA
 collections and two controls whose strings are unrelated to the vectors), how to download and build
-each of them, and how `scripts/prepare_queries.sh` generates the queries and the ground truth.
+each of them, and how `scripts/data/prepare_queries.sh` generates the queries and the ground truth.
 
 ## Reproducing the experiments
 
-All settings of the paper are in `scripts/phase6_cfg.sh` (dataset keys `ssh bgl proteingym uniprot oas
-gg2 sift gist`). The job scripts write one shell job per measurement and run it through
-`scripts/run_job.sh` (log in `result/jobs/`); set `RUN_JOB_DRYRUN=1` to only write the jobs and submit
-them with your own scheduler. In the paper, timing jobs ran one at a time with one query thread on a NUMA
-node used by nothing else (`PIN_TIMING="numactl --cpunodebind=0 --membind=0"`), and builds on the other
-node. The arguments `<commit> <prefix>` are the commit to build (e.g. `HEAD`) and a job-name prefix.
+All settings of the paper are in `scripts/common/config.sh` (dataset keys `ssh bgl proteingym uniprot
+oas gg2 sift gist`). The job scripts in `scripts/run/` write one shell job per measurement and run it
+through `scripts/common/run_job.sh` (job file and log in `result/jobs/`); set `RUN_JOB_DRYRUN=1` to
+only write the jobs and submit them with your own scheduler. In the paper, timing jobs ran one at a
+time with one query thread on a NUMA node used by nothing else
+(`PIN_TIMING="numactl --cpunodebind=0 --membind=0"`), and builds on the other node. Every job script
+takes `<commit> <prefix> <key> [stage]`: the commit to build (e.g. `HEAD`), a job-name prefix, the
+dataset key and, where the script has several stages, the stage; the header of each script lists its
+stages, grids and outputs.
+
+| paper | job script(s) | results | report |
+|---|---|---|---|
+| 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/acorn.py`, `report/pgvector.py` |
+| 5.3 edit operations, tau | `run/query_variation.sh` | `result/edit_ops/`, `result/tau/`, `result/fq_size/` | `report/query_variation.py` |
+| 5.3 result size k | `run/k.sh` | `result/k/` | `report/k.py` |
+| 5.4 query-time breakdown | `run/main.sh` (stage `ead`) | `result/main/` | `report/breakdown.py` |
+| 5.5 build time and index size | `run/build_cost.sh` | `result/build_cost/` | `report/build_cost.py` |
+| 5.6 ablations, parameter sweep | `run/ablation.sh`, `run/sweep.sh` | `result/ablation/`, `result/sweep/` | `report/ablation.py`, `report/sweep.py` |
+| all tables and figures | | `result/reports/` | `report/paper_tables.py` -> `result/paper/` |
 
 ```bash
-K=ssh                                                  # one dataset key
-scripts/prepare_queries.sh $K                          # queries and ground truth
-scripts/build_index.sh $K                              # EditANN index of the final configuration
+K=ssh                                                    # one dataset key
+scripts/data/prepare_queries.sh $K                       # queries and ground truth
+scripts/data/build_index.sh $K                           # EditANN index of the final configuration
 
-# Section 5.2, main comparison (result/phase6/p2/)
-for part in ea ead pf mh cgk; do scripts/phase6_p2_jobs.sh HEAD p2 $K $part; done
-scripts/phase6_p2_jobs.sh HEAD p2 $K pfx               # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
-GAMMAS="12 80 256" scripts/phase6_acorn.sh HEAD ac $K build   # 256 was built on ssh, bgl, gg2, gist
-scripts/phase6_acorn.sh HEAD ac $K time; scripts/phase6_acorn.sh HEAD ac $K test
-scripts/phase6_pg_setup.sh                             # pgvector: build PostgreSQL + pgvector, create a cluster
-scripts/phase6_pg.sh start 48GB; scripts/phase6_pg.sh import $K; scripts/phase6_pg.sh stop
-scripts/phase6_pg_jobs.sh HEAD pg $K val; scripts/phase6_pg_jobs.sh HEAD pg $K test
+# 5.2 main comparison
+for st in ea ead pf mh cgk; do scripts/run/main.sh HEAD main $K $st; done
+scripts/run/main.sh HEAD main $K pfx                     # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
+GAMMAS="12 80 256" scripts/run/acorn.sh HEAD acorn $K build   # 256 was built on ssh, bgl, gg2, gist
+scripts/run/acorn.sh HEAD acorn $K time; scripts/run/acorn.sh HEAD acorn $K test
+scripts/run/pgvector_setup.sh                            # build PostgreSQL + pgvector, create a cluster
+scripts/run/pgvector.sh start 48GB; scripts/run/pgvector.sh import $K; scripts/run/pgvector.sh stop
+scripts/run/pgvector_jobs.sh HEAD pg $K val; scripts/run/pgvector_jobs.sh HEAD pg $K test
 
-# Section 5.3 (ssh, uniprot, oas, sift for tau and edit operations; every dataset for k)
-scripts/phase6_s53_jobs.sh HEAD s53 $K fq; scripts/phase6_s53_jobs.sh HEAD s53 $K op; scripts/phase6_s53_jobs.sh HEAD s53 $K tau
-XBUD=50000,100000 scripts/phase6_s53_jobs.sh HEAD s53 sift op   # (and tau) larger budgets on SIFT
-scripts/phase6_k_jobs.sh HEAD k $K gt; scripts/phase6_k_jobs.sh HEAD k $K time
+# 5.3 (edit operations and tau: ssh, uniprot, oas, sift; k: every dataset)
+for st in fq op tau; do scripts/run/query_variation.sh HEAD qv $K $st; done
+XBUD=50000,100000 scripts/run/query_variation.sh HEAD qv sift op   # (and tau) larger budgets on SIFT
+scripts/run/k.sh HEAD k $K gt; scripts/run/k.sh HEAD k $K time
 
-# Sections 5.4 to 5.6 (the breakdown uses the 'ead' part above)
-scripts/phase6_s55_jobs.sh HEAD s55 $K                 # build time and index size of every method
-scripts/phase6_s56_jobs.sh HEAD s56 $K build; scripts/phase6_s56_jobs.sh HEAD s56 $K time; scripts/phase6_s56_jobs.sh HEAD s56 $K layout
-scripts/phase6_sweep_jobs.sh HEAD sw $K build; scripts/phase6_sweep_jobs.sh HEAD sw $K time
+# 5.5 and 5.6 (ablations and sweep: ssh, uniprot, oas, sift)
+scripts/run/build_cost.sh HEAD cost $K                   # build time and index size of every method
+for st in build time layout; do scripts/run/ablation.sh HEAD abl $K $st; done
+scripts/run/sweep.sh HEAD sweep $K build; scripts/run/sweep.sh HEAD sweep $K time
 ```
 
-The ablation and sweep scripts run on `ssh uniprot oas sift`; the header of every job script lists
-its stages, grids and outputs. Each benchmark CSV comes with a `.build.txt` manifest (parameters,
-build statistics, binary and commit) and a per-query file in `pq/`.
-
-Reports and paper tables (they only read the result files):
+Each benchmark CSV comes with a `.build.txt` manifest (parameters, build statistics, binary and commit)
+and a per-query file in `pq/`. The reports read these files and write to `result/reports/`; the
+paper tables and figures are built from the reports:
 
 ```bash
-python3 scripts/phase6_p2_report.py            # main figure and speed-up summary
-python3 scripts/phase6_acorn_report.py; python3 scripts/phase6_pg_report.py
-python3 scripts/phase6_s53_report.py --mode op; python3 scripts/phase6_s53_report.py --mode tau --out result/phase6/s3/tau
-python3 scripts/phase6_k_report.py; python3 scripts/phase6_s54_report.py; python3 scripts/phase6_s55_report.py
-python3 scripts/phase6_s56_report.py; python3 scripts/phase6_sweep_report.py
-PYTHONPATH=scripts python3 scripts/paper_tables.py   # LaTeX tables, figures and facts.md in result/paper/
+python3 scripts/report/main.py                 # main figure and speed-up summary
+python3 scripts/report/acorn.py; python3 scripts/report/pgvector.py
+python3 scripts/report/query_variation.py --mode op; python3 scripts/report/query_variation.py --mode tau
+python3 scripts/report/k.py; python3 scripts/report/breakdown.py; python3 scripts/report/build_cost.py
+python3 scripts/report/ablation.py; python3 scripts/report/sweep.py
+python3 scripts/report/paper_tables.py         # LaTeX tables, figures and facts.md in result/paper/
 ```
 
 ## Correctness checks

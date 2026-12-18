@@ -14,14 +14,14 @@ Loghub is freely available for research or academic work; cite the Loghub paper.
 mkdir -p dataset/loghub_ssh/raw
 curl -L -A research-data-client/1.0 -o dataset/loghub_ssh/raw/SSH.tar.gz \
   "https://zenodo.org/records/8196385/files/SSH.tar.gz?download=1"     # zenodo.org rejects curl's default user agent
-python3 scripts/logdata.py messages --kind ssh --raw dataset/loghub_ssh/raw/SSH.tar.gz --out dataset/loghub_ssh
-python3 scripts/logdata.py sample --work dataset/loghub_ssh/_work --out dataset/loghub_ssh_dn600k \
+python3 scripts/data/logdata.py messages --kind ssh --raw dataset/loghub_ssh/raw/SSH.tar.gz --out dataset/loghub_ssh
+python3 scripts/data/logdata.py sample --work dataset/loghub_ssh/_work --out dataset/loghub_ssh_dn600k \
   --n 600000 --n-heldout 2000 --seed 1 --window 2 --dedupe
 for p in "" heldout_; do
-  python3 scripts/embed_texts.py --in dataset/loghub_ssh_dn600k/${p}context.txt \
+  python3 scripts/data/embed_texts.py --in dataset/loghub_ssh_dn600k/${p}context.txt \
     --out dataset/loghub_ssh_dn600k/${p}vectors.fvecs --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --procs 4 --threads 8
 done
-scripts/prepare_queries.sh ssh
+scripts/data/prepare_queries.sh ssh
 ```
 
 Embedding: `sentence-transformers/all-MiniLM-L6-v2` (Apache-2.0), revision above, mean pooling,

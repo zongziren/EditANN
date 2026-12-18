@@ -16,9 +16,9 @@ for r in 0 1 2 3; do python3 -I $D/download_par.py $W/uniparc_ecoli $r 4 & done;
 python3 -I $D/extract.py $W/uniparc_ecoli $W/uniparc_full --text v2 --dedup-text --min-len 100 --max-genes 2600
 python3 $D/prepare.py --pool $W/uniparc_full --out $D --n 999016 --n-heldout 4000
 #   the paper used n = min(1,000,000, available - 4000) = 999,016
-python3 scripts/embed_texts.py --in $D/context.txt --out $D/vectors.fvecs --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --procs 4 --threads 8
-python3 scripts/embed_texts.py --in $D/heldout_context.txt --out $D/heldout_vectors.fvecs --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --procs 2 --threads 8
-scripts/prepare_queries.sh uniprot
+python3 scripts/data/embed_texts.py --in $D/context.txt --out $D/vectors.fvecs --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --procs 4 --threads 8
+python3 scripts/data/embed_texts.py --in $D/heldout_context.txt --out $D/heldout_vectors.fvecs --revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41 --procs 2 --threads 8
+scripts/data/prepare_queries.sh uniprot
 ```
 
 Details: for each gene of the shuffled list, all UniParc entries matching

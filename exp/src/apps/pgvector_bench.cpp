@@ -26,7 +26,7 @@
 // filter and exact sort, ties by id as in the ground truth; method pgvector_exact, budget "-"); its
 // answers must equal the ground truth.
 // PostgreSQL text cannot hold U+0000 (and libpq parameters are NUL-terminated), so U+0000 is stored and
-// sent as U+E000 (scripts/phase6_pg_copy.py does the same for the table). The run stops if U+E000
+// sent as U+E000 (scripts/run/pgvector_copy.py does the same for the table). The run stops if U+E000
 // occurs in a dataset string or a query, so the mapping is one-to-one and every edit distance is unchanged.
 
 #include <libpq-fe.h>

@@ -2,7 +2,7 @@
 """oas_turner_1m: database / held-out split of OAS Turner_2021 heavy chains.
 
 Input: dataset/genomic_survey/oas_turner_strings.txt and oas_turner_ids.txt, written by
-    python3 -I scripts/c1_extract.py oas --study Turner_2021 --name oas_turner --out dataset/genomic_survey --seed 1
+    python3 -I scripts/data/extract_genomic.py oas --study Turner_2021 --name oas_turner --out dataset/genomic_survey --seed 1
 (productive rows, field sequence_alignment, upper-case, sequences with any non-ACGT character
 dropped, exact duplicates removed, shuffled with seed 1).
 Output: the first --n (1,000,000) shuffled distinct sequences are the database (strings.txt,

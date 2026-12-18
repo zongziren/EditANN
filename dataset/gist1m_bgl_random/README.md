@@ -11,9 +11,9 @@ in `../loghub_bgl_dn1m/README.md` (`dataset/loghub_bgl/_work/messages.txt`, all 
 ```bash
 mkdir -p dataset/gist && curl -sSL ftp://ftp.irisa.fr/local/texmex/corpus/gist.tar.gz | tar -xz -C dataset/gist
 mv dataset/gist/gist/gist_base.fvecs dataset/gist/vectors.fvecs
-python3 scripts/repair_strings.py --vectors dataset/gist/vectors.fvecs --pool dataset/loghub_bgl/_work/messages.txt \
+python3 scripts/data/repair_strings.py --vectors dataset/gist/vectors.fvecs --pool dataset/loghub_bgl/_work/messages.txt \
   --out dataset/gist1m_bgl_random --mode random --seed 1 --n-heldout 2000
-scripts/prepare_queries.sh gist
+scripts/data/prepare_queries.sh gist
 ```
 
 `vectors.fvecs` in the dataset directory is a symbolic link to the GIST1M file. Query classes:

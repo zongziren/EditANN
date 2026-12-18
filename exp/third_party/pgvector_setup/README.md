@@ -26,18 +26,18 @@ No other change; the distance is computed on characters (multibyte-aware), as in
 
 ## Build and cluster
 
-`scripts/phase6_pg_setup.sh` downloads, patches, configures (`--without-readline --without-icu`),
+`scripts/run/pgvector_setup.sh` downloads, patches, configures (`--without-readline --without-icu`),
 builds and installs into `~/opt/pg18`, installs fuzzystrmatch and pg_prewarm, builds pgvector against it,
 and runs `initdb` (UTF8, locale C) for `~/opt/pgdata18`.
 
-`scripts/phase6_pg.sh` starts/stops the server (socket only, port 55432) and imports a dataset
-(`scripts/phase6_pg_copy.py` streams `id, s, v` rows to COPY; HNSW index with pgvector defaults m=16,
+`scripts/run/pgvector.sh` starts/stops the server (socket only, port 55432) and imports a dataset
+(`scripts/run/pgvector_copy.py` streams `id, s, v` rows to COPY; HNSW index with pgvector defaults m=16,
 ef_construction=64, `vector_cosine_ops` or `vector_l2_ops` as the dataset's metric).
 
 ## Query client
 
 `exp/src/apps/pgvector_bench.cpp` (built when CMake gets `-DEDITANN_PG_DIR=~/opt/pg18`;
-`scripts/build_at_commit.sh` passes it when the installation exists): one libpq connection, one
+`scripts/common/build_at_commit.sh` passes it when the installation exists): one libpq connection, one
 prepared statement
 
     WITH c AS MATERIALIZED (SELECT id, v <op> $1::vector AS d FROM t
@@ -52,7 +52,7 @@ over `hnsw.ef_search` x `hnsw.max_scan_tuples`. Returned ids are checked with th
 ## U+0000 in strings
 
 PostgreSQL `text` cannot hold U+0000, and libpq parameters end at the first NUL byte. Two BGL strings
-and 21 BGL queries contain U+0000 (no other dataset does). `scripts/phase6_pg_copy.py` writes U+0000 as
+and 21 BGL queries contain U+0000 (no other dataset does). `scripts/run/pgvector_copy.py` writes U+0000 as
 U+E000 and `pgvector_bench` sends query strings with the same mapping; both stop if U+E000 already occurs
 in a string, so the mapping is one-to-one and every edit distance is unchanged. Answers are still checked
 against the original dataset strings.

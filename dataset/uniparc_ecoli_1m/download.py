@@ -2,7 +2,7 @@
 # Gene list: primary gene names of the reviewed E. coli K-12 proteome (organism_id 83333),
 # shuffled with seed 1; genes are downloaded in that order until --target distinct sequences.
 # Output: <out>/genes.txt (order used), <out>/uniparc_<gene>.tsv.gz per gene, progress on stdout.
-# Usage: python3 -I uniparc_download.py <outdir> [--target 1300000]
+# Usage: python3 -I download.py <outdir> [--target 1300000]
 import gzip, os, random, sys, time, urllib.parse, urllib.request
 out = sys.argv[1]
 target = int(sys.argv[sys.argv.index("--target") + 1]) if "--target" in sys.argv else 1300000

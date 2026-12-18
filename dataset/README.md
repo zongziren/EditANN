@@ -4,7 +4,7 @@ Data files are not part of the repository. This directory holds, for each of the
 the paper, the scripts and manifests needed to rebuild it. Every command below runs from the
 repository root.
 
-| key (`scripts/phase6_cfg.sh`) | directory | objects | string | vector | metric |
+| key (`scripts/common/config.sh`) | directory | objects | string | vector | metric |
 |---|---|---|---|---|---|
 | `ssh` | `loghub_ssh_dn600k` | 600,000 OpenSSH log lines | log message | MiniLM embedding of the surrounding messages | cosine |
 | `bgl` | `loghub_bgl_dn1m` | 1,000,000 BlueGene/L log lines | log message | MiniLM embedding of the surrounding messages | cosine |
@@ -35,20 +35,20 @@ Splits: `val` (parameter selection of the baselines) and `test` (all reported nu
 1. **Raw data, strings and vectors**: follow the README in the dataset's directory (one per dataset).
    The log datasets and the SIFT/GIST pairings share the Loghub preprocessing described in
    `loghub_ssh_dn600k/README.md` and `loghub_bgl_dn1m/README.md`.
-2. **Queries and ground truth**: `scripts/prepare_queries.sh <key>`. It generates the val/test queries
+2. **Queries and ground truth**: `scripts/data/prepare_queries.sh <key>`. It generates the val/test queries
    of both query classes with fixed seeds, the re-embedded noise queries (ProteinGym, OAS, GG2), the
    edit-operation query sets (SSH, UniParc, OAS, SIFT), and the ground truth for every tau used in the
    paper. Running it on the same strings and vectors reproduces the paper's query files byte for byte.
-3. **Index**: `scripts/build_index.sh <key>` builds the EditANN index with the final configuration.
+3. **Index**: `scripts/data/build_index.sh <key>` builds the EditANN index with the final configuration.
 
 ## Python environments
 
-- `scripts/embed_texts.py` (MiniLM) and `dataset/proteingym/embed.py` (ESM-2): Python 3.10+, `torch`
+- `scripts/data/embed_texts.py` (MiniLM) and `dataset/proteingym/embed.py` (ESM-2): Python 3.10+, `torch`
   (CPU is enough), `sentence-transformers`, `transformers`, `numpy`. The paper used torch 2.15.0+cpu,
   sentence-transformers 6.3.0 and transformers 5.24.1.
 - `dataset/oas_turner_1m/embed.py` and `dataset/gg2_v4l150_1m/embed.py` (DNABERT-2): a separate
   environment with `transformers==4.46.3`, `torch` (CPU) and `einops`; pass its interpreter as
-  `EMBED_PYTHON` to `scripts/prepare_queries.sh` so that the noise queries are re-embedded with it.
+  `EMBED_PYTHON` to `scripts/data/prepare_queries.sh` so that the noise queries are re-embedded with it.
 - Every embedding run writes a `.json` next to its `.fvecs` with the model, its revision, pooling and
   software versions; the manifests of the paper's runs are kept in the dataset directories.
 

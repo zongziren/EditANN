@@ -2,8 +2,8 @@
 """UniParc E. coli gene-family variants -> EditANN dataset (strings = protein sequences,
 vectors = sentence embedding of the record's annotation text; weakly correlated with the string).
 
-Input: the per-gene UniParc downloads (result/phase5/d/uniparc_download.py) reduced by
-result/phase5/d/uniparc_extract.py to <pool>_strings.txt (distinct sequences, shuffled with seed 1)
+Input: the per-gene UniParc downloads (download.py, download_par.py) reduced by
+extract.py to <pool>_strings.txt (distinct sequences, shuffled with seed 1)
 and <pool>_meta.tsv (upi, gene_family, text), same line order.
 Steps (deterministic):
   1. keep records with --min-len <= |s| (so no object is short for the chosen T, ell);
@@ -11,7 +11,7 @@ Steps (deterministic):
      database), the next --n records are the database.
 Output (in --out): strings.txt, context.txt (embedding text), record_ids.txt ("<upi>:<gene>"),
 heldout_strings.txt, heldout_context.txt, heldout_record_ids.txt, prepare.json.
-Vectors: scripts/embed_texts.py --in context.txt --out vectors.fvecs (and heldout_*).
+Vectors: scripts/data/embed_texts.py --in context.txt --out vectors.fvecs (and heldout_*).
 Usage: prepare.py --pool dataset/uniprot_survey/uniparc_full --out DIR --n 1000000
                   [--n-heldout 4000] [--min-len 100]
 """

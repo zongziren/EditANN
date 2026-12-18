@@ -1,7 +1,7 @@
 # Parallel continuation of download.py: worker r of P downloads the genes with
 # index i % P == r among the first --max-genes of genes.txt (same order, same query, same files;
 # existing files are skipped). Stops early if <outdir>/STOP exists.
-# Usage: python3 -I uniparc_download_par.py <outdir> <r> <P> [--max-genes 2600]
+# Usage: python3 -I download_par.py <outdir> <r> <P> [--max-genes 2600]
 import os, sys, time, urllib.parse, urllib.request
 out, r, P = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 max_genes = int(sys.argv[sys.argv.index("--max-genes") + 1]) if "--max-genes" in sys.argv else 2600

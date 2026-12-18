@@ -30,7 +30,7 @@ struct GraphParams {
     uint32_t R = 16;
     float alpha = 1.2f;
     bool certificates = false;  // store delta_uv = ED(s_u, s_v) on every physical edge
-    // EditANN-LN (phase 4 E, flag --nav local; off = the paper's rule): the navigation
+    // EditANN-LN (optional variant, flag --nav local; off = the paper's rule): the navigation
     // candidates of u in group g are u's approximate nav_k nearest neighbors inside V_g
     // (exact by brute force when |V_g| < nav_exact_limit, else an in-group HNSW) instead
     // of N_v(u) ∩ V_g. alpha pruning, the cap R, symmetrization, the backbone, the portal,

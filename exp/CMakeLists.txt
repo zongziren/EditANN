@@ -58,7 +58,7 @@ foreach(app editann_bench generate_groundtruth make_test_dataset editann_tests d
   target_link_libraries(${app} PRIVATE editann)
 endforeach()
 
-# Optional pgvector baseline client: libpq of a PostgreSQL installation (scripts/phase6_pg_setup.sh).
+# Optional pgvector baseline client: libpq of a PostgreSQL installation (scripts/run/pgvector_setup.sh).
 set(EDITANN_PG_DIR "" CACHE PATH "PostgreSQL installation prefix (with include/libpq-fe.h and lib/libpq.so)")
 if(EDITANN_PG_DIR)
   find_library(EDITANN_PQ_LIB pq PATHS ${EDITANN_PG_DIR}/lib NO_DEFAULT_PATH REQUIRED)

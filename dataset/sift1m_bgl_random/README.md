@@ -11,9 +11,9 @@ in `../loghub_bgl_dn1m/README.md` (`dataset/loghub_bgl/_work/messages.txt`, all 
 ```bash
 mkdir -p dataset/sift && curl -sSL ftp://ftp.irisa.fr/local/texmex/corpus/sift.tar.gz | tar -xz -C dataset/sift
 mv dataset/sift/sift/sift_base.fvecs dataset/sift/vectors.fvecs
-python3 scripts/repair_strings.py --vectors dataset/sift/vectors.fvecs --pool dataset/loghub_bgl/_work/messages.txt \
+python3 scripts/data/repair_strings.py --vectors dataset/sift/vectors.fvecs --pool dataset/loghub_bgl/_work/messages.txt \
   --out dataset/sift1m_bgl_random --mode random --seed 1 --n-heldout 2000
-scripts/prepare_queries.sh sift
+scripts/data/prepare_queries.sh sift
 ```
 
 `vectors.fvecs` in the dataset directory is a symbolic link to the SIFT1M file. Query classes:

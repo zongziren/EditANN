@@ -12,7 +12,7 @@ ImportError, so bert_layers.py falls back to its plain PyTorch attention (the co
 authors provide for this case; numerically the same attention). The remote code needs
 transformers 4.x (it fails under transformers 5: missing pad_token_id, meta-device init);
 run it in a separate environment with transformers 4.46.3 and a CPU build of torch:
-    <env>/bin/python scripts/embed_dnabert2.py --in strings.txt --out vectors.fvecs
+    <env>/bin/python scripts/data/embed_dnabert2.py --in strings.txt --out vectors.fvecs
 Batches are formed from length-sorted sequences with a token budget; work is split over
 --procs processes with --threads torch threads each. Output keeps the input order.
 Writes OUT and OUT.json.

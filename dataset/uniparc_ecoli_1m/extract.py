@@ -5,7 +5,7 @@
 # organisms. --text v2: first 3 protein names; first 5 organisms; first 12 gene names / locus tags
 # (short enough for the 128-token encoder limit).
 # --dedup-text: keep only the first record of every distinct text (no two objects share a vector).
-# Usage: python3 -I uniparc_extract.py <download_dir> <out_prefix> [--max-genes N] [--seed 1]
+# Usage: python3 -I extract.py <download_dir> <out_prefix> [--max-genes N] [--seed 1]
 #                                       [--text v1|v2] [--dedup-text] [--min-len 0]
 import gzip, os, random, sys
 d, out = sys.argv[1], sys.argv[2]
