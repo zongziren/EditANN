@@ -1,0 +1,18 @@
+{
+ "input": "dataset/proteingym/strings.txt",
+ "output": "dataset/proteingym/vectors.fvecs",
+ "model": "biohub/esm2_t12_35M_UR50D",
+ "revision": "6fbf070e65b0b7291e7bbcd451118c216cff79d8",
+ "pooling": "mean of last hidden layer over residue tokens (BOS/EOS/padding excluded)",
+ "normalize": true,
+ "max_residues": 1022,
+ "truncated_sequences": 27142,
+ "tokens_per_batch": 8192,
+ "procs": 4,
+ "threads": 8,
+ "texts": 533882,
+ "dim": 480,
+ "seconds": 20076.5,
+ "torch": "2.15.0+cpu",
+ "transformers": "5.24.1"
+}

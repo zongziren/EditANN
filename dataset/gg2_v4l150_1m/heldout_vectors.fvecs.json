@@ -1,0 +1,18 @@
+{
+ "input": "dataset/gg2_v4l150_1m/heldout_strings.txt",
+ "output": "dataset/gg2_v4l150_1m/heldout_vectors.fvecs",
+ "model": "zhihan1996/DNABERT-2-117M",
+ "revision": "7bce263b15377fc15361f52cfab88f8b586abda0",
+ "attention": "plain PyTorch path (Triton kernel stubbed out, CPU)",
+ "pooling": "mean of last hidden layer over sequence tokens ([CLS]/[SEP]/padding excluded)",
+ "normalize": true,
+ "tokens_per_batch": 4096,
+ "procs": 4,
+ "threads": 8,
+ "texts": 2000,
+ "dim": 768,
+ "seconds": 16.0,
+ "seq_per_s": 125.35,
+ "torch": "2.15.0+cpu",
+ "transformers": "4.46.3"
+}

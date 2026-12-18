@@ -1,0 +1,18 @@
+{
+ "input": "dataset/uniparc_ecoli_1m/heldout_context.txt",
+ "output": "dataset/uniparc_ecoli_1m/heldout_vectors.fvecs",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+ "pooling": "mean (model config)",
+ "normalize": true,
+ "max_seq_length": 128,
+ "batch": 256,
+ "procs": 2,
+ "threads": 8,
+ "texts": 4000,
+ "distinct": 4000,
+ "dim": 384,
+ "seconds": 19.1,
+ "torch": "2.15.0+cpu",
+ "sentence_transformers": "6.3.0"
+}
