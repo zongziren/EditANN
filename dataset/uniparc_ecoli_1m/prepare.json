@@ -1,0 +1,16 @@
+{
+ "pool": "dataset/uniparc_work/uniparc_full",
+ "pool_records": 1003016,
+ "kept_min_len": 1003016,
+ "min_len": 100,
+ "database": 999016,
+ "heldout": 4000,
+ "families_in_database": 2430,
+ "largest_family": 6336,
+ "length": {
+  "min": 100,
+  "p50": 353,
+  "p99": 1246,
+  "max": 7116
+ }
+}

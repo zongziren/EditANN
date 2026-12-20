@@ -1,0 +1,14 @@
+{
+ "source_distinct": 1570447,
+ "n": 1000000,
+ "n_heldout": 2000,
+ "len_min": 154,
+ "len_p50": 369,
+ "len_max": 436,
+ "alphabet": [
+  "A",
+  "C",
+  "G",
+  "T"
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "vectors": "dataset/gist/vectors.fvecs",
+ "pool": "dataset/loghub_bgl/_work/messages.txt",
+ "mode": "random",
+ "seed": 1,
+ "n": 1000000,
+ "dim": 960,
+ "n_heldout": 2000
+}

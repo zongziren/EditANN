@@ -1,0 +1,45 @@
+"""Recall-QPS curves shared by the reports (reads CSV files only).
+
+Every method is a set of (recall, QPS) configuration points. Its curve is the Pareto frontier (higher
+recall, higher QPS), and QPS(r) interpolates log(QPS) linearly in recall between consecutive frontier
+points. A method reaches r if its best recall is at least r; below its lowest frontier recall, QPS(r) is
+the QPS of that lowest point.
+"""
+import csv
+import math
+import os
+
+# Timing results read by the reports: result/nonempty (QPS over the queries with nonempty F_Q, as in the
+# paper; written by scripts/report/nonempty.py) or, with EDITANN_RESULTS=result, QPS over all queries.
+RESULTS = os.environ.get("EDITANN_RESULTS", "result/nonempty")
+
+
+def read_rows(path):
+    with open(path) as f:
+        return list(csv.DictReader(f))
+
+
+def frontier(pts):
+    """Pareto frontier of (recall, qps) points, sorted by recall."""
+    pts = sorted(pts, key=lambda p: (-p[0], -p[1]))
+    out, best = [], -1.0
+    for r, q in pts:
+        if q > best:
+            out.append((r, q))
+            best = q
+    return sorted(out)
+
+
+def qps_at(fr, r):
+    """fr: frontier sorted by recall. None if r is not reached."""
+    if not fr or fr[-1][0] < r - 1e-12:
+        return None
+    if r <= fr[0][0]:
+        return fr[0][1]
+    for (r0, q0), (r1, q1) in zip(fr, fr[1:]):
+        if r0 <= r <= r1:
+            if r1 == r0:
+                return max(q0, q1)
+            w = (r - r0) / (r1 - r0)
+            return math.exp((1 - w) * math.log(q0) + w * math.log(q1))
+    return fr[-1][1]

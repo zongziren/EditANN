@@ -1,0 +1,887 @@
+{
+ "rows_total": 2465767,
+ "distinct_sequences": 2340014,
+ "assays": 217,
+ "cap": 5000,
+ "seed": 1,
+ "selected": 535882,
+ "database": 533882,
+ "heldout": 2000,
+ "alphabet": "ACDEFGHIKLMNPQRSTVWY",
+ "length": {
+  "min": 37,
+  "p50": 352,
+  "p99": 3033,
+  "max": 3423
+ },
+ "per_assay": {
+  "A0A140D2T1_ZIKV_Sourisseau_2019": {
+   "distinct": 9576,
+   "selected": 5000
+  },
+  "A0A192B1T2_9HIV1_Haddox_2018": {
+   "distinct": 12577,
+   "selected": 5000
+  },
+  "A0A1I9GEU1_NEIME_Kennouche_2019": {
+   "distinct": 922,
+   "selected": 922
+  },
+  "A0A247D711_LISMN_Stadelmann_2021": {
+   "distinct": 1653,
+   "selected": 1653
+  },
+  "A0A2Z5U3Z0_9INFA_Doud_2016": {
+   "distinct": 10715,
+   "selected": 5000
+  },
+  "A0A2Z5U3Z0_9INFA_Wu_2014": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "A4D664_9INFA_Soh_2019": {
+   "distinct": 14421,
+   "selected": 5000
+  },
+  "A4GRB6_PSEAI_Chen_2020": {
+   "distinct": 5004,
+   "selected": 5000
+  },
+  "A4_HUMAN_Seuma_2022": {
+   "distinct": 14811,
+   "selected": 5000
+  },
+  "AACC1_PSEAI_Dandage_2018": {
+   "distinct": 1801,
+   "selected": 1801
+  },
+  "ACE2_HUMAN_Chan_2020": {
+   "distinct": 2223,
+   "selected": 2223
+  },
+  "ADRB2_HUMAN_Jones_2020": {
+   "distinct": 7800,
+   "selected": 5000
+  },
+  "AICDA_HUMAN_Gajula_2014_3cycles": {
+   "distinct": 209,
+   "selected": 209
+  },
+  "AMFR_HUMAN_Tsuboyama_2023_4G3O": {
+   "distinct": 2972,
+   "selected": 2972
+  },
+  "AMIE_PSEAE_Wrenbeck_2017": {
+   "distinct": 6227,
+   "selected": 5000
+  },
+  "ANCSZ_Hobbs_2022": {
+   "distinct": 4670,
+   "selected": 4670
+  },
+  "ARGR_ECOLI_Tsuboyama_2023_1AOY": {
+   "distinct": 1287,
+   "selected": 1287
+  },
+  "B2L11_HUMAN_Dutta_2010_binding-Mcl-1": {
+   "distinct": 170,
+   "selected": 170
+  },
+  "BBC1_YEAST_Tsuboyama_2023_1TG0": {
+   "distinct": 2069,
+   "selected": 2069
+  },
+  "BCHB_CHLTE_Tsuboyama_2023_2KRU": {
+   "distinct": 1572,
+   "selected": 1572
+  },
+  "BLAT_ECOLX_Deng_2012": {
+   "distinct": 4996,
+   "selected": 4996
+  },
+  "BLAT_ECOLX_Firnberg_2014": {
+   "distinct": 1,
+   "selected": 1
+  },
+  "BLAT_ECOLX_Jacquier_2013": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "BLAT_ECOLX_Stiffler_2015": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "BRCA1_HUMAN_Findlay_2018": {
+   "distinct": 1837,
+   "selected": 1837
+  },
+  "BRCA2_HUMAN_Erwood_2022_HEK293T": {
+   "distinct": 265,
+   "selected": 265
+  },
+  "C6KNH7_9INFA_Lee_2018": {
+   "distinct": 10754,
+   "selected": 5000
+  },
+  "CALM1_HUMAN_Weile_2017": {
+   "distinct": 1813,
+   "selected": 1813
+  },
+  "CAPSD_AAV2S_Sinai_2021": {
+   "distinct": 42328,
+   "selected": 5000
+  },
+  "CAR11_HUMAN_Meitlis_2020_gof": {
+   "distinct": 2374,
+   "selected": 2374
+  },
+  "CAR11_HUMAN_Meitlis_2020_lof": {
+   "distinct": 41,
+   "selected": 41
+  },
+  "CAS9_STRP1_Spencer_2017_positive": {
+   "distinct": 8117,
+   "selected": 5000
+  },
+  "CASP3_HUMAN_Roychowdhury_2020": {
+   "distinct": 1567,
+   "selected": 1567
+  },
+  "CASP7_HUMAN_Roychowdhury_2020": {
+   "distinct": 1680,
+   "selected": 1680
+  },
+  "CATR_CHLRE_Tsuboyama_2023_2AMI": {
+   "distinct": 1903,
+   "selected": 1903
+  },
+  "CBPA2_HUMAN_Tsuboyama_2023_1O6X": {
+   "distinct": 2068,
+   "selected": 2068
+  },
+  "CBS_HUMAN_Sun_2020": {
+   "distinct": 7217,
+   "selected": 5000
+  },
+  "CBX4_HUMAN_Tsuboyama_2023_2K28": {
+   "distinct": 2282,
+   "selected": 2282
+  },
+  "CCDB_ECOLI_Adkar_2012": {
+   "distinct": 1176,
+   "selected": 1176
+  },
+  "CCDB_ECOLI_Tripathi_2016": {
+   "distinct": 514,
+   "selected": 514
+  },
+  "CCR5_HUMAN_Gill_2023": {
+   "distinct": 6137,
+   "selected": 5000
+  },
+  "CD19_HUMAN_Klesmith_2019_FMC_singles": {
+   "distinct": 3761,
+   "selected": 3761
+  },
+  "CP2C9_HUMAN_Amorosi_2021_abundance": {
+   "distinct": 6370,
+   "selected": 5000
+  },
+  "CP2C9_HUMAN_Amorosi_2021_activity": {
+   "distinct": 1721,
+   "selected": 1721
+  },
+  "CSN4_MOUSE_Tsuboyama_2023_1UFM": {
+   "distinct": 3295,
+   "selected": 3295
+  },
+  "CUE1_YEAST_Tsuboyama_2023_2MYX": {
+   "distinct": 1580,
+   "selected": 1580
+  },
+  "D7PM05_CLYGR_Somermeyer_2022": {
+   "distinct": 24515,
+   "selected": 5000
+  },
+  "DLG4_HUMAN_Faure_2021": {
+   "distinct": 6976,
+   "selected": 5000
+  },
+  "DLG4_RAT_McLaughlin_2012": {
+   "distinct": 1576,
+   "selected": 1576
+  },
+  "DN7A_SACS2_Tsuboyama_2023_1JIC": {
+   "distinct": 1008,
+   "selected": 1008
+  },
+  "DNJA1_HUMAN_Tsuboyama_2023_2LO1": {
+   "distinct": 2264,
+   "selected": 2264
+  },
+  "DOCK1_MOUSE_Tsuboyama_2023_2M0Y": {
+   "distinct": 2915,
+   "selected": 2915
+  },
+  "DYR_ECOLI_Nguyen_2023": {
+   "distinct": 2916,
+   "selected": 2916
+  },
+  "DYR_ECOLI_Thompson_2019": {
+   "distinct": 2,
+   "selected": 2
+  },
+  "ENVZ_ECOLI_Ghose_2023": {
+   "distinct": 1121,
+   "selected": 1121
+  },
+  "ENV_HV1B9_DuenasDecamp_2016": {
+   "distinct": 375,
+   "selected": 375
+  },
+  "ENV_HV1BR_Haddox_2016": {
+   "distinct": 12863,
+   "selected": 5000
+  },
+  "EPHB2_HUMAN_Tsuboyama_2023_1F0M": {
+   "distinct": 1960,
+   "selected": 1960
+  },
+  "ERBB2_HUMAN_Elazar_2016": {
+   "distinct": 326,
+   "selected": 326
+  },
+  "ESTA_BACSU_Nutschel_2020": {
+   "distinct": 2172,
+   "selected": 2172
+  },
+  "F7YBW8_MESOW_Aakre_2015": {
+   "distinct": 9192,
+   "selected": 5000
+  },
+  "F7YBW8_MESOW_Ding_2023": {
+   "distinct": 7922,
+   "selected": 5000
+  },
+  "FECA_ECOLI_Tsuboyama_2023_2D1U": {
+   "distinct": 1886,
+   "selected": 1886
+  },
+  "FKBP3_HUMAN_Tsuboyama_2023_2KFV": {
+   "distinct": 1237,
+   "selected": 1237
+  },
+  "GAL4_YEAST_Kitzman_2015": {
+   "distinct": 1195,
+   "selected": 1195
+  },
+  "GCN4_YEAST_Staller_2018": {
+   "distinct": 2638,
+   "selected": 2638
+  },
+  "GDIA_HUMAN_Silverstein_2021": {
+   "distinct": 1154,
+   "selected": 1154
+  },
+  "GFP_AEQVI_Sarkisyan_2016": {
+   "distinct": 51714,
+   "selected": 5000
+  },
+  "GLPA_HUMAN_Elazar_2016": {
+   "distinct": 245,
+   "selected": 245
+  },
+  "GRB2_HUMAN_Faure_2021": {
+   "distinct": 63366,
+   "selected": 5000
+  },
+  "HCP_LAMBD_Tsuboyama_2023_2L6Q": {
+   "distinct": 1040,
+   "selected": 1040
+  },
+  "HECD1_HUMAN_Tsuboyama_2023_3DKM": {
+   "distinct": 5586,
+   "selected": 5000
+  },
+  "HEM3_HUMAN_Loggerenberg_2023": {
+   "distinct": 5689,
+   "selected": 5000
+  },
+  "HIS7_YEAST_Pokusaeva_2019": {
+   "distinct": 496137,
+   "selected": 5000
+  },
+  "HMDH_HUMAN_Jiang_2019": {
+   "distinct": 16853,
+   "selected": 5000
+  },
+  "HSP82_YEAST_Cote-Hammarlof_2020_growth-H2O2": {
+   "distinct": 2252,
+   "selected": 2252
+  },
+  "HSP82_YEAST_Flynn_2019": {
+   "distinct": 11056,
+   "selected": 5000
+  },
+  "HSP82_YEAST_Mishra_2016": {
+   "distinct": 78,
+   "selected": 78
+  },
+  "HXK4_HUMAN_Gersing_2022_activity": {
+   "distinct": 8570,
+   "selected": 5000
+  },
+  "HXK4_HUMAN_Gersing_2023_abundance": {
+   "distinct": 141,
+   "selected": 141
+  },
+  "I6TAH8_I68A0_Doud_2015": {
+   "distinct": 9462,
+   "selected": 5000
+  },
+  "IF1_ECOLI_Kelsic_2016": {
+   "distinct": 1367,
+   "selected": 1367
+  },
+  "ILF3_HUMAN_Tsuboyama_2023_2L33": {
+   "distinct": 1329,
+   "selected": 1329
+  },
+  "ISDH_STAAW_Tsuboyama_2023_2LHR": {
+   "distinct": 1944,
+   "selected": 1944
+  },
+  "KCNE1_HUMAN_Muhammad_2023_expression": {
+   "distinct": 2339,
+   "selected": 2339
+  },
+  "KCNE1_HUMAN_Muhammad_2023_function": {
+   "distinct": 3,
+   "selected": 3
+  },
+  "KCNH2_HUMAN_Kozek_2020": {
+   "distinct": 200,
+   "selected": 200
+  },
+  "KCNJ2_MOUSE_Coyote-Maestas_2022_function": {
+   "distinct": 6963,
+   "selected": 5000
+  },
+  "KCNJ2_MOUSE_Coyote-Maestas_2022_surface": {
+   "distinct": 128,
+   "selected": 128
+  },
+  "KKA2_KLEPN_Melnikov_2014": {
+   "distinct": 4960,
+   "selected": 4960
+  },
+  "LGK_LIPST_Klesmith_2015": {
+   "distinct": 7890,
+   "selected": 5000
+  },
+  "LYAM1_HUMAN_Elazar_2016": {
+   "distinct": 359,
+   "selected": 359
+  },
+  "MAFG_MOUSE_Tsuboyama_2023_1K1V": {
+   "distinct": 1429,
+   "selected": 1429
+  },
+  "MBD11_ARATH_Tsuboyama_2023_6ACV": {
+   "distinct": 2116,
+   "selected": 2116
+  },
+  "MET_HUMAN_Estevam_2023": {
+   "distinct": 5393,
+   "selected": 5000
+  },
+  "MK01_HUMAN_Brenan_2016": {
+   "distinct": 6809,
+   "selected": 5000
+  },
+  "MLAC_ECOLI_MacRae_2023": {
+   "distinct": 4007,
+   "selected": 4007
+  },
+  "MSH2_HUMAN_Jia_2020": {
+   "distinct": 16749,
+   "selected": 5000
+  },
+  "MTH3_HAEAE_RockahShmuel_2015": {
+   "distinct": 1777,
+   "selected": 1777
+  },
+  "MTHR_HUMAN_Weile_2021": {
+   "distinct": 12464,
+   "selected": 5000
+  },
+  "MYO3_YEAST_Tsuboyama_2023_2BTT": {
+   "distinct": 3297,
+   "selected": 3297
+  },
+  "NCAP_I34A1_Doud_2015": {
+   "distinct": 9462,
+   "selected": 5000
+  },
+  "NKX31_HUMAN_Tsuboyama_2023_2L9R": {
+   "distinct": 2482,
+   "selected": 2482
+  },
+  "NPC1_HUMAN_Erwood_2022_HEK293T": {
+   "distinct": 637,
+   "selected": 637
+  },
+  "NPC1_HUMAN_Erwood_2022_RPE1": {
+   "distinct": 6,
+   "selected": 6
+  },
+  "NRAM_I33A0_Jiang_2016": {
+   "distinct": 298,
+   "selected": 298
+  },
+  "NUD15_HUMAN_Suiter_2020": {
+   "distinct": 2844,
+   "selected": 2844
+  },
+  "NUSA_ECOLI_Tsuboyama_2023_1WCL": {
+   "distinct": 2028,
+   "selected": 2028
+  },
+  "NUSG_MYCTU_Tsuboyama_2023_2MI6": {
+   "distinct": 1380,
+   "selected": 1380
+  },
+  "OBSCN_HUMAN_Tsuboyama_2023_1V1C": {
+   "distinct": 3197,
+   "selected": 3197
+  },
+  "ODP2_GEOSE_Tsuboyama_2023_1W4G": {
+   "distinct": 1134,
+   "selected": 1134
+  },
+  "OPSD_HUMAN_Wan_2019": {
+   "distinct": 165,
+   "selected": 165
+  },
+  "OTC_HUMAN_Lo_2023": {
+   "distinct": 1570,
+   "selected": 1570
+  },
+  "OTU7A_HUMAN_Tsuboyama_2023_2L2D": {
+   "distinct": 635,
+   "selected": 635
+  },
+  "OXDA_RHOTO_Vanella_2023_activity": {
+   "distinct": 6396,
+   "selected": 5000
+  },
+  "OXDA_RHOTO_Vanella_2023_expression": {
+   "distinct": 382,
+   "selected": 382
+  },
+  "P53_HUMAN_Giacomelli_2018_Null_Etoposide": {
+   "distinct": 7467,
+   "selected": 5000
+  },
+  "P53_HUMAN_Giacomelli_2018_Null_Nutlin": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "P53_HUMAN_Giacomelli_2018_WT_Nutlin": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "P53_HUMAN_Kotler_2018": {
+   "distinct": 1048,
+   "selected": 1048
+  },
+  "P84126_THETH_Chan_2017": {
+   "distinct": 1519,
+   "selected": 1519
+  },
+  "PABP_YEAST_Melamed_2013": {
+   "distinct": 37708,
+   "selected": 5000
+  },
+  "PAI1_HUMAN_Huttinger_2021": {
+   "distinct": 5345,
+   "selected": 5000
+  },
+  "PA_I34A1_Wu_2015": {
+   "distinct": 1820,
+   "selected": 1820
+  },
+  "PHOT_CHLRE_Chen_2023": {
+   "distinct": 167529,
+   "selected": 5000
+  },
+  "PIN1_HUMAN_Tsuboyama_2023_1I6C": {
+   "distinct": 802,
+   "selected": 802
+  },
+  "PITX2_HUMAN_Tsuboyama_2023_2L7M": {
+   "distinct": 1824,
+   "selected": 1824
+  },
+  "PKN1_HUMAN_Tsuboyama_2023_1URF": {
+   "distinct": 1301,
+   "selected": 1301
+  },
+  "POLG_CXB3N_Mattenberger_2021": {
+   "distinct": 15711,
+   "selected": 5000
+  },
+  "POLG_DEN26_Suphatrakul_2023": {
+   "distinct": 16897,
+   "selected": 5000
+  },
+  "POLG_HCVJF_Qi_2014": {
+   "distinct": 1630,
+   "selected": 1630
+  },
+  "POLG_PESV_Tsuboyama_2023_2MXD": {
+   "distinct": 5130,
+   "selected": 5000
+  },
+  "PPARG_HUMAN_Majithia_2016": {
+   "distinct": 9576,
+   "selected": 5000
+  },
+  "PPM1D_HUMAN_Miller_2022": {
+   "distinct": 7889,
+   "selected": 5000
+  },
+  "PR40A_HUMAN_Tsuboyama_2023_1UZC": {
+   "distinct": 2033,
+   "selected": 2033
+  },
+  "PRKN_HUMAN_Clausen_2023": {
+   "distinct": 8756,
+   "selected": 5000
+  },
+  "PSAE_PICP2_Tsuboyama_2023_1PSE": {
+   "distinct": 1579,
+   "selected": 1579
+  },
+  "PTEN_HUMAN_Matreyek_2021": {
+   "distinct": 5083,
+   "selected": 5000
+  },
+  "PTEN_HUMAN_Mighell_2018": {
+   "distinct": 2421,
+   "selected": 2421
+  },
+  "Q2N0S5_9HIV1_Haddox_2018": {
+   "distinct": 12729,
+   "selected": 5000
+  },
+  "Q53Z42_HUMAN_McShan_2019_binding-TAPBPR": {
+   "distinct": 3344,
+   "selected": 3344
+  },
+  "Q53Z42_HUMAN_McShan_2019_expression": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "Q59976_STRSQ_Romero_2015": {
+   "distinct": 2999,
+   "selected": 2999
+  },
+  "Q6WV12_9MAXI_Somermeyer_2022": {
+   "distinct": 31401,
+   "selected": 5000
+  },
+  "Q837P4_ENTFA_Meier_2023": {
+   "distinct": 697,
+   "selected": 697
+  },
+  "Q837P5_ENTFA_Meier_2023": {
+   "distinct": 747,
+   "selected": 747
+  },
+  "Q8WTC7_9CNID_Somermeyer_2022": {
+   "distinct": 33509,
+   "selected": 5000
+  },
+  "R1AB_SARS2_Flynn_2022": {
+   "distinct": 5725,
+   "selected": 5000
+  },
+  "RAD_ANTMA_Tsuboyama_2023_2CJJ": {
+   "distinct": 912,
+   "selected": 912
+  },
+  "RAF1_HUMAN_Zinkus-Boltz_2019": {
+   "distinct": 297,
+   "selected": 297
+  },
+  "RASH_HUMAN_Bandaru_2017": {
+   "distinct": 3134,
+   "selected": 3134
+  },
+  "RASK_HUMAN_Weng_2022_abundance": {
+   "distinct": 26012,
+   "selected": 5000
+  },
+  "RASK_HUMAN_Weng_2022_binding-DARPin_K55": {
+   "distinct": 1801,
+   "selected": 1801
+  },
+  "RBP1_HUMAN_Tsuboyama_2023_2KWH": {
+   "distinct": 1332,
+   "selected": 1332
+  },
+  "RCD1_ARATH_Tsuboyama_2023_5OAO": {
+   "distinct": 1261,
+   "selected": 1261
+  },
+  "RCRO_LAMBD_Tsuboyama_2023_1ORC": {
+   "distinct": 2278,
+   "selected": 2278
+  },
+  "RD23A_HUMAN_Tsuboyama_2023_1IFY": {
+   "distinct": 1019,
+   "selected": 1019
+  },
+  "RDRP_I33A0_Li_2023": {
+   "distinct": 12003,
+   "selected": 5000
+  },
+  "REV_HV1H2_Fernandes_2016": {
+   "distinct": 2147,
+   "selected": 2147
+  },
+  "RFAH_ECOLI_Tsuboyama_2023_2LCL": {
+   "distinct": 1326,
+   "selected": 1326
+  },
+  "RL20_AQUAE_Tsuboyama_2023_1GYZ": {
+   "distinct": 1461,
+   "selected": 1461
+  },
+  "RL40A_YEAST_Mavor_2016": {
+   "distinct": 1253,
+   "selected": 1253
+  },
+  "RL40A_YEAST_Roscoe_2013": {
+   "distinct": 57,
+   "selected": 57
+  },
+  "RL40A_YEAST_Roscoe_2014": {
+   "distinct": 89,
+   "selected": 89
+  },
+  "RNC_ECOLI_Weeks_2023": {
+   "distinct": 4277,
+   "selected": 4277
+  },
+  "RPC1_BP434_Tsuboyama_2023_1R69": {
+   "distinct": 1459,
+   "selected": 1459
+  },
+  "RPC1_LAMBD_Li_2019_high-expression": {
+   "distinct": 351,
+   "selected": 351
+  },
+  "RPC1_LAMBD_Li_2019_low-expression": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "RS15_GEOSE_Tsuboyama_2023_1A32": {
+   "distinct": 1195,
+   "selected": 1195
+  },
+  "S22A1_HUMAN_Yee_2023_abundance": {
+   "distinct": 9803,
+   "selected": 5000
+  },
+  "S22A1_HUMAN_Yee_2023_activity": {
+   "distinct": 379,
+   "selected": 379
+  },
+  "SAV1_MOUSE_Tsuboyama_2023_2YSB": {
+   "distinct": 965,
+   "selected": 965
+  },
+  "SBI_STAAM_Tsuboyama_2023_2JVG": {
+   "distinct": 1025,
+   "selected": 1025
+  },
+  "SC6A4_HUMAN_Young_2021": {
+   "distinct": 11576,
+   "selected": 5000
+  },
+  "SCIN_STAAR_Tsuboyama_2023_2QFF": {
+   "distinct": 1212,
+   "selected": 1212
+  },
+  "SCN5A_HUMAN_Glazer_2019": {
+   "distinct": 224,
+   "selected": 224
+  },
+  "SDA_BACSU_Tsuboyama_2023_1PV0": {
+   "distinct": 2770,
+   "selected": 2770
+  },
+  "SERC_HUMAN_Xie_2023": {
+   "distinct": 1914,
+   "selected": 1914
+  },
+  "SHOC2_HUMAN_Kwon_2022": {
+   "distinct": 10972,
+   "selected": 5000
+  },
+  "SOX30_HUMAN_Tsuboyama_2023_7JJK": {
+   "distinct": 1010,
+   "selected": 1010
+  },
+  "SPA_STAAU_Tsuboyama_2023_1LP1": {
+   "distinct": 2105,
+   "selected": 2105
+  },
+  "SPG1_STRSG_Olson_2014": {
+   "distinct": 536962,
+   "selected": 5000
+  },
+  "SPG1_STRSG_Wu_2016": {
+   "distinct": 147193,
+   "selected": 5000
+  },
+  "SPG2_STRSG_Tsuboyama_2023_5UBS": {
+   "distinct": 1451,
+   "selected": 1451
+  },
+  "SPIKE_SARS2_Starr_2020_binding": {
+   "distinct": 3802,
+   "selected": 3802
+  },
+  "SPIKE_SARS2_Starr_2020_expression": {
+   "distinct": 1,
+   "selected": 1
+  },
+  "SPTN1_CHICK_Tsuboyama_2023_1TUD": {
+   "distinct": 3201,
+   "selected": 3201
+  },
+  "SQSTM_MOUSE_Tsuboyama_2023_2RRU": {
+   "distinct": 707,
+   "selected": 707
+  },
+  "SR43C_ARATH_Tsuboyama_2023_2N88": {
+   "distinct": 1583,
+   "selected": 1583
+  },
+  "SRBS1_HUMAN_Tsuboyama_2023_2O2W": {
+   "distinct": 1556,
+   "selected": 1556
+  },
+  "SRC_HUMAN_Ahler_2019": {
+   "distinct": 3372,
+   "selected": 3372
+  },
+  "SRC_HUMAN_Chakraborty_2023_binding-DAS_25uM": {
+   "distinct": 276,
+   "selected": 276
+  },
+  "SRC_HUMAN_Nguyen_2022": {
+   "distinct": 0,
+   "selected": 0
+  },
+  "SUMO1_HUMAN_Weile_2017": {
+   "distinct": 1700,
+   "selected": 1700
+  },
+  "SYUA_HUMAN_Newberry_2020": {
+   "distinct": 2497,
+   "selected": 2497
+  },
+  "TADBP_HUMAN_Bolognesi_2019": {
+   "distinct": 1196,
+   "selected": 1196
+  },
+  "TAT_HV1BR_Fernandes_2016": {
+   "distinct": 1577,
+   "selected": 1577
+  },
+  "TCRG1_MOUSE_Tsuboyama_2023_1E0L": {
+   "distinct": 1058,
+   "selected": 1058
+  },
+  "THO1_YEAST_Tsuboyama_2023_2WQG": {
+   "distinct": 1279,
+   "selected": 1279
+  },
+  "TNKS2_HUMAN_Tsuboyama_2023_5JRT": {
+   "distinct": 1479,
+   "selected": 1479
+  },
+  "TPK1_HUMAN_Weile_2017": {
+   "distinct": 3181,
+   "selected": 3181
+  },
+  "TPMT_HUMAN_Matreyek_2018": {
+   "distinct": 3648,
+   "selected": 3648
+  },
+  "TPOR_HUMAN_Bridgford_2020": {
+   "distinct": 562,
+   "selected": 562
+  },
+  "TRPC_SACS2_Chan_2017": {
+   "distinct": 1519,
+   "selected": 1519
+  },
+  "TRPC_THEMA_Chan_2017": {
+   "distinct": 1519,
+   "selected": 1519
+  },
+  "UBC9_HUMAN_Weile_2017": {
+   "distinct": 2563,
+   "selected": 2563
+  },
+  "UBE4B_HUMAN_Tsuboyama_2023_3L1X": {
+   "distinct": 3622,
+   "selected": 3622
+  },
+  "UBE4B_MOUSE_Starita_2013": {
+   "distinct": 899,
+   "selected": 899
+  },
+  "UBR5_HUMAN_Tsuboyama_2023_1I2T": {
+   "distinct": 1453,
+   "selected": 1453
+  },
+  "VG08_BPP22_Tsuboyama_2023_2GP8": {
+   "distinct": 723,
+   "selected": 723
+  },
+  "VILI_CHICK_Tsuboyama_2023_1YU5": {
+   "distinct": 2568,
+   "selected": 2568
+  },
+  "VKOR1_HUMAN_Chiasson_2020_abundance": {
+   "distinct": 2695,
+   "selected": 2695
+  },
+  "VKOR1_HUMAN_Chiasson_2020_activity": {
+   "distinct": 5,
+   "selected": 5
+  },
+  "VRPI_BPT7_Tsuboyama_2023_2WNM": {
+   "distinct": 1047,
+   "selected": 1047
+  },
+  "YAIA_ECOLI_Tsuboyama_2023_2KVT": {
+   "distinct": 1890,
+   "selected": 1890
+  },
+  "YAP1_HUMAN_Araya_2012": {
+   "distinct": 10075,
+   "selected": 5000
+  },
+  "YNZC_BACSU_Tsuboyama_2023_2JVD": {
+   "distinct": 2300,
+   "selected": 2300
+  }
+ }
+}

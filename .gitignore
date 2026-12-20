@@ -1,0 +1,16 @@
+# build trees
+exp/build/
+__pycache__/
+*.pyc
+
+# experiment outputs and logs
+result/
+
+# data files (only preparation scripts, READMEs and manifests are versioned)
+/dataset/**
+!/dataset/**/
+!/dataset/**/*.py
+!/dataset/**/*.md
+!/dataset/**/*.json
+!/dataset/oas_turner_1m/Turner_2021_files.txt
+!/dataset/oas_turner_1m/Turner_2021_SHA256SUMS.txt

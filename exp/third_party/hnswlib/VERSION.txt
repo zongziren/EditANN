@@ -1,0 +1,4 @@
+hnswlib (header-only), https://github.com/nmslib/hnswlib
+version: v0.8.0 (tag), commit 3f3429661187e4c24a490a0f148fc6bc89042b3d (2023-12-02)
+license: Apache License 2.0 (see LICENSE)
+files: hnswlib/*.h copied unmodified

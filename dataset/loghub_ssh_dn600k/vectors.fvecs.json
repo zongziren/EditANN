@@ -1,0 +1,18 @@
+{
+ "input": "dataset/loghub_ssh_dn600k/context.txt",
+ "output": "dataset/loghub_ssh_dn600k/vectors.fvecs",
+ "model": "sentence-transformers/all-MiniLM-L6-v2",
+ "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+ "pooling": "mean (model config)",
+ "normalize": true,
+ "max_seq_length": 128,
+ "batch": 256,
+ "procs": 4,
+ "threads": 8,
+ "texts": 600000,
+ "distinct": 511123,
+ "dim": 384,
+ "seconds": 1029.2,
+ "torch": "2.15.0+cpu",
+ "sentence_transformers": "6.3.0"
+}
