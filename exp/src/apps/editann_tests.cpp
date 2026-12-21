@@ -1430,6 +1430,11 @@ static void test_count_filter(std::mt19937_64& rng, int rounds) {
                         CHECK(s3.expanded <= B);
                         tier1 += s3.tier1_pushed;
                         if (B == kUnlimited) CHECK(s3.seeded_queries == 1 || q.tau > bp.T);
+                        // the preloading rule documented at active_postings() (used offline on its output)
+                        const uint64_t P = active_postings(idx, q.s);
+                        const bool predicted = q.tau <= bp.T && (B == kUnlimited || static_cast<double>(P) <=
+                                                                                         ratio * static_cast<double>(B));
+                        CHECK((s3.seeded_queries == 1) == predicted);
                         if (s3.seeded_queries && !s3.budget_exhausted) {
                             CHECK(same_hits(a3, truth));
                             ++seeded_exact;

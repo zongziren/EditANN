@@ -171,6 +171,12 @@ std::vector<ValueId> active_keys(const Index& idx, const U32& s) {
     return a;
 }
 
+uint64_t active_postings(const Index& idx, const U32& s) {
+    uint64_t P = 0;
+    for (ValueId g : active_keys(idx, s)) P += idx.groups.postings[g].size();
+    return P;
+}
+
 std::vector<Hit> exact_scan(const Dataset& ds, const Query& q, QueryStats* stp) {
     QueryStats local;
     QueryStats& st = stp ? *stp : local;

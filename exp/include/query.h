@@ -145,4 +145,8 @@ std::vector<Hit> exact_scan(const Dataset& ds, const Query& q, QueryStats* st);
 // witness dictionary, ascending.
 std::vector<ValueId> active_keys(const Index& idx, const U32& s);
 
+// P_Q: total size of the postings of A_Q (entries, an object counted once per active group).
+// Preloading (SearchParams::count_seed_ratio = rho > 0) runs iff tau <= T and (B = inf or P_Q <= rho * B).
+uint64_t active_postings(const Index& idx, const U32& s);
+
 }  // namespace editann

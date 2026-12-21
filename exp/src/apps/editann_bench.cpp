@@ -78,6 +78,9 @@
 //   --manifest F (build description; default <out>.build.txt)   --tag STR
 //   --per-query-out F             append one row per (configuration, query): latency (mean over
 //                                 the repetitions), recall, k_Q, hits, invalid, empty F_Q
+//   --postings-out F              append one row per query: |A_Q| and P_Q (total postings of A_Q,
+//                                 query.h active_postings), then exit without searching; preloading
+//                                 with ratio rho runs iff tau <= T and (B = inf or P_Q <= rho B)
 //   --dump-answers F              append every answer (tag, tau, method, budget, use_certs,
 //                                 query, then id:score-bits pairs) to F, for verifying that an
 //                                 implementation change leaves all answers bit-identical
@@ -218,6 +221,7 @@ int main(int argc, char** argv) {
         for (const auto& b : a.list("cgk-m", "4,6,8,10,12,16,20,24,32,48,64")) cgk_zs.push_back(std::stoull(b));
         for (const auto& b : a.list("mh-b", "1,2,4,8,16,32,64,128,256,512")) mh_bs.push_back(std::stoull(b));
         const std::string per_query_out = a.str("per-query-out", "");
+        const std::string postings_out = a.str("postings-out", "");
         std::vector<uint32_t> entry_ks;
         for (const auto& b : a.list("entry-k", "64")) entry_ks.push_back(static_cast<uint32_t>(std::stoul(b)));
         GeEntryParams gep;
@@ -341,6 +345,20 @@ int main(int argc, char** argv) {
                 if (!load.empty()) m << "load_seconds=" << t_build_or_load << "\n";
                 m << "\n";
             }
+        }
+
+        // ---------------- --postings-out: P_Q per query (preloading share, computed offline), then exit
+        if (!postings_out.empty()) {
+            const bool hdr = !file_nonempty(postings_out);
+            std::FILE* f = std::fopen(postings_out.c_str(), "a");
+            if (!f) throw std::runtime_error("cannot open " + postings_out);
+            if (hdr) std::fputs("tag,query,qlen,T,ell,active_keys,active_postings\n", f);
+            for (size_t i = 0; i < ql.size(); ++i)
+                std::fprintf(f, "%s,%zu,%zu,%u,%u,%zu,%llu\n", tag.c_str(), i, ql[i].s.size(), P.T, P.ell,
+                             active_keys(idx, ql[i].s).size(),
+                             static_cast<unsigned long long>(active_postings(idx, ql[i].s)));
+            std::fclose(f);
+            return 0;
         }
 
         // ---------------- global-entry sidecar (only when editann_ge is requested or --ge-build-only)
