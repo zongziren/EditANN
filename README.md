@@ -121,7 +121,7 @@ of each script lists its stages, grids and outputs.
 
 | paper | job script(s) | results | report |
 |---|---|---|---|
-| 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/work.py`, `report/acorn.py`, `report/pgvector.py` |
+| 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/work.py`, `report/preload.py`, `report/acorn.py`, `report/pgvector.py` |
 | 5.3 edit operations, tau | `run/query_variation.sh` | `result/edit_ops/`, `result/tau/`, `result/fq_size/` | `report/query_variation.py` |
 | 5.3 result size k | `run/k.sh` | `result/k/` | `report/k.py` |
 | 5.4 query-time breakdown | `run/main.sh` (part `ead`) | `result/main/` | `report/breakdown.py` |
@@ -139,6 +139,7 @@ scripts/run/main.sh $K pfx                               # ssh, sift, gist: HNSW
 XB=$(python3 scripts/run/extra_budgets.py $K ea) && [ -n "$XB" ] && XB=$XB scripts/run/main.sh $K eadn
 XB=$(python3 scripts/run/extra_budgets.py $K pf) && [ -n "$XB" ] && XB=$XB scripts/run/main.sh $K pfdn
 scripts/run/main.sh $K eaw                               # oas, gg2: EditANN work on the first 300 queries
+scripts/run/preload.sh $K                                # per-query P_Q (share of preloaded queries; no search)
 scripts/run/acorn.sh $K build                            # ACORN-1 and ACORN-gamma, gamma in GAMMAS (12 80 256)
 scripts/run/acorn.sh $K time                             # validation (report/acorn.py chooses gamma)
 scripts/run/acorn.sh $K test                             # test: ACORN-1 and ACORN-gamma with gamma = ACG
@@ -170,6 +171,7 @@ queries is compared with EditANN on the same queries. The reports write to `resu
 python3 scripts/report/nonempty.py             # QPS over the queries with nonempty F_Q
 python3 scripts/report/main.py                 # speed-up table
 python3 scripts/report/work.py                 # work per query at recall 0.95
+python3 scripts/report/preload.py              # share of preloaded queries
 python3 scripts/report/acorn.py; python3 scripts/report/pgvector.py
 python3 scripts/report/query_variation.py --mode op; python3 scripts/report/query_variation.py --mode tau
 python3 scripts/report/k.py; python3 scripts/report/breakdown.py; python3 scripts/report/build_cost.py
