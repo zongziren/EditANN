@@ -244,8 +244,12 @@ std::vector<Hit> witness_scan(const Index& idx, const Dataset& ds, const Query& 
 //   ordered = true  (witness_sort): score every candidate, sort by (score, id) and verify
 //     in that order; stop when the answer holds k objects and the next candidate does not
 //     rank before the k-th (every later candidate ranks after it as well).
+//   budget / nav (witness_sort_budget): only the best `budget` candidates by the queue score are
+//     verified (partial sort); with nav the order is the navigation distance, admitted objects are
+//     re-scored with the shared scorer, and the stop uses NavVectors::exact_lower as in editann_search.
 static std::vector<Hit> witness_scan_filtered(const Index& idx, const Dataset& ds, const Query& q, bool ordered,
-                                              QueryStats* stp) {
+                                              QueryStats* stp, uint64_t budget = kUnlimited,
+                                              const NavVectors* nav = nullptr) {
     if (q.tau > idx.T()) {
         auto r = exact_scan(ds, q, stp);
         if (stp) stp->fallback_full_scan = true;
@@ -297,17 +301,35 @@ static std::vector<Hit> witness_scan_filtered(const Index& idx, const Dataset& d
         offer_all(qsc, feas, ans);
     } else {
         std::vector<float> score(cand.size());
-        qsc.batch(cand.data(), cand.size(), score.data());
+        if (nav) {
+            if (nav->dim() != ds.dim || nav->metric() != ds.metric)
+                throw std::runtime_error("navigation vectors do not match the dataset");
+            thread_local std::vector<float> nav_q;
+            nav->prepare_query(q.v.data(), nav_q);
+            nav->batch(nav_q.data(), cand.data(), cand.size(), score.data());
+        } else {
+            qsc.batch(cand.data(), cand.size(), score.data());
+        }
         std::vector<Hit> hits(cand.size());
         for (size_t i = 0; i < cand.size(); ++i) hits[i] = Hit{score[i], cand[i]};
-        std::sort(hits.begin(), hits.end(), hit_less);
-        for (const Hit& h : hits) {
-            if (ans.full() && !hit_less(h, ans.worst())) break;
+        const size_t L = budget < hits.size() ? static_cast<size_t>(budget) : hits.size();
+        if (L < hits.size()) std::partial_sort(hits.begin(), hits.begin() + L, hits.end(), hit_less);
+        else std::sort(hits.begin(), hits.end(), hit_less);
+        for (size_t i = 0; i < L; ++i) {
+            const Hit& h = hits[i];
+            if (ans.full() && (nav ? nav->exact_lower(h.dist) > ans.worst().dist : !hit_less(h, ans.worst()))) break;
+            ++st.expanded;
             ++st.ed_calls;
             if (edit_distance_within(ds.str[h.id], q.s, q.tau) <= q.tau) {
                 ++st.long_feasible;
-                ans.offer(h);
+                if (nav) {
+                    ans.offer(Hit{qsc.one(h.id), h.id});
+                    ++st.nav_rescored;
+                } else {
+                    ans.offer(h);
+                }
             }
+            if (i + 1 == L && L < hits.size()) st.budget_exhausted = true;
         }
     }
     st.t_search = since(t0);
@@ -320,6 +342,11 @@ std::vector<Hit> witness_scan_cf(const Index& idx, const Dataset& ds, const Quer
 
 std::vector<Hit> witness_sort(const Index& idx, const Dataset& ds, const Query& q, QueryStats* st) {
     return witness_scan_filtered(idx, ds, q, true, st);
+}
+
+std::vector<Hit> witness_sort_budget(const Index& idx, const Dataset& ds, const Query& q, const SearchParams& sp,
+                                     QueryStats* st) {
+    return witness_scan_filtered(idx, ds, q, true, st, sp.budget, sp.nav);
 }
 
 std::vector<Hit> editann_search(const Index& idx, const Dataset& ds, const Query& q, const SearchParams& sp,

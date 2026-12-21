@@ -702,6 +702,23 @@ static void test_exactness(std::mt19937_64& rng, int rounds) {
                 auto w = witness_scan(idx, ds, q, &wst);
                 auto wc = witness_scan_cf(idx, ds, q, &cst);
                 auto ws = witness_sort(idx, ds, q, &sst);
+                // graph-free control with a budget: B = inf is witness_sort; a finite B verifies at most
+                // B candidates, a prefix of witness_sort's order, and returns only feasible objects
+                SearchParams sb;
+                QueryStats bst;
+                auto wb = witness_sort_budget(idx, ds, q, sb, &bst);
+                CHECK(same_hits(wb, ws));
+                if (!bst.fallback_full_scan) CHECK(bst.ed_calls == sst.ed_calls);
+                for (uint64_t B : {uint64_t(1), uint64_t(3), uint64_t(10)}) {
+                    sb.budget = B;
+                    QueryStats fst;
+                    auto wf = witness_sort_budget(idx, ds, q, sb, &fst);
+                    CHECK(legal_answer(ds, q, wf));
+                    if (!fst.fallback_full_scan) {
+                        CHECK(fst.ed_calls <= B && fst.ed_calls <= sst.ed_calls);
+                        CHECK(fst.expanded == fst.ed_calls);
+                    }
+                }
                 auto x = exact_scan(ds, q, nullptr);
                 if (!wst.fallback_full_scan) {
                     // the length and count tests drop no feasible long object and only remove
@@ -1593,6 +1610,15 @@ static void test_nav_dist(std::mt19937_64& rng, int rounds) {
                         }
                     }
                 }
+                // graph-free control with the navigation order: exact at B = inf, legal and within B otherwise
+                SearchParams sb;
+                sb.budget = B;
+                sb.nav = &nav;
+                QueryStats bst;
+                const auto wb = witness_sort_budget(idx, ds, q, sb, &bst);
+                CHECK(legal_answer(ds, q, wb));
+                if (!bst.fallback_full_scan) CHECK(bst.ed_calls <= B);
+                if (B == kUnlimited) CHECK(same_hits(wb, truth));
             }
         }
         if (r == 0) {  // nav on a dataset of another metric / dimension is refused

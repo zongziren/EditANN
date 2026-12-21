@@ -12,6 +12,8 @@
 #          budgets as in scripts/run/main.sh) on every variant index, plus on the main index:
 #            main                the final configuration (reference)
 #            nocert              certificates not used (--use-certs 0)
+#            gfb                 graph-free control with a budget (witness_sort_budget): the candidates of
+#                                Witness-Sort in the navigation-distance order, the best B verified
 #          and one search option toggled relative to the final configuration (Table 4, last two rows):
 #            the variant without candidate-first order (and preloading) / without additional start vertices
 #            when the final configuration uses the option, otherwise the variant that adds it
@@ -81,6 +83,7 @@ else
   done
   jobs+=("main|\$B/editann_bench $q --load-index $IDX --use-certs 1 --count-filter 1 --nav-dist hnswlib $mfin $cs --label editann --budget \$BUD")
   jobs+=("nocert|\$B/editann_bench $q --load-index $IDX --use-certs 0 --count-filter 1 --nav-dist hnswlib $mfin $cs --label editann --budget \$BUD")
+  jobs+=("gfb|\$B/editann_bench $q --load-index $IDX --nav-dist hnswlib --methods witness_sort_budget --budget \$BUD")
   cf=0; [ "$RHO" -gt 0 ] && cf=1
   st=0; [ "$S" -gt 0 ] && st=1
   rho=$RHO; [ "$rho" -eq 0 ] && rho=64

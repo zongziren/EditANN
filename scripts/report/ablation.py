@@ -44,12 +44,13 @@ DESC = {
     "skel": "backbone only (R = 0)",
     "R5": "navigation degree R = 5", "R10": "navigation degree R = 10", "R40": "navigation degree R = 40",
     "nocert": "certificates off (--use-certs 0)",
+    "gfb": "no graph: Witness-Sort's candidates in navigation order, the best B verified",
     "plain": "neither candidate-first order nor additional start vertices",
     "cf": "candidate-first order with preloading, no additional start vertices",
     "start": "additional start vertices, no candidate-first order",
     "cf_start": "candidate-first order with preloading and additional start vertices",
 }
-ORDER = ["main", "g0", "b0", "f0", "c0", "fixed", "random", "skel", "R5", "R10", "R40", "nocert", "plain", "cf",
+ORDER = ["main", "g0", "b0", "f0", "c0", "fixed", "random", "skel", "R5", "R10", "R40", "nocert", "gfb", "plain", "cf",
          "start", "cf_start"]
 SEARCH = ["plain", "cf", "start", "cf_start"]  # run only when one option differs from the final configuration
 FAMILY = ["skel", "R5", "R10", "main", "R40"]
@@ -58,7 +59,8 @@ FAMILY = ["skel", "R5", "R10", "main", "R40"]
 def load(path):
     if not os.path.exists(path):
         return None
-    rows = [r for r in L.read_rows(path) if r["method"].startswith("editann") and r["budget"] != "inf"]
+    rows = [r for r in L.read_rows(path) if (r["method"].startswith("editann") or r["method"] == "witness_sort_budget")
+            and r["budget"] != "inf"]
     if not rows:
         return None
     inval = sum(int(r["invalid"]) for r in rows)

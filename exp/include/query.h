@@ -11,6 +11,10 @@
 //   witness_sort   : same candidates as witness_scan_cf, scored and sorted by
 //                    (vector score, id), verified in that order until the k-th
 //                    answer ranks before the next candidate (no graph).
+//   witness_sort_budget: graph-free control with a budget: the candidates of witness_sort,
+//                    scored with the queue score of editann_search (SearchParams::nav if set);
+//                    the best SearchParams::budget of them are selected (partial sort) and
+//                    verified in that order with the same stop. B = inf returns the exact answer.
 //   exact_scan     : Exact baseline: scan every object, verify, rank.
 //
 // All of them return the answer sorted by (vector score, id) and never return
@@ -133,6 +137,8 @@ std::vector<Hit> editann_search(const Index& idx, const Dataset& ds, const Query
 std::vector<Hit> witness_scan(const Index& idx, const Dataset& ds, const Query& q, QueryStats* st);
 std::vector<Hit> witness_scan_cf(const Index& idx, const Dataset& ds, const Query& q, QueryStats* st);
 std::vector<Hit> witness_sort(const Index& idx, const Dataset& ds, const Query& q, QueryStats* st);
+std::vector<Hit> witness_sort_budget(const Index& idx, const Dataset& ds, const Query& q, const SearchParams& sp,
+                                     QueryStats* st);
 std::vector<Hit> exact_scan(const Dataset& ds, const Query& q, QueryStats* st);
 
 // A_Q: group ids of the distinct length-ell substrings of s_q present in the

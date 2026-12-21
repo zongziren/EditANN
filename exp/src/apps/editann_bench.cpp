@@ -13,6 +13,8 @@
 //   --tau 2[,..]  --k 10  --methods editann,witness_scan,exact,ed_pre
 //                                 witness_scan_cf / witness_sort: Witness-Scan with the length and count
 //                                 tests; witness_sort verifies in vector order (both exact; query.h)
+//                                 witness_sort_budget: witness_sort's candidates in the queue order of
+//                                 EditANN (--nav-dist), the best --budget verified (graph-free control)
 //                                 ed_pre builds one Pass-Join-style index per tau (timed and
 //                                 sized separately: method_build_s, method_bytes)
 //   acorn_1, acorn_gamma          ACORN baselines (needs -DEDITANN_ACORN_DIR at configure time):
@@ -418,7 +420,7 @@ int main(int argc, char** argv) {
         };
         std::vector<Config> configs;
         for (const auto& m : methods) {
-            if (m != "editann" && m != "editann_ge" && m != "witness_scan" && m != "witness_scan_cf" && m != "witness_sort" && m != "exact" && m != "ed_pre" &&
+            if (m != "editann" && m != "editann_ge" && m != "witness_scan" && m != "witness_scan_cf" && m != "witness_sort" && m != "witness_sort_budget" && m != "exact" && m != "ed_pre" &&
                 m != "hnsw_pf" && m != "acorn_1" && m != "acorn_gamma" && m != "cgk_lsh" && m != "minhash_lsh")
                 throw std::runtime_error("unknown method '" + m + "'");
             if (m == "editann_ge") {
@@ -437,6 +439,8 @@ int main(int argc, char** argv) {
                         }
                         configs.push_back({m, b, uc != 0});
                     }
+            } else if (m == "witness_sort_budget") {
+                for (uint64_t b : budgets) configs.push_back({m, b, false});
             } else if (m == "hnsw_pf") {
                 for (uint64_t b : pf_budgets) configs.push_back({m, b, false});
             } else if (m == "cgk_lsh") {
@@ -632,6 +636,7 @@ int main(int argc, char** argv) {
                     else if (c.method == "witness_scan") r = witness_scan(idx, ds, qs[i], &st);
                     else if (c.method == "witness_scan_cf") r = witness_scan_cf(idx, ds, qs[i], &st);
                     else if (c.method == "witness_sort") r = witness_sort(idx, ds, qs[i], &st);
+                    else if (c.method == "witness_sort_budget") r = witness_sort_budget(idx, ds, qs[i], sp, &st);
                     else if (c.method == "ed_pre") r = ed_pre_search(ep, ds, qs[i], &st, timing);
                     else if (c.method == "acorn_1") r = acorn1.search(ds, qs[i], c.budget, &st);
                     else if (c.method == "acorn_gamma") r = acorng.search(ds, qs[i], c.budget, &st);
@@ -757,7 +762,8 @@ int main(int argc, char** argv) {
                                                   : cf.method == "editann_ge" ? (unsigned long long)ge.bytes() : 0ull;
                 const std::string bstr =
                     (cf.method == "editann" || cf.method == "editann_ge" || cf.method == "hnsw_pf" || cf.method == "acorn_1" ||
-                     cf.method == "acorn_gamma" || cf.method == "cgk_lsh" || cf.method == "minhash_lsh")
+                     cf.method == "acorn_gamma" || cf.method == "cgk_lsh" || cf.method == "minhash_lsh" ||
+                     cf.method == "witness_sort_budget")
                         ? budget_str(cf.budget)
                         : "-";
                 auto csv_method = [&](const std::string& m) -> std::string {
