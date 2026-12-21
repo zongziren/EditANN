@@ -400,12 +400,12 @@ IndexBytes index_bytes(const Index& idx, const Dataset& ds) {
     r.certificates = 4 * S.delta.size();
     for (const auto& b : idx.short_buckets) r.short_buckets += 8 + 4 * b.size();
     r.object_flags = idx.is_long.size();
-    for (const auto& o : G.occ) r.aux_occurrences += sizeof(Occurrence) * o.size();
-    r.aux_occurrences += sizeof(GroupStats) * G.stats.size();
+    for (const auto& o : G.occ) r.occurrences += sizeof(Occurrence) * o.size();
+    r.group_stats = sizeof(GroupStats) * G.stats.size();
     r.raw_vectors = 4ull * ds.size() * ds.dim;
     for (size_t x = 0; x < ds.size(); ++x) r.raw_strings += 4 * ds.str[x].size();
     r.total = r.dictionary + r.memberships + r.physical_edges + r.edge_labels + r.certificates + r.short_buckets +
-              r.object_flags;
+              r.object_flags + r.occurrences;
     return r;
 }
 
@@ -437,7 +437,8 @@ std::string describe_index_size(const Index& idx, const Dataset& ds) {
     o << "index_bytes: dictionary=" << b.dictionary << " memberships=" << b.memberships
       << " physical_edges=" << b.physical_edges << " edge_labels=" << b.edge_labels
       << " certificates=" << b.certificates << " short_buckets=" << b.short_buckets
-      << " object_flags=" << b.object_flags << " total_excl_raw=" << b.total << " aux_occurrences=" << b.aux_occurrences
+      << " object_flags=" << b.object_flags << " occurrences=" << b.occurrences << " total_excl_raw=" << b.total
+      << " group_stats=" << b.group_stats
       << " raw_vectors=" << b.raw_vectors << " raw_strings=" << b.raw_strings << "\n";
     return o.str();
 }

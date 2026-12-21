@@ -38,9 +38,9 @@ struct BuildStats {
 };
 
 // Logical index size in bytes (array payload: element size x count; no
-// allocator or hash-table overhead). total excludes the raw vectors and
-// strings and the diagnostic per-object occurrence lists (aux_occurrences),
-// which the query does not read.
+// allocator or hash-table overhead). total covers every structure a query reads,
+// including the per-object witness occurrences used by the candidate test; it
+// excludes the raw vectors and strings and the per-group build statistics.
 struct IndexBytes {
     uint64_t dictionary = 0;      // witness values (4 bytes per code point) + group id + portal per group
     uint64_t memberships = 0;     // postings V_g (4 bytes per membership)
@@ -49,7 +49,8 @@ struct IndexBytes {
     uint64_t certificates = 0;    // delta_uv (4 bytes per edge) when stored
     uint64_t short_buckets = 0;   // short-string ids by length
     uint64_t object_flags = 0;    // is_long (1 byte per object)
-    uint64_t aux_occurrences = 0; // per-object occurrences + per-group build stats (not used by queries)
+    uint64_t occurrences = 0;     // per-object witness occurrences O_x (position + value id, 8 bytes each)
+    uint64_t group_stats = 0;     // per-group build statistics (size, components, ...; not read by queries)
     uint64_t raw_vectors = 0;     // n * dim * 4 (for reference, not in total)
     uint64_t raw_strings = 0;     // sum |s_x| * 4 (code points, for reference, not in total)
     uint64_t total = 0;

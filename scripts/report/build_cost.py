@@ -10,7 +10,8 @@ Inputs (per dataset key, scripts/run/build_cost.sh; all builds with 32 threads):
          gamma is listed; the one used in the main comparison (ACG of scripts/common/config.sh) is marked.
   pgvector: result/pgvector/<key>_import.txt (index_build_seconds, table_bytes, index_bytes)
 Definitions:
-  index bytes (excl. raw) = structures without the raw vectors and strings (EditANN bytes_total + GE sidecar;
+  index bytes (excl. raw) = structures without the raw vectors and strings (EditANN bytes_total, which includes
+     the per-object witness occurrences read by the candidate test, + GE sidecar;
      baselines: method_bytes as reported by editann_bench). ACORN and pgvector store the vectors inside the
      index, so for them 'excl. raw' = file/relation size - n*dim*4 (derived; marked '~').
   incl. raw = excl. raw + raw vectors (n*dim*4) + raw strings (UTF-8 bytes of strings.txt without newlines).
@@ -68,7 +69,7 @@ def main():
     hdr = ["dataset", "method", "build_s", "build_vmhwm_gb", "query_vmhwm_gb", "bytes_excl_raw_gb",
            "bytes_incl_raw_gb", "note"]
     bhdr = ["dataset", "n", "dim", "dictionary", "memberships", "physical_edges", "edge_labels", "certificates",
-            "short_buckets", "ge_sidecar", "total_excl_raw", "raw_vectors", "raw_strings", "num_physical_edges",
+            "short_buckets", "occurrences_flags", "ge_sidecar", "total_excl_raw", "raw_vectors", "raw_strings", "num_physical_edges",
             "num_label_incidences", "groups", "build_s", "ge_build_s"]
     out, brk, missing = [], [], []
     for key in KEYS:
@@ -87,8 +88,10 @@ def main():
                         float(r["vmhwm_build_kb"]) * KB_GB,
                         float(eaq[0]["vmhwm_kb"]) * KB_GB if eaq else None, tot / GB, (tot + raw) / GB,
                         "build_s includes the GE sidecar" if ge else ""])
-            brk.append([key, n, dim] + [int(float(r[c])) for c in ("bytes_dictionary", "bytes_memberships",
-                       "bytes_edges", "bytes_labels", "bytes_certs", "bytes_short")]
+            parts = [int(float(r[c])) for c in ("bytes_dictionary", "bytes_memberships", "bytes_edges",
+                                                "bytes_labels", "bytes_certs", "bytes_short")]
+            # the rest of bytes_total: per-object witness occurrences and the 1-byte long/short flag per object
+            brk.append([key, n, dim] + parts + [int(float(r["bytes_total"])) - sum(parts)]
                        + [int(ge), int(tot), rv, rs, int(r["edges"]), int(r["label_incidences"]), int(r["groups"]),
                           float(r["build_s"]), float(r["ge_build_s"])])
         else:
