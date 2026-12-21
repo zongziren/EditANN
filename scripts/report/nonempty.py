@@ -11,8 +11,8 @@ and the previous values kept as qps_all / mean_ms_all. A CSV without per-query f
 does not write one) is copied unchanged and listed in result/nonempty/README.md. Manifests (*.txt) are
 copied as they are.
 Same query set: when a baseline of a main-comparison cell ran on the first n < 1000 test queries, the EditANN
-rows of that cell restricted to the same n queries are written to <cell>_eaq<n>.csv, and report/main.py
-uses them for that baseline's speed-up.
+rows of that cell (parts ea and eadn) restricted to the same n queries are written to <cell>_eaq<n>.csv, and
+report/main.py uses them for that baseline's speed-up.
 Usage: python3 scripts/report/nonempty.py
 """
 import csv
@@ -97,8 +97,17 @@ def main():
               for r in read(g) if int(r["queries"]) < 1000}
         if not ns:
             continue
-        idx = per_query(f"{SRC}/main/pq/{os.path.basename(f)}")
-        rows = [r for r in read(f) if r["method"].startswith("editann")]
+        # the main budget grid (_ea) and the extra budgets (_eadn), as in the full EditANN curve
+        idx, rows = defaultdict(dict), []
+        for part in (f, cell + "_eadn.csv"):
+            if not os.path.exists(part):
+                continue
+            pq = f"{SRC}/main/pq/{os.path.basename(part)}"
+            if not os.path.exists(pq):
+                raise SystemExit(f"{part}: no per-query file for the first-n curve")
+            for kk, v in per_query(pq).items():
+                idx[kk].update(v)
+            rows += [r for r in read(part) if r["method"].startswith("editann")]
         for n in sorted(ns):
             write(f"{DST}/main/{os.path.basename(cell)}_eaq{n}.csv", recompute(rows, idx, n))
     os.makedirs(DST, exist_ok=True)
