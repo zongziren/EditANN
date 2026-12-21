@@ -15,6 +15,8 @@
 #         and with verification in vector order (witness_sort)
 #   eadn / pfdn  extra EditANN budgets / HNSW-PF K_max values XB near recall 0.90 and 0.95 (chosen from the
 #         ea / pf / pfx results by scripts/run/extra_budgets.py; merged into the curves)
+#   eaw   EditANN on the first MQ test queries (default 300; warmup 0, repeats 1; counters only, not used for
+#         QPS): the work table compares baselines that ran on these queries with it (scripts/report/work.py)
 # 1000 test queries, warmup 1, repeats 3. A part listed in MQS of scripts/common/config.sh runs on the
 # first n test queries (one run would exceed three hours); MQ=<n> overrides it. The CSV tag then ends in "_q<n>".
 # Usage: [MQ=300] [XB=..] scripts/run/main.sh <key> <part>
@@ -28,6 +30,7 @@ BUD=1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000
 PFB=10,12,15,20,30,40,50,70,100,150,200,300,500,1000,2000,5000,10000,100000
 MHB=1,2,3,4,6,8,12,16,24,32,48,64,96,128,192,256,384,512
 CGKM=4,6,8,10,12,16,20,24,32,48,64,96,128,192,256,384,512
+[ "$part" = eaw ] && MQ=${MQ:-300}
 MQ=${MQ:-$(mq $part)}
 O=result/main
 mkdir -p $O/pq
@@ -50,6 +53,7 @@ r=[float(x['recall']) for x in csv.DictReader(open('$out.tmp')) if x['budget']==
 print(1 if r and max(r) < 0.95 else 0)\")
 if [ \"\$low\" = 1 ]; then \$B/editann_bench $common $ea --budget 50000,100000 --warmup 1 --repeats 3 --threads 1 --tag ${tag}_ea --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp; fi
 \$B/editann_bench $common --methods witness_scan --warmup 1 --repeats 3 --threads 1 --tag ${tag}_ws --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
+  eaw) cmds="\$B/editann_bench $common $ea --budget \$BUD --warmup 0 --repeats 1 --threads 1 --tag ${tag}_eaw --out $out.tmp --manifest $out.build.txt" ;;
   ead) cmds="\$B/editann_bench $common $ea --budget \$BUD --warmup 0 --repeats 1 --threads 1 --detailed-timing 1 --tag ${tag}_ead --out $out.tmp --manifest $out.build.txt" ;;
   pf)  cmds="\$B/editann_bench $common --methods hnsw_pf,ed_pre --hnsw-index $H --pf-budget $PFB --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pf --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
   pfx) cmds="\$B/editann_bench $common --methods hnsw_pf --hnsw-index $H --pf-budget 200000,300000 --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pfx --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
