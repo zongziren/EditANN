@@ -20,7 +20,7 @@ cfg "$key"
 EF=${EF:-40}; MST=${MST:-1000,3000,10000,30000,100000,300000,1000000}; SB=${SB:-48GB}; VSFX=${VSFX:-}
 [ $stage = test ] && CONFIGS=${CONFIGS:-$PGT}
 grid="--ef $EF --max-scan-tuples $MST"; [ -n "${CONFIGS:-}" ] && grid="--configs $CONFIGS"
-cls=$CLS
+cls=$VCLS
 t=t_$key
 conn="host=$HOME/opt/pgrun port=55432 dbname=editann"
 head="B=$BIN

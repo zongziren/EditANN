@@ -5,7 +5,7 @@ Inputs (per dataset key, scripts/run/build_cost.sh; all builds with 32 threads):
   result/build_cost/<key>_<step>.csv, steps ea (fresh EditANN build + GE sidecar), eaq (EditANN queries,
   1 thread), base0 (exact scan only: data + EditANN index loaded), pf / pfq (HNSW-PF build / load + query),
   edpre, mh, cgkL<L>
-  ACORN: result/acorn/<key>_val_<cls>_tau<t>_<variant>_build.txt ("built seconds=.. vmhwm_kb=..") and
+  ACORN: result/acorn/<key>_val_<vcls>_tau<t>_<variant>_build.txt ("built seconds=.. vmhwm_kb=..") and
          the index file result/index/acorn/<D>_M32_<variant>.acorn_*; query VmHWM from the val CSV. Every built
          gamma is listed; the one used in the main comparison (ACG of scripts/common/config.sh) is marked.
   pgvector: result/pgvector/<key>_import.txt (index_build_seconds, table_bytes, index_bytes)
@@ -37,7 +37,7 @@ KB_GB = 1024 / 1e9
 
 
 def cfg(key):
-    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $D; echo $CLS; echo $TAU; "
+    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $D; echo $VCLS; echo $TAU; "
                           "echo $CGKL; echo $ACG"], capture_output=True, text=True, check=True).stdout.split("\n")
     return out[0], out[1].split()[0], int(out[2]), out[3].split(), int(out[4])
 

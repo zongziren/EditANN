@@ -7,12 +7,13 @@
 #         Output result/fq_size/<key>_<query set>_tau<t>.csv (query,fq_size).
 #   op    (timing jobs) the op queries (1000 each): EditANN final configuration and ED-Pre at every
 #         candidate tau, HNSW-PF at the selected tau; warmup 1, repeats 1.
-#         Output result/edit_ops/<key>_op<type>_tau<t>.csv (+ pq/ per-query file).
+#         Output result/edit_ops/<key>_<set>_tau<t>.csv for the sets OPS of scripts/common/config.sh (+ pq/).
 #   tau   (timing jobs) the test queries (1000) at every candidate tau: EditANN final
 #         configuration, HNSW-PF and ED-Pre; warmup 1, repeats 1.
 #         Output result/tau/<key>_<query set>_tau<t>.csv (+ pq/ per-query file).
 # Extra budgets: with XBUD=50000,100000 the op/tau stages run EditANN only, with these budgets, into
-# result/edit_ops_large and result/tau_large (used for SIFT, whose main grid reaches B = 100000;
+# result/edit_ops_large and result/tau_large (used for the SIFT edit-operation sets, on which EditANN does
+# not reach recall 0.90 within B = 20000;
 # scripts/report/query_variation.py merges them into the summary).
 # Usage: [XBUD=50000,100000] scripts/run/query_variation.sh <key> <fq|op|tau>
 set -euo pipefail
@@ -61,7 +62,7 @@ fq)
   F=result/fq_size; mkdir -p $F
   cmds=""
   for t in $TAUS; do
-    for c in opins opdel opsub opmix $CLS; do
+    for c in $OPS $CLS; do
       o=$F/${key}_${c}_tau$t.csv
       cmds+="[ -s $o ] || { \$B/generate_groundtruth --vectors dataset/$D/vectors.fvecs --strings dataset/$D/strings.txt \
 --queries dataset/$D/query_test_$c.txt --source-ids dataset/$D/source_ids_test_$c.txt --tau $t --k 10 --metric $M \
@@ -76,7 +77,7 @@ EOT
   echo "ran fq job for $key" ;;
 op)
   O=result/edit_ops$X; mkdir -p $O/pq
-  for c in opins opdel opsub opmix; do
+  for c in $OPS; do
     for t in $TAUS; do
       o=$O/${key}_${c}_tau$t.csv
       if [ -n "$X" ]; then job ops${X}_${key}_${c}_tau$t $o "$(runs $c $t $o ea)"

@@ -25,7 +25,7 @@ KEYS = ["ssh", "bgl", "proteingym", "uniprot", "oas", "gg2", "sift", "gist"]
 
 
 def cfg(key):
-    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $D; echo $CLS; echo $TAU"],
+    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $D; echo $VCLS; echo $TAU"],
                          capture_output=True, text=True, check=True).stdout.split("\n")
     return out[0], out[1].split()[0], int(out[2])
 

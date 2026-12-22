@@ -36,8 +36,9 @@ Splits: `val` (parameter selection of the baselines) and `test` (all reported nu
    The log datasets and the SIFT/GIST pairings share the Loghub preprocessing described in
    `loghub_ssh_dn600k/README.md` and `loghub_bgl_dn1m/README.md`.
 2. **Queries and ground truth**: `scripts/data/prepare_queries.sh <key>`. It generates the val/test queries
-   (query set `CLS` of `scripts/common/config.sh`) with fixed seeds, the re-embedded queries (ProteinGym, OAS, GG2), the
-   edit-operation query sets (SSH, UniParc, OAS, SIFT), and the ground truth for every tau used in the
+   (test query set `CLS` and validation query set `VCLS` of `scripts/common/config.sh`) with fixed seeds, the
+   re-embedded queries (ProteinGym, OAS, GG2), the test queries of SIFT and GIST with the official query vectors,
+   the edit-operation query sets (SSH, UniParc, OAS, SIFT), and the ground truth for every tau used in the
    paper. Running it on the same strings and vectors reproduces the paper's query files byte for byte.
 3. **Index**: `scripts/data/build_index.sh <key>` builds the EditANN index with the final configuration.
 

@@ -3,14 +3,18 @@
 #   1. val/test queries (1000 + 1000, seeds 101 / 202) with scripts/data/make_queries.py:
 #        ssh, uniprot, proteingym: --query noise, e ~ U{0..3} edits
 #        oas: e ~ U{1..8}, gg2: e ~ U{1..12}; insertion/deletion/substitution weights 0.1/0.1/0.8
-#        bgl: --query heldout; sift, gist: --query heldout_string
+#        bgl: --query heldout; sift, gist: --query heldout_string (validation queries)
+#      sift, gist: test queries heldout_vector, the strings of heldout_string with the official query vectors
+#      (scripts/data/make_heldout_vector_queries.py; QUERY_FVECS, default dataset/<key>/<key>/<key>_query.fvecs
+#      of the TEXMEX archive, see the dataset's README.md)
 #   2. proteingym, oas, gg2: the query vector is re-embedded from the edited string (query set
 #      noise_reembed, scripts/data/reembed_noise_queries.py with the dataset's own embed.py; EMBED_PYTHON =
 #      the Python environment of that model)
-#   3. ssh, uniprot, oas, sift: the four edit-operation query sets of Section 5.3 (scripts/data/make_op_queries.py)
+#   3. ssh, uniprot, oas, sift: the four edit-operation query sets of Section 5.3 (scripts/data/make_op_queries.py;
+#      on SIFT with the official query vectors, scripts/data/make_ophv_queries.py)
 #   4. ground truth (generate_groundtruth, k = 10, the dataset's metric, 5 queries checked against the
 #      independent oracle) for val and test at the default tau, and for test at every tau of the tau study.
-# Usage: [PYTHON=python3] [EMBED_PYTHON=...] scripts/data/prepare_queries.sh <key>
+# Usage: [PYTHON=python3] [EMBED_PYTHON=...] [QUERY_FVECS=...] scripts/data/prepare_queries.sh <key>
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 . scripts/common/config.sh
@@ -36,16 +40,21 @@ case $key in proteingym|oas|gg2)
   [ -s $DD/query_test_noise_reembed.txt ] || $PY scripts/data/reembed_noise_queries.py --dataset $DD \
     --python "${EMBED_PYTHON:-$PY}" --work result/reembed/$key --procs 4 --threads 8 ;;
 esac
+case $key in sift|gist)
+  [ -s $DD/query_test_heldout_vector.txt ] || $PY scripts/data/make_heldout_vector_queries.py --dataset $DD \
+    --vectors "${QUERY_FVECS:-dataset/$key/$key/${key}_query.fvecs}" ;;
+esac
 gt() {  # <split> <class> <tau>
   local g=$DD/groundtruth_$1_$2_tau$3.txt
   [ -s $g ] || { $B/generate_groundtruth --vectors $DD/vectors.fvecs --strings $DD/strings.txt \
     --queries $DD/query_$1_$2.txt --source-ids $DD/source_ids_$1_$2.txt --tau $3 --k 10 --metric $M \
     --check-oracle 5 --out $g.tmp && mv $g.tmp $g; }
 }
-gt val $CLS $TAU
+gt val $VCLS $TAU
 for t in $TAUS; do gt test $CLS $t; done
 if [ "$OPMAX" -gt 0 ]; then
   [ -s $DD/query_test_opmix.txt ] || $PY scripts/data/make_op_queries.py --dataset $DD --query $base --max-edits $OPMAX
-  for op in ins del sub mix; do for t in $TAUS; do gt test op$op $t; done; done
+  [ "$CLS" = heldout_vector ] && { [ -s $DD/query_test_ophvmix.txt ] || $PY scripts/data/make_ophv_queries.py --dataset $DD; }
+  for c in $OPS; do for t in $TAUS; do gt test $c $t; done; done
 fi
 echo "queries and ground truth ready for $key ($DD)"

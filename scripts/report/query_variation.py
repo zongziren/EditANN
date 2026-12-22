@@ -3,10 +3,11 @@
 
 Inputs (scripts/run/query_variation.sh; first 1000 test queries, warmup 1, 1 repetition; EditANN 1 thread,
 HNSW-PF and ED-Pre 16 threads; main index of the dataset, whose T is the largest candidate tau):
-  op   result/edit_ops/<key>_op<ins|del|sub|mix>_tau<t>.csv (+ pq/ per-query file); for SIFT the EditANN
-       budgets 50000 and 100000 (the SIFT grid of the main comparison reaches 100000) are in result/edit_ops_large/ (same name) and
+  op   result/edit_ops/<key>_<set>_tau<t>.csv for the operation sets OPS of scripts/common/config.sh
+       (op<ins|del|sub|mix>; SIFT: ophv<ins|del|sub|mix>) (+ pq/ per-query file); for SIFT the EditANN
+       budgets 50000 and 100000 are in result/edit_ops_large/ (same name) and
        enter the summary only; the strata use the per-query files of result/edit_ops (budgets up to 20000)
-  tau  result/tau/<key>_<cls>_tau<t>.csv (+ pq/); SIFT noise budgets 50000 / 100000 in
+  tau  result/tau/<key>_<cls>_tau<t>.csv (+ pq/); budgets 50000 / 100000, where run, in
        result/tau_large/ (same name, summary only, as for edit_ops_large)
   |F_Q| per query: result/fq_size/<key>_<query set>_tau<t>.csv (query,fq_size)
   |D_S| / n: the "|D_L|=.. |D_S|=.." line of the run manifest (.build.txt)
@@ -30,16 +31,15 @@ from collections import defaultdict
 import curves as L
 
 TAUS = {"ssh": [1, 2, 3], "uniprot": [2, 3, 5, 8, 10], "oas": [2, 4, 6, 8], "sift": [1, 2, 3]}
-OPS = ["opins", "opdel", "opsub", "opmix"]
 RECS = (0.90, 0.95)
 FQ_BINS = [(0, 0, "0"), (1, 9, "1-9"), (10, 99, "10-99"), (100, 999, "100-999"), (1000, 9999, "1e3-1e4"),
            (10000, 1 << 62, ">=1e4")]
 
 
 def cfg(key):
-    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $D; echo $CLS; echo $TAU"],
+    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $D; echo $CLS; echo $TAU; echo $OPS"],
                          capture_output=True, text=True, check=True).stdout.split("\n")
-    return out[0], out[1].split(), int(out[2])
+    return out[0], out[1].split(), int(out[2]), out[3].split()
 
 
 def query_lengths(D, cls):
@@ -161,8 +161,8 @@ def main():
           "## Summary", "", "| " + " | ".join(shdr) + " |", "|" + "---|" * len(shdr)]
     srows, strows, missing = [], [], []
     for key, taus in TAUS.items():
-        D, classes, sel = cfg(key)
-        cl = OPS if a.mode == "op" else classes
+        D, classes, sel, ops = cfg(key)
+        cl = ops if a.mode == "op" else classes
         for c in cl:
             qlen = query_lengths(D, c) if os.path.exists(f"dataset/{D}/query_test_{c}.txt") else []
             for t in taus:

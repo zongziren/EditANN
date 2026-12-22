@@ -150,7 +150,7 @@ scripts/run/pgvector_jobs.sh $K test                     # test grid of the pape
 
 # 5.3 (edit operations and tau: ssh, uniprot, oas, sift; k: every dataset)
 for st in fq op tau; do scripts/run/query_variation.sh $K $st; done
-XBUD=50000,100000 scripts/run/query_variation.sh sift op # (and tau) larger budgets on SIFT
+XBUD=50000,100000 scripts/run/query_variation.sh sift op # larger budgets on the SIFT operation sets
 scripts/run/k.sh $K gt; scripts/run/k.sh $K time
 
 # 5.5 (every dataset; edge layout: uniprot, oas) and 5.6 (ablations and sweep: oas, sift)

@@ -3,7 +3,7 @@
 #   build: one build job per variant (ACORN-1: M=32, M_beta=64; ACORN-gamma: M=32, M_beta=32,
 #          gamma in GAMMAS), 32 threads; index files result/index/acorn/<D>_M32_<variant>.acorn_{1,gamma}.
 #          A memory estimate n*M*gamma*4 bytes + vectors is printed; variants estimated above 60 GB are skipped.
-#   time:  one timing job per variant: first 300 val queries at the selected tau,
+#   time:  one timing job per variant: first 300 val queries (query set VCLS) at the selected tau,
 #          efSearch grid EFS, warmup 0, repeats 1 (validation; report/acorn.py chooses ACORN-gamma).
 #   test:  (main comparison) one timing job per variant for ACORN-1 and the ACORN-gamma chosen on validation
 #          queries (ACG of scripts/common/config.sh): the test queries at the selected tau (first MQ, default
@@ -26,7 +26,7 @@ EFS=${EFS:-16,32,64,128,256,512,1024,2048,4096,8192}
 MQ=${MQ:-$(mq acorn)}
 A=result/index/acorn; O=result/acorn
 mkdir -p $A $O result/main/pq
-cls=$CLS
+cls=$VCLS
 dim=$(od -An -t d4 -N4 dataset/$D/vectors.fvecs | tr -d " ")
 n=0
 for v in ${VARIANTS:-one $(for g in $GAMMAS; do echo g$g; done)}; do
