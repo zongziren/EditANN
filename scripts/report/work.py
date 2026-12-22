@@ -2,8 +2,9 @@
 """Section 5.2, work per query at recall@10 0.95 (reads result files only).
 
 Inputs (scripts/run/main.sh, QPS-independent counters): result/nonempty/main/<key>_test_<cls>_tau<t>_<part>.csv,
-parts ea (EditANN and Witness-Scan), pf (HNSW-PF and ED-Pre), pfx, mh, cgk; part eaw (EditANN on the first n test
-queries, for baselines that ran on these queries only).
+parts ea (EditANN and Witness-Scan), eadn, pf (HNSW-PF and ED-Pre), pfx, pfdn, mh, cgk, i.e., the parameter grids of
+the curves; part eaw (EditANN on the first n test queries, for baselines that ran on these queries only), which must
+hold every EditANN budget of ea and eadn.
   EditANN   the smallest budget whose recall reaches 0.95: objects expanded and exact threshold tests
   baselines the highest-QPS setting whose recall reaches 0.95: exact threshold tests
   tests     ed_calls + short_ed_calls (per query, mean over the queries of the run)
@@ -40,6 +41,10 @@ def tests(r):
     return float(r["ed_calls"]) + float(r["short_ed_calls"])
 
 
+def budgets(rows):
+    return {r["budget"] for r in rows if method_of(r) == "editann" and r["budget"] != "inf"}
+
+
 def fastest_at(rows, method, rec):
     ok = [x for x in rows if method_of(x) == method and x["budget"] != "inf" and float(x["recall"]) >= rec]
     if not ok:
@@ -63,7 +68,7 @@ def main():
         cell = os.path.join(a.dir, f"{key}_test_{cls}_tau{tau}")
         rows = []
         for f in sorted(glob.glob(cell + "_*.csv")):
-            if re.search(r"_(ea|pfx?|mh|cgk)\.csv$", f):
+            if re.search(r"_(ea|eadn|pfx?|pfdn|mh|cgk)\.csv$", f):
                 rows += L.read_rows(f)
         ea = fastest_at(rows, "editann", 0.95)
         if ea is None:
@@ -83,6 +88,10 @@ def main():
                 ref = fastest_at(sub, "editann", 0.95)
                 if ref is None:
                     raise SystemExit(f"{key}: {m} ran on {n} queries; run scripts/run/main.sh {key} eaw (MQ={n})")
+                lack = budgets(rows) - budgets(sub)
+                if lack:
+                    raise SystemExit(f"{f}: no rows for the EditANN budgets {sorted(lack, key=float)} of the main "
+                                     "comparison; move it away and run part eaw with the extra budgets (XB)")
             q = f" (q{n}; EditANN {tests(ref):.1f} at B={ref['budget']})" if n < 1000 else ""
             cells.append(f"{tests(r):.1f}{q} ({tests(r) / tests(ref):.2f}x)")
         md.append(f"| {NAME[key]} | {ea['budget']} | {float(ea['expanded']):.1f} | {tests(ea):.1f} | "

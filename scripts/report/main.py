@@ -100,19 +100,23 @@ def ea_frontier_for(d, key, cls, tau, pts, nq, k):
 
 
 def ea_budget_stats(d, key, cls, tau, r):
-    """EditANN at the smallest budget whose recall >= r: (budget, mean latency of empty-F_Q queries, shortfall share)."""
+    """EditANN at the smallest budget (parts ea and eadn, the grid of the curves) whose recall >= r: (budget, mean
+    latency of empty-F_Q queries, shortfall share, number of empty-F_Q queries)."""
     f = os.path.join(d, f"{key}_test_{cls}_tau{tau}_ea.csv")
     pq = os.path.join(d, "pq", f"{key}_test_{cls}_tau{tau}_ea.csv")
     if not os.path.exists(pq):  # result/nonempty keeps no per-query files
         pq = os.path.join("result/main/pq", f"{key}_test_{cls}_tau{tau}_ea.csv")
     if not os.path.exists(f) or not os.path.exists(pq):
         return None
-    ok = [x for x in L.read_rows(f) if x["method"].startswith("editann") and x["budget"] != "inf"
+    ok = [(x, src) for src in (f, f[:-len("_ea.csv")] + "_eadn.csv") if os.path.exists(src)
+          for x in L.read_rows(src) if x["method"].startswith("editann") and x["budget"] != "inf"
           and float(x["recall"]) >= r]
     if not ok:
         return None
-    row = min(ok, key=lambda x: float(x["budget"]))
+    row, src = min(ok, key=lambda x: float(x[0]["budget"]))
     b = row["budget"]
+    if src != f:
+        pq = pq[:-len("_ea.csv")] + "_eadn.csv"
     q = [x for x in L.read_rows(pq) if x["method"].startswith("editann") and x["budget"] == b]
     emp = [float(x["lat_ms"]) for x in q if x["empty_fq"] == "1"]
     sf = int(row["shortfall_queries"]) / max(1, int(row["queries"]))  # queries with fewer than k_Q legal answers

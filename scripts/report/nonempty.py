@@ -8,8 +8,8 @@ row (matched on tag, method, budget, use_certs, entry_k):
   qps     = 1000 * (number of queries with nonempty F_Q) / (sum of their mean latencies over the measured passes)
   mean_ms = mean latency over the same queries
 and the previous values kept as qps_all / mean_ms_all. Only the CSVs that carry no timing used for QPS have no
-per-query file and are copied unchanged (NO_PQ: the detailed-timing part ead, the work-count part eaw, and the
-index-build CSVs *_build.csv); for any other CSV a missing per-query file is an error. Checks (an error stops the
+per-query file and are copied unchanged (NO_PQ: the detailed-timing parts ead and eaddn, the work-count part eaw,
+and the index-build CSVs *_build.csv); for any other CSV a missing per-query file is an error. Checks (an error stops the
 script): per row, the per-query file holds every query 0..queries-1 exactly once; within a main-comparison cell
 (<key>_test_<set>_tau<t>), every file agrees on which queries have an empty F_Q. Manifests (*.txt) are copied as
 they are.
@@ -28,7 +28,7 @@ from collections import defaultdict
 SRC, DST = "result", "result/nonempty"
 DIRS = ["main", "edit_ops", "edit_ops_large", "tau", "tau_large", "k", "ablation", "sweep"]
 KEY = ("tag", "method", "budget", "use_certs", "entry_k")
-NO_PQ = re.compile(r"_(ead|eaw|build)\.csv$")  # no timing used for QPS
+NO_PQ = re.compile(r"_(ead|eaddn|eaw|build)\.csv$")  # no timing used for QPS
 
 
 def key_of(r):

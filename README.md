@@ -124,7 +124,7 @@ of each script lists its stages, grids and outputs.
 | 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/work.py`, `report/preload.py`, `report/acorn.py`, `report/pgvector.py` |
 | 5.3 edit operations, tau | `run/query_variation.sh` | `result/edit_ops/`, `result/tau/`, `result/fq_size/` | `report/query_variation.py` |
 | 5.3 result size k | `run/k.sh` | `result/k/` | `report/k.py` |
-| 5.4 query-time breakdown | `run/main.sh` (part `ead`) | `result/main/` | `report/breakdown.py` |
+| 5.4 query-time breakdown | `run/main.sh` (parts `ead`, `eaddn`) | `result/main/` | `report/breakdown.py` |
 | 5.5 build time and index size | `run/build_cost.sh` | `result/build_cost/` | `report/build_cost.py` |
 | 5.6 ablations, parameter sweep | `run/ablation.sh`, `run/sweep.sh` | `result/ablation/`, `result/sweep/` | `report/ablation.py`, `report/sweep.py` |
 
@@ -136,9 +136,9 @@ scripts/data/build_index.sh $K                           # EditANN index of the 
 # 5.2 main comparison
 for p in ea ead pf mh cgk wsc; do scripts/run/main.sh $K $p; done
 scripts/run/main.sh $K pfx                               # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
-XB=$(python3 scripts/run/extra_budgets.py $K ea) && [ -n "$XB" ] && XB=$XB scripts/run/main.sh $K eadn
+XB=$(python3 scripts/run/extra_budgets.py $K ea) && [ -n "$XB" ] && for p in eadn eaddn; do XB=$XB scripts/run/main.sh $K $p; done
 XB=$(python3 scripts/run/extra_budgets.py $K pf) && [ -n "$XB" ] && XB=$XB scripts/run/main.sh $K pfdn
-scripts/run/main.sh $K eaw                               # oas, gg2: EditANN work on the first 300 queries
+XB=$(python3 scripts/run/extra_budgets.py $K ea) scripts/run/main.sh $K eaw   # oas, gg2: EditANN work on the first 300 queries
 scripts/run/preload.sh $K                                # per-query P_Q (share of preloaded queries; no search)
 scripts/run/acorn.sh $K build                            # ACORN-1 and ACORN-gamma, gamma in GAMMAS (12 80 256)
 scripts/run/acorn.sh $K time                             # validation (report/acorn.py chooses gamma)

@@ -15,8 +15,10 @@
 #         and with verification in vector order (witness_sort)
 #   eadn / pfdn  extra EditANN budgets / HNSW-PF K_max values XB near recall 0.90 and 0.95 (chosen from the
 #         ea / pf / pfx results by scripts/run/extra_budgets.py; merged into the curves)
+#   eaddn ead at the budgets XB of eadn, so that the breakdown has the budget grid of the curves
 #   eaw   EditANN on the first MQ test queries (default 300; warmup 0, repeats 1; counters only, not used for
-#         QPS): the work table compares baselines that ran on these queries with it (scripts/report/work.py)
+#         QPS), at the budgets of ea and those of XB (the budgets of eadn): the work table compares baselines
+#         that ran on these queries with it (scripts/report/work.py)
 # 1000 test queries, warmup 1, repeats 3. A part listed in MQS of scripts/common/config.sh runs on the
 # first n test queries (one run would exceed three hours); MQ=<n> overrides it. The CSV tag then ends in "_q<n>".
 # Usage: [MQ=300] [XB=..] scripts/run/main.sh <key> <part>
@@ -53,7 +55,7 @@ r=[float(x['recall']) for x in csv.DictReader(open('$out.tmp')) if x['budget']==
 print(1 if r and max(r) < 0.95 else 0)\")
 if [ \"\$low\" = 1 ]; then \$B/editann_bench $common $ea --budget 50000,100000 --warmup 1 --repeats 3 --threads 1 --tag ${tag}_ea --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp; fi
 \$B/editann_bench $common --methods witness_scan --warmup 1 --repeats 3 --threads 1 --tag ${tag}_ws --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
-  eaw) cmds="\$B/editann_bench $common $ea --budget \$BUD --warmup 0 --repeats 1 --threads 1 --tag ${tag}_eaw --out $out.tmp --manifest $out.build.txt" ;;
+  eaw) cmds="\$B/editann_bench $common $ea --budget \$BUD${XB:+,$XB} --warmup 0 --repeats 1 --threads 1 --tag ${tag}_eaw --out $out.tmp --manifest $out.build.txt" ;;
   ead) cmds="\$B/editann_bench $common $ea --budget \$BUD --warmup 0 --repeats 1 --threads 1 --detailed-timing 1 --tag ${tag}_ead --out $out.tmp --manifest $out.build.txt" ;;
   pf)  cmds="\$B/editann_bench $common --methods hnsw_pf,ed_pre --hnsw-index $H --pf-budget $PFB --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pf --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
   pfx) cmds="\$B/editann_bench $common --methods hnsw_pf --hnsw-index $H --pf-budget 200000,300000 --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pfx --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
@@ -63,6 +65,8 @@ if [ \"\$low\" = 1 ]; then \$B/editann_bench $common $ea --budget 50000,100000 -
   wsc) cmds="\$B/editann_bench $common --methods witness_scan_cf,witness_sort --warmup 1 --repeats 3 --threads 1 --tag ${tag}_wsc --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
   eadn) [ -n "${XB:-}" ] || { echo "part eadn needs XB (extra EditANN budgets)" >&2; exit 1; }
        cmds="\$B/editann_bench $common $ea --budget $XB --warmup 1 --repeats 3 --threads 1 --tag ${tag}_eadn --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
+  eaddn) [ -n "${XB:-}" ] || { echo "part eaddn needs XB (the EditANN budgets of part eadn)" >&2; exit 1; }
+       cmds="\$B/editann_bench $common $ea --budget $XB --warmup 0 --repeats 1 --threads 1 --detailed-timing 1 --tag ${tag}_eaddn --out $out.tmp --manifest $out.build.txt" ;;
   pfdn) [ -n "${XB:-}" ] || { echo "part pfdn needs XB (extra HNSW-PF candidate counts)" >&2; exit 1; }
        cmds="\$B/editann_bench $common --methods hnsw_pf --hnsw-index $H --pf-budget $XB --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pfdn --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
   *) echo "unknown part $part" >&2; exit 1 ;;
