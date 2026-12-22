@@ -107,6 +107,7 @@ struct QueryStats {
     uint64_t short_ed_calls = 0;
     uint64_t short_feasible = 0;
     uint64_t scan_candidates = 0;     // witness_scan(_cf) / witness_sort: distinct objects in the active postings
+    uint64_t scored_candidates = 0;   // witness_sort(_budget): candidates after the length and count tests, scored by vector distance
     uint64_t returned = 0;
     uint64_t pf_rounds = 0;           // hnsw_pf: overfetch rounds
     uint64_t ge_dist = 0;             // global entry: distance computations of the entry HNSW search

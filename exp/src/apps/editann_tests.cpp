@@ -1624,6 +1624,12 @@ static void test_nav_dist(std::mt19937_64& rng, int rounds) {
                 CHECK(legal_answer(ds, q, wb));
                 if (!bst.fallback_full_scan) CHECK(bst.ed_calls <= B);
                 if (B == kUnlimited) CHECK(same_hits(wb, truth));
+                // the scored objects are the candidates after the length and count tests, i.e. the objects
+                // that Witness-Scan+CF verifies; the scan counts every distinct object of the active postings
+                QueryStats cst;
+                witness_scan_cf(idx, ds, q, &cst);
+                if (!bst.fallback_full_scan)
+                    CHECK(bst.scored_candidates == cst.ed_calls && bst.scored_candidates <= bst.scan_candidates);
             }
         }
         if (r == 0) {  // nav on a dataset of another metric / dimension is refused

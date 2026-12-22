@@ -137,6 +137,7 @@ void QueryStats::add(const QueryStats& o) {
     seed_postings += o.seed_postings; seeded_queries += o.seeded_queries;
     cert_updates += o.cert_updates; long_feasible += o.long_feasible; short_candidates += o.short_candidates;
     short_ed_calls += o.short_ed_calls; short_feasible += o.short_feasible; scan_candidates += o.scan_candidates;
+    scored_candidates += o.scored_candidates;
     returned += o.returned; pf_rounds += o.pf_rounds; ge_dist += o.ge_dist; ge_seeds += o.ge_seeds;
     nav_rescored += o.nav_rescored; nav_skipped += o.nav_skipped;
     t_act_keys += o.t_act_keys; t_act_portal += o.t_act_portal; t_act_ge += o.t_act_ge; t_act_score += o.t_act_score;
@@ -306,6 +307,7 @@ static std::vector<Hit> witness_scan_filtered(const Index& idx, const Dataset& d
         }
         offer_all(qsc, feas, ans);
     } else {
+        st.scored_candidates += cand.size();
         std::vector<float> score(cand.size());
         if (nav) {
             if (nav->dim() != ds.dim || nav->metric() != ds.metric)

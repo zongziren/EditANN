@@ -414,7 +414,7 @@ int main(int argc, char** argv) {
                              "memberships,edges,label_incidences,bytes_dictionary,bytes_memberships,bytes_edges,"
                              "bytes_labels,bytes_certs,bytes_short,bytes_total,vmhwm_build_kb,vmhwm_kb,method_build_s,"
                              "method_bytes,pf_rounds,version,entry_k,ge_dist,ge_seeds,ge_build_s,ge_bytes,"
-                             "main_plus_ge_bytes,timing_regime,t_act_keys_ms,t_act_portal_ms,t_act_ge_ms,t_act_score_ms\n";
+                             "main_plus_ge_bytes,timing_regime,t_act_keys_ms,t_act_portal_ms,t_act_ge_ms,t_act_score_ms,scored_candidates\n";
             if (!header) {  // never append rows to a file with a different column layout
                 std::ifstream in(out);
                 std::string first;
@@ -824,7 +824,7 @@ int main(int argc, char** argv) {
                         "%zu,%llu,%.6f,%llu,%llu,%llu,%llu,%d,%d,%.3f,%.4f,%.4f,%.4f,%.4f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,"
                         "%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%.3f,%llu,%llu,%.5f,%.5f,%.5f,%.5f,%d,%.5f,%.5f,%.5f,"
                         "%.3f,%.3f,%.3f,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%llu,%ld,%ld,%.3f,%llu,%.3f,%s,"
-                        "%s,%.3f,%.3f,%.3f,%llu,%llu,%s,%.5f,%.5f,%.5f,%.5f\n",
+                        "%s,%.3f,%.3f,%.3f,%llu,%llu,%s,%.5f,%.5f,%.5f,%.5f,%.3f\n",
                         tag.c_str(), dataset_name.c_str(), ds.size(), ds.dim, metric_name(ds.metric), P.T, P.ell,
                         P.graph.R, P.graph.alpha, P.scaffold.knn, idx.stats.knn_method.c_str(), P.witness.init.c_str(),
                         P.witness.optimize ? 1 : 0, P.witness.lambda_g, P.witness.lambda_b, P.witness.lambda_f,
@@ -855,7 +855,7 @@ int main(int argc, char** argv) {
                         (unsigned long long)(IB.total + (cf.method == "editann_ge" ? ge.bytes() : 0)),
                         timing_regime.c_str(), has_detail ? 1e3 * D.t_act_keys / nq : 0.0,
                         has_detail ? 1e3 * D.t_act_portal / nq : 0.0, has_detail ? 1e3 * D.t_act_ge / nq : 0.0,
-                        has_detail ? 1e3 * D.t_act_score / nq : 0.0);
+                        has_detail ? 1e3 * D.t_act_score / nq : 0.0, S.scored_candidates / nq);
                     std::fflush(csv);
                 }
             }
