@@ -63,11 +63,11 @@ def main():
                 for part in ("ea", "eadn", "pf", "pfx", "pfdn"):  # every part of the main comparison
                     p = f"{L.RESULTS}/main/{key}_test_{cls}_tau{tau}_{part}.csv"
                     if os.path.exists(p):
-                        rows += L.read_rows(p)
+                        rows += L.read_rows_of(p, cls)
                 src = "main"
             else:
                 p = f"{a.dir}/{key}_k{k}.csv"
-                rows = L.read_rows(p) if os.path.exists(p) else []
+                rows = L.read_rows_of(p, cls) if os.path.exists(p) else []
                 src = "k"
             if not rows:
                 missing.append(f"{key}/k{k}")

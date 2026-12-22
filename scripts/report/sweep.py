@@ -53,10 +53,10 @@ def manifest_stats(path):
     return out
 
 
-def run(path):
+def run(path, cls):
     if not os.path.exists(path):
         return None
-    rows = [r for r in L.read_rows(path) if r["method"].startswith("editann") and r["budget"] != "inf"]
+    rows = [r for r in L.read_rows_of(path, cls) if r["method"].startswith("editann") and r["budget"] != "inf"]
     if not rows:
         return None
     fr = L.frontier([(float(r["recall"]), float(r["qps"])) for r in rows])
@@ -109,8 +109,9 @@ def main():
         for v in sw:
             variants.append((v, f"{sd}/{key}_{v}.csv", f"{sd}/{key}_{v}_build.csv"))
         main_q = None
+        cls = L.query_set(key)
         for v, p, b in variants:
-            x = run(p)
+            x = run(p, cls)
             if x is None:
                 missing.append(f"{key}/{v}")
                 continue

@@ -43,7 +43,8 @@ else
     n=$((n + 1))
     scripts/common/run_job.sh timing "k_${key}_k$k" > /dev/null <<EOT
 B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp/ first (README.md) or set EDITANN_BIN" >&2; exit 1; }
-[ -s $o ] && { echo "exists: $o"; exit 0; }
+if [ -s $o ]; then grep -q "_test_${cls}_tau" $o && { echo "exists: $o"; exit 0; }
+  echo "$o holds results of another query set (expected $cls): move it away" >&2; exit 1; fi
 : > $o.tmp; rm -f $p.tmp
 \$B/editann_bench $q --use-certs 1 --count-filter 1 --nav-dist hnswlib $m $cs --label editann --budget $BUD --threads 1 --tag ${tg}_ea $io
 \$B/editann_bench $q --methods hnsw_pf --hnsw-index $H --pf-budget $PFB --threads 16 --tag ${tg}_pf $io

@@ -19,6 +19,26 @@ def read_rows(path):
         return list(csv.DictReader(f))
 
 
+def query_set(key):
+    """Test query set CLS of a dataset key (scripts/common/config.sh)."""
+    import subprocess
+    out = subprocess.run(["bash", "-c", f". scripts/common/config.sh; cfg {key}; echo $CLS"],
+                         capture_output=True, text=True, check=True)
+    return out.stdout.split()[0]
+
+
+def read_rows_of(path, cls):
+    """Rows of a timing CSV that must come from the test query set cls (every tag \"<key>_test_<cls>_tau..\").
+    The file names of the k, ablation and sweep results do not name the query set, so a file left by a run on
+    another query set stops the report instead of being reported under cls."""
+    rows = read_rows(path)
+    bad = sorted({r["tag"] for r in rows if f"_test_{cls}_tau" not in r["tag"]})
+    if bad:
+        raise SystemExit(f"{path}: rows of another query set (e.g. tag {bad[0]}); expected query set {cls}. "
+                         "Move the file away and rerun its job.")
+    return rows
+
+
 def frontier(pts):
     """Pareto frontier of (recall, qps) points, sorted by recall."""
     pts = sorted(pts, key=lambda p: (-p[0], -p[1]))

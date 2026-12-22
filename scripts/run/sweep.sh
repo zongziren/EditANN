@@ -59,7 +59,8 @@ EOT
     out=$O/${key}_$v.csv
     scripts/common/run_job.sh timing "sweep_${key}_$v" > /dev/null <<EOT
 B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp/ first (README.md) or set EDITANN_BIN" >&2; exit 1; }
-[ -s $out ] && { echo "exists: $out"; exit 0; }
+if [ -s $out ]; then grep -q "_test_${cls}_tau" $out && { echo "exists: $out"; exit 0; }
+  echo "$out holds results of another query set (expected $cls): move it away" >&2; exit 1; fi
 [ -s $vi ] || { echo "missing index $vi" >&2; exit 1; }
 \$B/editann_bench --dataset dataset/$D --queries dataset/$D/query_test_$cls.txt --source-ids dataset/$D/source_ids_test_$cls.txt \
   --gt dataset/$D/groundtruth_test_${cls}_tau$TAU.txt --tau $TAU --k 10 --metric $M --seed 42 --load-index $vi $ge \

@@ -56,10 +56,10 @@ SEARCH = ["plain", "cf", "start", "cf_start"]  # run only when one option differ
 FAMILY = ["skel", "R5", "R10", "main", "R40"]
 
 
-def load(path):
+def load(path, cls):
     if not os.path.exists(path):
         return None
-    rows = [r for r in L.read_rows(path) if (r["method"].startswith("editann") or r["method"] == "witness_sort_budget")
+    rows = [r for r in L.read_rows_of(path, cls) if (r["method"].startswith("editann") or r["method"] == "witness_sort_budget")
             and r["budget"] != "inf"]
     if not rows:
         return None
@@ -105,7 +105,8 @@ def main():
           "| " + " | ".join(hdr) + " |", "|" + "---|" * len(hdr)]
     out, lay, missing = [], [], []
     for key in KEYS:
-        V = {v: load(os.path.join(a.dir, f"{key}_{v}.csv")) for v in ORDER}
+        cls = L.query_set(key)
+        V = {v: load(os.path.join(a.dir, f"{key}_{v}.csv"), cls) for v in ORDER}
         missing += [f"{key}/{v}" for v in ORDER if V[v] is None and v not in SEARCH]
         fam = [V[v] for v in FAMILY if V[v] is not None]
         m = V["main"]
@@ -129,7 +130,7 @@ def main():
     for key in LAYOUT_KEYS:
         for l in ("shared", "pergroup"):
             p = os.path.join(a.dir, f"{key}_layout_{l}.csv")
-            x = load(p)
+            x = load(p, L.query_set(key))
             if x is None:
                 missing.append(f"{key}/layout_{l}")
                 continue

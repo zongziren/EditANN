@@ -66,7 +66,8 @@ elif [ $stage = layout ]; then
     n=$((n + 1))
     scripts/common/run_job.sh timing "abl_${key}_layout_$lay" > /dev/null <<EOT
 B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp/ first (README.md) or set EDITANN_BIN" >&2; exit 1; }
-[ -s $out ] && { echo "exists: $out"; exit 0; }
+if [ -s $out ]; then grep -q "_test_${cls}_tau" $out && { echo "exists: $out"; exit 0; }
+  echo "$out holds results of another query set (expected $cls): move it away" >&2; exit 1; fi
 \$B/editann_bench $q --load-index $IDX --use-certs 1 --count-filter 1 --nav-dist hnswlib $mfin $cs \\
   --edge-layout $lay --label editann --budget $BUD --warmup 1 --repeats 1 --threads 1 --tag ${key}_test_${cls}_tau${TAU}_abl_layout_$lay \\
   --out $out.tmp --manifest $out.build.txt --per-query-out $O/pq/${key}_layout_$lay.csv.tmp
@@ -102,7 +103,8 @@ else
     scripts/common/run_job.sh timing "abl_${key}_$v" > /dev/null <<EOT
 B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp/ first (README.md) or set EDITANN_BIN" >&2; exit 1; }
 BUD=$BUD
-[ -s $out ] && { echo "exists: $out"; exit 0; }
+if [ -s $out ]; then grep -q "_test_${cls}_tau" $out && { echo "exists: $out"; exit 0; }
+  echo "$out holds results of another query set (expected $cls): move it away" >&2; exit 1; fi
 $cmd --warmup 1 --repeats 1 --threads 1 --tag ${key}_test_${cls}_tau${TAU}_abl_$v --out $out.tmp --manifest $out.build.txt --per-query-out $O/pq/${key}_$v.csv.tmp
 mv $O/pq/${key}_$v.csv.tmp $O/pq/${key}_$v.csv
 mv $out.tmp $out
