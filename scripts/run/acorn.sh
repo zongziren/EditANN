@@ -58,7 +58,8 @@ EOT
       tp=result/main/pq/${key}_test_${c}_tau${TAU}_$part.csv
       scripts/common/run_job.sh timing "mainacorn_${key}_test_${c}_tau${TAU}_$v" > /dev/null <<EOT
 B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp/ first (README.md) or set EDITANN_BIN" >&2; exit 1; }
-[ -s $to ] && { echo "exists: $to"; exit 0; }
+[ -s $to ] && [ -s $tp ] && { echo "exists: $to"; exit 0; }
+[ -s $to ] && { echo "$to has no per-query file $tp: move it away and rerun" >&2; exit 1; }
 [ -s $P.$meth ] || { echo "missing index $P.$meth" >&2; exit 1; }
 \$B/editann_bench --dataset dataset/$D --queries dataset/$D/query_test_$c.txt --source-ids dataset/$D/source_ids_test_$c.txt \\
   --gt dataset/$D/groundtruth_test_${c}_tau$TAU.txt --tau $TAU --k 10 --metric $M --load-index $IDX --methods $meth $opt \\

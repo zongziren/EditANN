@@ -7,8 +7,11 @@ sweep} whose per-query file <dir>/pq/<name>.csv exists is copied to result/nonem
 row (matched on tag, method, budget, use_certs, entry_k):
   qps     = 1000 * (number of queries with nonempty F_Q) / (sum of their mean latencies over the measured passes)
   mean_ms = mean latency over the same queries
-and the previous values kept as qps_all / mean_ms_all. A CSV without per-query file (such as the
-detailed-timing part ead) is copied unchanged and listed in result/nonempty/README.md. Manifests (*.txt) are copied as
+and the previous values kept as qps_all / mean_ms_all. Only the CSVs that carry no timing used for QPS have no
+per-query file and are copied unchanged (NO_PQ: the detailed-timing part ead, the work-count part eaw, and the
+index-build CSVs *_build.csv); for any other CSV a missing per-query file is an error. Checks (an error stops the
+script): per row, the per-query file holds every query 0..queries-1 exactly once; within a main-comparison cell
+(<key>_test_<set>_tau<t>), every file agrees on which queries have an empty F_Q. Manifests (*.txt) are copied as
 they are.
 Same query set: when a baseline of a main-comparison cell ran on the first n < 1000 test queries, the EditANN
 rows of that cell (parts ea and eadn) restricted to the same n queries are written to <cell>_eaq<n>.csv, and
@@ -25,6 +28,7 @@ from collections import defaultdict
 SRC, DST = "result", "result/nonempty"
 DIRS = ["main", "edit_ops", "edit_ops_large", "tau", "tau_large", "k", "ablation", "sweep"]
 KEY = ("tag", "method", "budget", "use_certs", "entry_k")
+NO_PQ = re.compile(r"_(ead|eaw|build)\.csv$")  # no timing used for QPS
 
 
 def key_of(r):
@@ -41,8 +45,27 @@ def per_query(path):
     """{row key: {query: (mean latency ms, recall, empty F_Q)}}"""
     idx = defaultdict(dict)
     for r in read(path):
-        idx[key_of(r)][int(r["query"])] = (float(r["lat_ms"]), float(r["recall"]), r["empty_fq"] == "1")
+        k, q = key_of(r), int(r["query"])
+        if q in idx[k]:
+            raise SystemExit(f"{path}: query {q} appears twice for {k}")
+        idx[k][q] = (float(r["lat_ms"]), float(r["recall"]), r["empty_fq"] == "1")
     return idx
+
+
+def check(path, rows, idx, empty):
+    """Every row has per-query rows for exactly the queries 0..queries-1; the empty-F_Q flags agree with the other
+    files of the same main-comparison cell (empty: {(cell, query): flag})."""
+    m = re.match(r"(.+_tau\d+)_", os.path.basename(path)) if "/main/" in path else None
+    for r in rows:
+        qs = idx.get(key_of(r))
+        n = int(r["queries"])
+        if qs is None or set(qs) != set(range(n)):
+            raise SystemExit(f"{path}: per-query rows of {key_of(r)} do not cover the queries 0..{n - 1} "
+                             f"({0 if qs is None else len(qs)} rows)")
+        if m:
+            for q, v in qs.items():
+                if empty.setdefault((m.group(1), q), v[2]) != v[2]:
+                    raise SystemExit(f"{path}: empty-F_Q flag of query {q} differs from another file of the cell")
 
 
 def recompute(rows, idx, n=None):
@@ -74,7 +97,7 @@ def write(path, rows):
 
 
 def main():
-    written, plain = 0, []
+    written, plain, empty = 0, [], {}
     for d in DIRS:
         for f in sorted(glob.glob(f"{SRC}/{d}/*.csv")):
             rows = read(f)
@@ -83,10 +106,14 @@ def main():
             name = os.path.basename(f)
             pq = f"{SRC}/{d}/pq/{name}"
             if os.path.exists(pq):
-                write(f"{DST}/{d}/{name}", recompute(rows, per_query(pq)))
-            else:
+                idx = per_query(pq)
+                check(f, rows, idx, empty)
+                write(f"{DST}/{d}/{name}", recompute(rows, idx))
+            elif NO_PQ.search(name):
                 write(f"{DST}/{d}/{name}", rows)
                 plain.append(f"{d}/{name}")
+            else:
+                raise SystemExit(f"{f}: no per-query file {pq} (rerun the job that wrote it)")
             written += 1
         for f in glob.glob(f"{SRC}/{d}/*.txt"):
             os.makedirs(f"{DST}/{d}", exist_ok=True)

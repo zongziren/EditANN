@@ -85,12 +85,17 @@ def ea_points_first(d, key, cls, tau, n):
 
 
 def ea_frontier_for(d, key, cls, tau, pts, nq, k):
-    """EditANN frontier to compare with baseline k: on k's query set when k ran on fewer queries."""
+    """EditANN frontier to compare with baseline k: on k's query set when k ran on fewer queries. Without the
+    curve on these queries (<cell>_eaq<n>.csv, written by report/nonempty.py) there is no comparison: None in
+    result/ (QPS over all queries), an error in result/nonempty."""
     n = nq.get(k, 1000)
     if n < nq.get("editann", 1000):
         sub = ea_points_first(d, key, cls, tau, n)
         if sub:
             return L.frontier(sub)
+        if "nonempty" in d:
+            raise SystemExit(f"{d}: no EditANN curve on the first {n} queries for {key} ({k}); run report/nonempty.py")
+        return None
     return L.frontier(pts["editann"])
 
 
@@ -155,8 +160,12 @@ def main():
                     bq = max(q for _, q in pts[k]) if rec >= r - 1e-12 else None
                 else:
                     bq = L.qps_at(fr[k], r)
-                eak = L.qps_at(ea_frontier_for(a.dir, key, cls, tau, pts, nq, k), r)  # same query set as k
+                efr = ea_frontier_for(a.dir, key, cls, tau, pts, nq, k)  # same query set as k
                 note = f" (q{nq[k]})" if nq.get(k, 1000) < 1000 else ""
+                if efr is None:
+                    cells.append("-" + note)
+                    continue
+                eak = L.qps_at(efr, r)
                 cells.append("n/r" + note if eak is None or bq is None else f"{eak / bq:.2f}{note}")
             st = ea_budget_stats(a.dir, key, cls, tau, r)
             sb = "-" if not st else st[0]
