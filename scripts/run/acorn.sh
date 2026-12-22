@@ -8,7 +8,8 @@
 #   test:  (main comparison) one timing job per variant for ACORN-1 and the ACORN-gamma chosen on validation
 #          queries (ACG of scripts/common/config.sh): the test queries at the selected tau (first MQ, default
 #          from MQS), efSearch grid EFS, warmup 1, repeats 3; output
-#          result/main/<key>_test_<cls>_tau<t>_acorn1.csv (ACORN-1) / _acorn_g<gamma>.csv (ACORN-gamma).
+#          result/main/<key>_test_<cls>_tau<t>_acorn1.csv (ACORN-1) / _acorn_g<gamma>.csv (ACORN-gamma), with a
+#          per-query file in result/main/pq/ (QPS over the queries with nonempty F_Q, report/nonempty.py).
 #          scripts/report/main.py reads the ACORN-gamma file of gamma = ACG only.
 # Usage: [GAMMAS="12 80 256"] [VARIANTS="one g12 ..." (overrides GAMMAS)]
 #        [EFS=16,...] [MQ=n]
@@ -24,7 +25,7 @@ EFS=${EFS:-16,32,64,128,256,512,1024,2048,4096,8192}
 [ $stage = test ] && VARIANTS=${VARIANTS:-"one g$ACG"}
 MQ=${MQ:-$(mq acorn)}
 A=result/index/acorn; O=result/acorn
-mkdir -p $A $O
+mkdir -p $A $O result/main/pq
 cls=$CLS
 dim=$(od -An -t d4 -N4 dataset/$D/vectors.fvecs | tr -d " ")
 n=0
@@ -54,6 +55,7 @@ EOT
     for c in $CLS; do
       n=$((n + 1))
       to=result/main/${key}_test_${c}_tau${TAU}_$part.csv
+      tp=result/main/pq/${key}_test_${c}_tau${TAU}_$part.csv
       scripts/common/run_job.sh timing "mainacorn_${key}_test_${c}_tau${TAU}_$v" > /dev/null <<EOT
 B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp/ first (README.md) or set EDITANN_BIN" >&2; exit 1; }
 [ -s $to ] && { echo "exists: $to"; exit 0; }
@@ -61,7 +63,8 @@ B=$BIN; [ -x \$B/editann_bench ] || { echo "missing \$B/editann_bench: build exp
 \$B/editann_bench --dataset dataset/$D --queries dataset/$D/query_test_$c.txt --source-ids dataset/$D/source_ids_test_$c.txt \\
   --gt dataset/$D/groundtruth_test_${c}_tau$TAU.txt --tau $TAU --k 10 --metric $M --load-index $IDX --methods $meth $opt \\
   --acorn-index $P --threads 1 --acorn-ef $EFS --max-queries $MQ --warmup 1 --repeats 3 --seed 42 \\
-  --tag ${key}_test_${c}_tau${TAU}_${v}$sfx --out $to.tmp --manifest $to.build.txt
+  --tag ${key}_test_${c}_tau${TAU}_${v}$sfx --out $to.tmp --manifest $to.build.txt --per-query-out $tp.tmp
+mv $tp.tmp $tp
 mv $to.tmp $to
 EOT
     done

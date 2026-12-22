@@ -7,9 +7,9 @@ sweep} whose per-query file <dir>/pq/<name>.csv exists is copied to result/nonem
 row (matched on tag, method, budget, use_certs, entry_k):
   qps     = 1000 * (number of queries with nonempty F_Q) / (sum of their mean latencies over the measured passes)
   mean_ms = mean latency over the same queries
-and the previous values kept as qps_all / mean_ms_all. A CSV without per-query file (ACORN, whose benchmark
-does not write one) is copied unchanged and listed in result/nonempty/README.md. Manifests (*.txt) are
-copied as they are.
+and the previous values kept as qps_all / mean_ms_all. A CSV without per-query file (such as the
+detailed-timing part ead) is copied unchanged and listed in result/nonempty/README.md. Manifests (*.txt) are copied as
+they are.
 Same query set: when a baseline of a main-comparison cell ran on the first n < 1000 test queries, the EditANN
 rows of that cell (parts ea and eadn) restricted to the same n queries are written to <cell>_eaq<n>.csv, and
 report/main.py uses them for that baseline's speed-up.
