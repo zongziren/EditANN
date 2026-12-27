@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Section 5.3 (query categories) and the tau effect (reads result files only).
 
-Inputs (scripts/run/query_variation.sh; first 1000 test queries, warmup 1, 1 repetition; EditANN 1 thread,
-HNSW-PF and ED-Pre 16 threads; main index of the dataset, whose T is the largest candidate tau):
+Inputs (scripts/run/query_variation.sh; first 1000 test queries, warmup 1, 1 repetition; every query
+runs on one thread; main index of the dataset, whose T is the largest candidate tau):
   op   result/edit_ops/<key>_<set>_tau<t>.csv for the operation sets OPS of scripts/common/config.sh
        (op<ins|del|sub|mix>; SIFT: ophv<ins|del|sub|mix>) (+ pq/ per-query file); for SIFT the EditANN
        budgets 50000 and 100000 are in result/edit_ops_large/ (same name) and

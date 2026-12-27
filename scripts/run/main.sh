@@ -27,7 +27,8 @@
 #   eaw   EditANN on the first MQ test queries (default 300; warmup 0, repeats 1; counters only, not used for
 #         QPS), at the budgets of ea and those of XB (the budgets of eadn): the work table compares baselines
 #         that ran on these queries with it (scripts/report/work.py)
-# 1000 test queries, warmup 1, repeats 3. A part listed in MQS of scripts/common/config.sh runs on the
+# 1000 test queries, warmup 1, repeats 3. Queries always run one at a time on one thread; --threads 16 only speeds up
+# building the baseline indexes. A part listed in MQS of scripts/common/config.sh runs on the
 # first n test queries (one run would exceed three hours); MQ=<n> overrides it. The CSV tag then ends in "_q<n>".
 # Usage: [MQ=300] [XB=..] scripts/run/main.sh <key> <part>
 # Output: result/main/<key>_test_<cls>_tau<t>_<part>.csv (+ .build.txt, pq/ per-query file)

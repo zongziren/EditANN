@@ -19,7 +19,7 @@
 #            when the final configuration uses the option, otherwise the variant that adds it
 #            (preloading ratio 64, S = 64). Named by the options they use: plain (neither), cf
 #            (candidate-first order with preloading), start (additional start vertices), cf_start (both).
-#   layout (timing jobs): shared physical edges vs per-group edges (editann_bench --edge-layout) on the main index, the same binary for both, final query configuration;
+#   layout (timing jobs; Section 5.5): shared physical edges vs per-group edges (editann_bench --edge-layout) on the main index, the same binary for both, final query configuration;
 #          output <key>_layout_shared.csv / <key>_layout_pergroup.csv (the per-group size is in the manifest)
 # Usage: [VARIANTS="g0 b0 ..."] scripts/run/ablation.sh <key> <build|time|layout>
 # Output: result/ablation/<key>_<variant>.csv (+ .build.txt, pq/ per-query file)

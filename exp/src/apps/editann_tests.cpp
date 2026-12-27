@@ -485,7 +485,7 @@ static void test_coverage_exhaustive() {
 // Build pieces by hand so the scaffold is available for portal checks.
 static void test_graph_invariants(std::mt19937_64& rng, int rounds) {
     int f0 = g_fail;
-    section("Algorithm 2: backbone, portals, labels");
+    section("graph construction: backbone, portals, labels");
     for (int r = 0; r < rounds; ++r) {
         GenSpec g;
         g.n = 60 + rng() % 100;

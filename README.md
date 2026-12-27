@@ -130,7 +130,7 @@ of each script lists its stages, grids and outputs.
 | 5.3 edit operations, tau | `run/query_variation.sh` | `result/edit_ops/`, `result/tau/`, `result/fq_size/` | `report/query_variation.py` |
 | 5.3 result size k | `run/k.sh` | `result/k/` | `report/k.py` |
 | 5.4 query-time breakdown | `run/main.sh` (parts `ead`, `eaddn`) | `result/main/` | `report/breakdown.py` |
-| 5.5 build time and index size | `run/build_cost.sh` | `result/build_cost/` | `report/build_cost.py` |
+| 5.5 build time, index size, edge layout | `run/build_cost.sh`, `run/ablation.sh` (stage `layout`) | `result/build_cost/`, `result/ablation/` | `report/build_cost.py`, `report/ablation.py` |
 | 5.6 ablations, parameter sweep | `run/ablation.sh`, `run/sweep.sh` | `result/ablation/`, `result/sweep/` | `report/ablation.py`, `report/sweep.py` |
 
 ```bash

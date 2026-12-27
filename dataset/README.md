@@ -28,7 +28,7 @@ repository root.
 | `query_meta_<split>_<set>.csv` | per query: source, injected edits, operations, true edit distance to the source |
 | `groundtruth_<split>_<set>_tau<t>.txt` | exact answer ids of each query (k = 10, ties by id); an empty line means no feasible object |
 
-Splits: `val` (parameter selection of the baselines) and `test` (all reported numbers), 1000 queries each.
+Splits: `val` (parameter selection of EditANN and the baselines) and `test` (all reported numbers), 1000 queries each.
 
 ## Steps
 

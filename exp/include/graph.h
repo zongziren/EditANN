@@ -1,6 +1,6 @@
 #pragma once
 // graph.h -- connected witness groups stored in one shared labeled graph
-// (paper Section 3.3, Algorithm 2).
+// (paper Section 3.3).
 //
 // For every nonempty group V_g:
 //   E_g^conn : BFS spanning forest of G_v[V_g] (identifier-ordered neighbors)
@@ -70,7 +70,7 @@ struct GroupIndex {
 void build_shared_graph(const Dataset& ds, const Scaffold& sc, const WitnessState& st, const GraphParams& p,
                         GroupIndex* groups, SharedGraph* graph);
 
-// Per-group layout (ablation of Section 5.6, "shared physical edges vs. per-group edges"; off by
+// Per-group layout (comparison of Section 5.5, "shared physical edges vs. per-group edges"; off by
 // default, derived from the shared graph at load time, never saved). The same edge set stored
 // per group: for every long object u and every distinct group g of u, the neighbors v with
 // g in Lambda_uv, in u's shared adjacency order (plus delta_uv when the graph has certificates).

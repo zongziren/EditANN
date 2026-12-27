@@ -43,7 +43,7 @@ struct WitnessParams {
     std::string init = "fixed";  // "fixed": starts 0, ell, ..., (b-1)ell;  "random": seeded random disjoint
     bool optimize = true;        // run Algorithm 1 after initialization
     double lambda_g = 1.0, lambda_b = 1.0, lambda_f = 0.25, lambda_c = 1.0;
-    uint32_t passes = 10;        // pass limit S
+    uint32_t passes = 10;        // pass limit I
     uint64_t seed = 42;
     // Relative tolerance for the strict-decrease test (acceptance rule):
     // accept iff J_new < J_old - accept_eps * (1 + |J_old|). Guards against

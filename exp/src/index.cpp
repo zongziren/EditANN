@@ -81,7 +81,7 @@ Index build_index(const Dataset& ds, const BuildParams& p_in, const Scaffold* sc
     bs.t_optimize = secs(t0);
     bs.t_components = st.t_components;
 
-    // ---- groups + shared graph (Algorithm 2) ----
+    // ---- groups + shared graph (Section 3.3) ----
     t0 = Clock::now();
     build_shared_graph(ds, sc, st, p.graph, &idx.groups, &idx.graph);
     bs.t_graph = secs(t0);

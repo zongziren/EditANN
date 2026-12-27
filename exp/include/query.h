@@ -1,7 +1,7 @@
 #pragma once
 // query.h -- query processing.
 //
-//   editann_search : Algorithm 3 of the paper (witness-guided best-first
+//   editann_search : Algorithm 2 of the paper (witness-guided best-first
 //                    search over the shared labeled graph).
 //   witness_scan   : Witness-Scan baseline (Section 5.1): same witness
 //                    assignment; enumerate the union of the postings of all

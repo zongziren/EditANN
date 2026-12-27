@@ -167,7 +167,7 @@ std::vector<std::vector<ObjectId>> knn_lists(const Dataset& ds, const std::vecto
     }
 
     if (hnsw) {
-        // Engineering convention (README): hnswlib (third_party, v0.8.0) built with all
+        // Engineering convention: hnswlib (third_party, v0.8.0) built with all
         // OpenMP threads over the points in `ids`; M = nsw_M, ef_construction =
         // nsw_ef_construction, ef = max(nsw_ef_search, k + 1); level seed = p.seed.
         // L2 uses squared L2, cosine uses normalized vectors + inner product (same

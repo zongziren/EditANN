@@ -3,7 +3,7 @@
 // implementation (github.com/stanford-futuredata/ACORN, a FAISS fork, MIT license),
 // compiled only when CMake is given -DEDITANN_ACORN_DIR=<ACORN source tree with build/>.
 //
-// Predicate (answer Q3 (a), predicate-agnostic): for every query, a bitmap over all n
+// Predicate (ACORN is predicate-agnostic): for every query, a bitmap over all n
 // objects is built with the same length bound + threshold DP as Exact (the source id is
 // set to 0); ACORN then searches with filter_id_map = bitmap. The bitmap time is part of
 // the query time and is reported separately (QueryStats::t_predicate; ACORN's graph search

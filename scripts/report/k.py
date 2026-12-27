@@ -2,7 +2,7 @@
 """Effect of k (Section 5.3): k in {10, 50, 100} on the main-comparison cell of every dataset (reads result files).
 
 Inputs: k = 50 / 100: result/k/<key>_k<k>.csv (scripts/run/k.sh; first 1000 test queries at the
-selected tau, warmup 1, 1 repetition; EditANN 1 thread, HNSW-PF and ED-Pre 16 threads);
+selected tau, warmup 1, 1 repetition; every query runs on one thread);
 k = 10: the main-comparison runs result/main/<key>_test_<cls>_tau<t>_<part>.csv, parts ea and eadn and every
 HNSW-PF part (warmup 1, 3 repetitions), so that HNSW-PF is the curve of the main comparison;
 k = 50 / 100 use efSearch = K_r.
