@@ -8,6 +8,10 @@ the QPS of that lowest point.
 import csv
 import math
 import os
+import re
+
+# Parts of scripts/run/main.sh that hold HNSW-PF rows; together they form one curve, the fastest setting at each recall
+PF_PARTS = ("pf", "pfx", "pfdn", "pfv", "pfe", "pf1x")
 
 # Timing results read by the reports: result/nonempty (QPS over the queries with nonempty F_Q, as in the
 # paper; written by scripts/report/nonempty.py) or, with EDITANN_RESULTS=result, QPS over all queries.
@@ -17,6 +21,15 @@ RESULTS = os.environ.get("EDITANN_RESULTS", "result/nonempty")
 def read_rows(path):
     with open(path) as f:
         return list(csv.DictReader(f))
+
+
+def method_of(row):
+    """Curve of a row: every EditANN row belongs to 'editann' and every HNSW-PF row (efSearch settings and single
+    round: hnsw_pf[_1r][_ef<c>][_efmin<f>]) to 'hnsw_pf'."""
+    m = row["method"]
+    if m.startswith("editann"):
+        return "editann"
+    return "hnsw_pf" if re.fullmatch(r"hnsw_pf(_1r)?(_ef\d+)?(_efmin\d+)?", m) else m
 
 
 def query_set(key):

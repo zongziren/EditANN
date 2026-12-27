@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Main comparison (Section 5.2): speed-up table from the test-set CSVs (reads CSVs only).
 
-Inputs: result/main/<key>_test_<cls>_tau<t>_<part>.csv (scripts/run/main.sh parts ea / eadn / pf / pfx / pfdn / mh /
-cgk / wsc; ACORN parts acorn1 (ACORN-1) and acorn_g<gamma> (ACORN-gamma, only gamma = ACG of scripts/common/config.sh
-is read) and pgvector part pg when present), for the final configuration of every dataset (scripts/common/config.sh).
-Methods: EditANN (rows with method 'editann'), HNSW-PF, CGK-LSH (all truncation lengths pooled into one frontier),
+Inputs: result/main/<key>_test_<cls>_tau<t>_<part>.csv (scripts/run/main.sh parts ea / eadn / pf / pfx / pfdn / pfv /
+pfe / pf1x / mh / cgk / wsc; ACORN parts acorn1 (ACORN-1) and acorn_g<gamma> (ACORN-gamma, only gamma = ACG of
+scripts/common/config.sh is read) and pgvector part pg when present), for the final configuration of every dataset (scripts/common/config.sh).
+Methods: EditANN (rows with method 'editann'), HNSW-PF (all efSearch settings pooled into one
+frontier), CGK-LSH (all truncation lengths pooled into one frontier),
 MinHash-LSH, ACORN-1, ACORN-gamma, pgvector (pgvector_hnsw); the exact methods ED-Pre, Witness-Scan, Witness-Scan with
 the length and count tests (witness_scan_cf) and Witness-Sort are single points at their recall.
 Output <speedup>: for every dataset and recall 0.90 / 0.95 / 0.99, EditANN's speed-up over every baseline
@@ -51,14 +52,9 @@ def cfg(key):
     return out[0].strip(), int(out[1]), int(out[2])
 
 
-def method_of(r):
-    m = r["method"]
-    return "editann" if m.startswith("editann") else m
-
-
 def load(d, key, cls, tau, acg):
     rows = []
-    parts = rf"_(ea|eadn|pfx?|pfdn|mh|cgk|acorn1|acorn_g{acg}|pg|wsc)\.csv$"
+    parts = rf"_(ea|eadn|{'|'.join(L.PF_PARTS)}|mh|cgk|acorn1|acorn_g{acg}|pg|wsc)\.csv$"
     for f in sorted(glob.glob(os.path.join(d, f"{key}_test_{cls}_tau{tau}_*.csv"))):
         if not re.search(parts, f):
             continue
@@ -67,7 +63,7 @@ def load(d, key, cls, tau, acg):
     for r in rows:
         if r["budget"] == "inf":
             continue
-        m = method_of(r)
+        m = L.method_of(r)
         pts[m].append((float(r["recall"]), float(r["qps"])))
         nq[m] = min(nq.get(m, 10 ** 9), int(r["queries"]))
         inval += int(r["invalid"])

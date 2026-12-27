@@ -9,6 +9,14 @@
 #   ead   EditANN once more with --detailed-timing 1 (warmup 0, repeats 1; not used for QPS)
 #   pf    HNSW-PF (M=16, efc=200; K_max grid below) and ED-Pre
 #   pfx   HNSW-PF with K_max = 200000 and 300000 (used on ssh, sift and gist; merged into the HNSW-PF curve)
+#   pfv   HNSW-PF with efSearch = K_r, 2K_r and 4K_r, and with a single round (efSearch = K_max and 2K_max)
+#   pfe   HNSW-PF with a lower bound on efSearch: 64, 128, 256, 512, 1024
+#   pf1x  HNSW-PF with a single round, K_max = 200000 and 300000 (ssh, sift, gist)
+#         the reports merge pf, pfx, pfdn, pfv, pfe and pf1x into one HNSW-PF curve (the fastest setting at
+#         each recall)
+#   dd    ED-Pre and EditANN with one threshold test per object and, in the same job, with one per distinct
+#         string (--distinct-strings 1, rows ..._ds); for the datasets with repeated strings (ssh, bgl, sift,
+#         gist); read by scripts/report/distinct.py only
 #   mh    MinHash-LSH (b grid below)
 #   cgk   CGK-LSH (m grid below, for every truncation length in CGKL)
 #   wsc   exact controls without the graph: Witness-Scan with the length and count tests (witness_scan_cf)
@@ -30,6 +38,10 @@ key=$1; part=$2
 cfg "$key"
 BUD=1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000
 PFB=10,12,15,20,30,40,50,70,100,150,200,300,500,1000,2000,5000,10000,100000
+PFV=10,12,15,20,30,40,50,70,100,150,200,300,500,1000,2000,5000,10000,20000
+PFE=10,50,100,150,200,300,500,1000,2000,5000,10000,20000
+case $key in ssh|bgl|sift|gist) PFV=$PFV,50000,100000; PFE=$PFE,50000,100000 ;; esac
+DDB=100,200,500,841,1000,1189,1414,1682,2000,2515,3162,3976,5000,10000,20000
 MHB=1,2,3,4,6,8,12,16,24,32,48,64,96,128,192,256,384,512
 CGKM=4,6,8,10,12,16,20,24,32,48,64,96,128,192,256,384,512
 [ "$part" = eaw ] && MQ=${MQ:-300}
@@ -59,6 +71,13 @@ if [ \"\$low\" = 1 ]; then \$B/editann_bench $common $ea --budget 50000,100000 -
   ead) cmds="\$B/editann_bench $common $ea --budget \$BUD --warmup 0 --repeats 1 --threads 1 --detailed-timing 1 --tag ${tag}_ead --out $out.tmp --manifest $out.build.txt" ;;
   pf)  cmds="\$B/editann_bench $common --methods hnsw_pf,ed_pre --hnsw-index $H --pf-budget $PFB --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pf --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
   pfx) cmds="\$B/editann_bench $common --methods hnsw_pf --hnsw-index $H --pf-budget 200000,300000 --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pfx --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
+  pfv) cmds="\$B/editann_bench $common --methods hnsw_pf --pf-ef-mult 1,2,4 --hnsw-index $H --pf-budget $PFV --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pfv --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp
+\$B/editann_bench $common --methods hnsw_pf_1r --pf-ef-mult 1,2 --hnsw-index $H --pf-budget $PFV --warmup 1 --repeats 3 --threads 16 --tag ${tag}_pfv1r --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
+  pfe) cmds="\$B/editann_bench $common --methods hnsw_pf --pf-ef-min 64,128,256,512,1024 --hnsw-index $H --pf-budget $PFE --warmup 1 --repeats 3 --threads 1 --tag ${tag}_pfe --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
+  pf1x) cmds="\$B/editann_bench $common --methods hnsw_pf_1r --hnsw-index $H --pf-budget 200000,300000 --warmup 1 --repeats 3 --threads 1 --tag ${tag}_pf1x --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
+  dd)  cmds=""
+       for ds in 0 1; do cmds+="\$B/editann_bench $common --methods ed_pre --distinct-strings $ds --warmup 1 --repeats 3 --threads 1 --tag ${tag}_dd --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp
+\$B/editann_bench $common $ea --distinct-strings $ds --budget $DDB --warmup 1 --repeats 3 --threads 1 --tag ${tag}_dd --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp"$'\n'; done ;;
   mh)  cmds="\$B/editann_bench $common --methods minhash_lsh --mh-b $MHB --warmup 1 --repeats 3 --threads 16 --tag ${tag}_mh --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp" ;;
   cgk) cmds=""
        for L in $CGKL; do cmds+="\$B/editann_bench $common --methods cgk_lsh --cgk-m $CGKM --cgk-L $L --warmup 1 --repeats 3 --threads 16 --tag ${tag}_cgkL$L --out $out.tmp --manifest $out.build.txt --per-query-out $pq.tmp"$'\n'; done ;;

@@ -3,7 +3,9 @@
 
 Inputs: k = 50 / 100: result/k/<key>_k<k>.csv (scripts/run/k.sh; first 1000 test queries at the
 selected tau, warmup 1, 1 repetition; EditANN 1 thread, HNSW-PF and ED-Pre 16 threads);
-k = 10: the main-comparison runs result/main/<key>_test_<cls>_tau<t>_{ea,pf}.csv (warmup 1, 3 repetitions).
+k = 10: the main-comparison runs result/main/<key>_test_<cls>_tau<t>_<part>.csv, parts ea and eadn and every
+HNSW-PF part (warmup 1, 3 repetitions), so that HNSW-PF is the curve of the main comparison;
+k = 50 / 100 use efSearch = K_r.
 Per (dataset, k): best recall, invalid and qps at recall 0.90 / 0.95 of EditANN and HNSW-PF (Pareto frontier,
 log-qps interpolation; n/r = not reached), ED-Pre qps (exact), EditANN speed-up over HNSW-PF and over ED-Pre.
 Outputs: <out>.md and <out>.csv
@@ -60,7 +62,7 @@ def main():
         for k in (10, 50, 100):
             if k == 10:
                 rows = []
-                for part in ("ea", "eadn", "pf", "pfx", "pfdn"):  # every part of the main comparison
+                for part in ("ea", "eadn") + L.PF_PARTS:  # every part of the main comparison
                     p = f"{L.RESULTS}/main/{key}_test_{cls}_tau{tau}_{part}.csv"
                     if os.path.exists(p):
                         rows += L.read_rows_of(p, cls)

@@ -2,8 +2,8 @@
 """Section 5.2, work per query at recall@10 0.95 (reads result files only).
 
 Inputs (scripts/run/main.sh, QPS-independent counters): result/nonempty/main/<key>_test_<cls>_tau<t>_<part>.csv,
-parts ea (EditANN and Witness-Scan), eadn, pf (HNSW-PF and ED-Pre), pfx, pfdn, mh, cgk, i.e., the parameter grids of
-the curves; part eaw (EditANN on the first n test queries, for baselines that ran on these queries only), which must
+parts ea (EditANN and Witness-Scan), eadn, pf (HNSW-PF and ED-Pre), pfx, pfdn, pfv, pfe, pf1x, mh, cgk,
+i.e., the parameter grids of the curves; part eaw (EditANN on the first n test queries, for baselines that ran on these queries only), which must
 hold every EditANN budget of ea and eadn.
   EditANN   the smallest budget whose recall reaches 0.95: objects expanded and exact threshold tests
   baselines the highest-QPS setting whose recall reaches 0.95: exact threshold tests
@@ -33,20 +33,16 @@ def cfg(key):
     return out[0].split()[0], int(out[1])
 
 
-def method_of(r):
-    return "editann" if r["method"].startswith("editann") else r["method"]
-
-
 def tests(r):
     return float(r["ed_calls"]) + float(r["short_ed_calls"])
 
 
 def budgets(rows):
-    return {r["budget"] for r in rows if method_of(r) == "editann" and r["budget"] != "inf"}
+    return {r["budget"] for r in rows if L.method_of(r) == "editann" and r["budget"] != "inf"}
 
 
 def fastest_at(rows, method, rec):
-    ok = [x for x in rows if method_of(x) == method and x["budget"] != "inf" and float(x["recall"]) >= rec]
+    ok = [x for x in rows if L.method_of(x) == method and x["budget"] != "inf" and float(x["recall"]) >= rec]
     if not ok:
         return None
     if method == "editann":
@@ -68,7 +64,7 @@ def main():
         cell = os.path.join(a.dir, f"{key}_test_{cls}_tau{tau}")
         rows = []
         for f in sorted(glob.glob(cell + "_*.csv")):
-            if re.search(r"_(ea|eadn|pfx?|pfdn|mh|cgk)\.csv$", f):
+            if re.search(rf"_(ea|eadn|{'|'.join(L.PF_PARTS)}|mh|cgk)\.csv$", f):
                 rows += L.read_rows(f)
         ea = fastest_at(rows, "editann", 0.95)
         if ea is None:
