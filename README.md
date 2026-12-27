@@ -97,6 +97,11 @@ Search options of the final configuration (`scripts/common/config.sh` gives thei
 
 All of them leave `B = inf` exact.
 
+Options of the baselines and controls in the main comparison: `--pf-ef-mult c` and `--pf-ef-min f` run HNSW-PF with
+`efSearch = max(c * K_r, f)` in a round of `K_r` candidates, and the method `hnsw_pf_1r` uses a single round;
+`--distinct-strings 1` lets identical strings share one threshold test per query (EditANN, HNSW-PF and ED-Pre; same
+answers).
+
 Input format: `vectors.fvecs` (fvecs), `strings.txt` (one string per line, UTF-8, compared as Unicode
 code points) and a query file whose lines are `<string> <f1> ... <fD>`; see `dataset/README.md`.
 
@@ -121,7 +126,7 @@ of each script lists its stages, grids and outputs.
 
 | paper | job script(s) | results | report |
 |---|---|---|---|
-| 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/work.py`, `report/preload.py`, `report/acorn.py`, `report/pgvector.py` |
+| 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/work.py`, `report/distinct.py`, `report/preload.py`, `report/acorn.py`, `report/pgvector.py` |
 | 5.3 edit operations, tau | `run/query_variation.sh` | `result/edit_ops/`, `result/tau/`, `result/fq_size/` | `report/query_variation.py` |
 | 5.3 result size k | `run/k.sh` | `result/k/` | `report/k.py` |
 | 5.4 query-time breakdown | `run/main.sh` (parts `ead`, `eaddn`) | `result/main/` | `report/breakdown.py` |
@@ -136,6 +141,9 @@ scripts/data/build_index.sh $K                           # EditANN index of the 
 # 5.2 main comparison
 for p in ea ead pf mh cgk wsc; do scripts/run/main.sh $K $p; done
 scripts/run/main.sh $K pfx                               # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
+for p in pfv pfe; do scripts/run/main.sh $K $p; done     # HNSW-PF: efSearch = K_r, 2K_r, 4K_r; single round; lower bounds on efSearch
+scripts/run/main.sh $K pf1x                              # ssh, sift, gist: single round with K_max = 2e5, 3e5
+scripts/run/main.sh $K dd                                # ssh, bgl, sift, gist: ED-Pre and EditANN with one threshold test per distinct string
 XB=$(python3 scripts/run/extra_budgets.py $K ea) && [ -n "$XB" ] && for p in eadn eaddn; do XB=$XB scripts/run/main.sh $K $p; done
 XB=$(python3 scripts/run/extra_budgets.py $K pf) && [ -n "$XB" ] && XB=$XB scripts/run/main.sh $K pfdn
 XB=$(python3 scripts/run/extra_budgets.py $K ea) scripts/run/main.sh $K eaw   # oas, gg2: EditANN work on the first 300 queries
@@ -165,12 +173,15 @@ and, for timing runs, a per-query file in `pq/`. Recall is averaged over the que
 `F_Q`, and the paper reports QPS over the same queries: `report/nonempty.py` recomputes QPS and mean
 latency from the per-query files into `result/nonempty/`, which the timing reports read (set
 `EDITANN_RESULTS=result` for QPS over all queries). A baseline that ran on the first 300 or 100 test
-queries is compared with EditANN on the same queries. The reports write to `result/reports/`:
+queries is compared with EditANN on the same queries. In the main comparison (and for k = 10), HNSW-PF is the
+fastest of its efSearch settings at each recall (parts `pf`, `pfx`, `pfdn`, `pfv`, `pfe`, `pf1x`); the other
+experiments use efSearch = K_r. The reports write to `result/reports/`:
 
 ```bash
 python3 scripts/report/nonempty.py             # QPS over the queries with nonempty F_Q
 python3 scripts/report/main.py                 # speed-up table
 python3 scripts/report/work.py                 # work per query at recall 0.95
+python3 scripts/report/distinct.py             # one threshold test per distinct string: EditANN vs. ED-Pre
 python3 scripts/report/preload.py              # share of preloaded queries
 python3 scripts/report/acorn.py; python3 scripts/report/pgvector.py
 python3 scripts/report/query_variation.py --mode op; python3 scripts/report/query_variation.py --mode tau
