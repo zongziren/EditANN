@@ -31,6 +31,12 @@
 //   --mh-q 0 --mh-r 0             minhash_lsh gram length / rows per band (0 = rule in lsh_bl.h)
 //   --lsh-seed 42
 //   --pf-budget 100,1000,..       HNSW-PF exploration budget K_max (method hnsw_pf; budget column)
+//   --pf-ef-mult 1[,2,4]          HNSW-PF: efSearch = c * K_r (default c = 1); rows with c > 1 are named
+//                                 hnsw_pf_ef<c>
+//   --pf-ef-min 0[,64,..]         HNSW-PF: efSearch = max(c * K_r, f); rows with f > 0 are named hnsw_pf_efmin<f>
+//   hnsw_pf_1r                    HNSW-PF with a single round of K_max candidates; rows hnsw_pf_1r[_ef<c>]
+//   --distinct-strings 0|1        identical strings share one threshold test per query (default 0; string_ids.h;
+//                                 methods editann, editann_ge, hnsw_pf, ed_pre; the method column gets the suffix _ds)
 //   --hnsw-M 16 --hnsw-efc 200 --hnsw-index F
 //                                 HNSW-PF graph parameters; F is loaded if it exists, otherwise
 //                                 the graph is built and saved to F
@@ -204,6 +210,13 @@ int main(int argc, char** argv) {
         acp_one.M_beta = 2 * acp_one.M;
         std::vector<uint64_t> pf_budgets;
         for (const auto& b : a.list("pf-budget", "100,1000,10000,100000")) pf_budgets.push_back(std::stoull(b));
+        std::vector<uint32_t> pf_ef_mults, pf_ef_mins;
+        for (const auto& c : a.list("pf-ef-mult", "1")) {
+            pf_ef_mults.push_back(static_cast<uint32_t>(std::stoul(c)));
+            if (pf_ef_mults.back() == 0) throw std::runtime_error("--pf-ef-mult must be >= 1");
+        }
+        for (const auto& c : a.list("pf-ef-min", "0")) pf_ef_mins.push_back(static_cast<uint32_t>(std::stoul(c)));
+        const bool distinct = a.b("distinct-strings", false);
         HnswPfParams hp;
         hp.M = static_cast<uint32_t>(a.i("hnsw-M", 16));
         hp.ef_construction = static_cast<uint32_t>(a.i("hnsw-efc", 200));
@@ -434,12 +447,15 @@ int main(int argc, char** argv) {
             std::string method;
             uint64_t budget;
             bool uc;
-            uint32_t entry_k = 0;  // editann_ge only
+            uint32_t entry_k = 0;    // editann_ge only
+            uint32_t ef_mult = 1;    // hnsw_pf only: efSearch = max(ef_mult * K_r, ef_min)
+            bool one_round = false;  // hnsw_pf only: method hnsw_pf_1r
+            uint32_t ef_min = 0;     // hnsw_pf only
         };
         std::vector<Config> configs;
         for (const auto& m : methods) {
             if (m != "editann" && m != "editann_ge" && m != "witness_scan" && m != "witness_scan_cf" && m != "witness_sort" && m != "witness_sort_budget" && m != "exact" && m != "ed_pre" &&
-                m != "hnsw_pf" && m != "acorn_1" && m != "acorn_gamma" && m != "cgk_lsh" && m != "minhash_lsh")
+                m != "hnsw_pf" && m != "hnsw_pf_1r" && m != "acorn_1" && m != "acorn_gamma" && m != "cgk_lsh" && m != "minhash_lsh")
                 throw std::runtime_error("unknown method '" + m + "'");
             if (m == "editann_ge") {
                 for (uint32_t ek : entry_ks)
@@ -459,8 +475,10 @@ int main(int argc, char** argv) {
                     }
             } else if (m == "witness_sort_budget") {
                 for (uint64_t b : budgets) configs.push_back({m, b, false});
-            } else if (m == "hnsw_pf") {
-                for (uint64_t b : pf_budgets) configs.push_back({m, b, false});
+            } else if (m == "hnsw_pf" || m == "hnsw_pf_1r") {
+                for (uint64_t b : pf_budgets)
+                    for (uint32_t c : pf_ef_mults)
+                        for (uint32_t f : pf_ef_mins) configs.push_back({"hnsw_pf", b, false, 0, c, m == "hnsw_pf_1r", f});
             } else if (m == "cgk_lsh") {
                 for (uint64_t b : cgk_zs) configs.push_back({m, b, false});
             } else if (m == "minhash_lsh") {
@@ -471,6 +489,15 @@ int main(int argc, char** argv) {
             } else {
                 configs.push_back({m, kUnlimited, false});
             }
+        }
+
+        StringIds sids;
+        if (distinct) {
+            for (const auto& c : configs)
+                if (c.method != "editann" && c.method != "editann_ge" && c.method != "hnsw_pf" && c.method != "ed_pre")
+                    throw std::runtime_error("--distinct-strings: not supported by method " + c.method);
+            sids = build_string_ids(ds);
+            std::fprintf(stderr, "distinct strings: %u of %zu objects\n", sids.count, ds.size());
         }
 
         // HNSW-PF index over all objects (independent of tau): load if the file exists, else build (and save)
@@ -581,7 +608,7 @@ int main(int argc, char** argv) {
             bool have_ep = false;
             for (const auto& c : configs)
                 if (c.method == "ed_pre" && !have_ep) {
-                    ep = build_ed_pre(ds, tau);
+                    ep = build_ed_pre(ds, tau, distinct ? &sids : nullptr);
                     have_ep = true;
                     std::fprintf(stderr, "ed_pre index tau=%u: keys=%llu postings=%llu bytes=%llu build=%.3fs\n", tau,
                                  (unsigned long long)ep.keys, (unsigned long long)ep.postings,
@@ -631,6 +658,7 @@ int main(int argc, char** argv) {
                 Pass ps;
                 SearchParams sp;
                 sp.budget = c.budget;
+                sp.strings = distinct ? &sids : nullptr;
                 sp.use_certificates = c.uc;
                 sp.detailed_timing = timing;
                 sp.check_intervals = check_iv;
@@ -658,7 +686,7 @@ int main(int argc, char** argv) {
                     else if (c.method == "ed_pre") r = ed_pre_search(ep, ds, qs[i], &st, timing);
                     else if (c.method == "acorn_1") r = acorn1.search(ds, qs[i], c.budget, &st);
                     else if (c.method == "acorn_gamma") r = acorng.search(ds, qs[i], c.budget, &st);
-                    else if (c.method == "hnsw_pf") r = hpf.search(ds, qs[i], c.budget, &st, timing);
+                    else if (c.method == "hnsw_pf") r = hpf.search(ds, qs[i], c.budget, &st, timing, HnswPfQuery{c.ef_mult, c.one_round, c.ef_min, distinct ? &sids : nullptr});
                     else if (c.method == "cgk_lsh") r = cgk_lsh_search(cgk.at(c.budget), ds, qs[i], cgp.z_max, &st, timing);
                     else if (c.method == "minhash_lsh") r = minhash_lsh_search(mhl, ds, qs[i], static_cast<uint32_t>(c.budget), &st, timing);
                     else r = exact_scan(ds, qs[i], &st);
@@ -784,9 +812,14 @@ int main(int argc, char** argv) {
                      cf.method == "witness_sort_budget")
                         ? budget_str(cf.budget)
                         : "-";
-                auto csv_method = [&](const std::string& m) -> std::string {
-                    const bool ea = m == "editann" || m == "editann_ge";
-                    return ea && !ea_label.empty() ? ea_label : m;  // --label: one name, S in entry_k
+                auto csv_method = [&](const Config& c) -> std::string {
+                    const bool ea = c.method == "editann" || c.method == "editann_ge";
+                    std::string r = ea && !ea_label.empty() ? ea_label : c.method;  // --label: one name, S in entry_k
+                    if (c.one_round) r += "_1r";
+                    if (c.ef_mult > 1) r += "_ef" + std::to_string(c.ef_mult);
+                    if (c.ef_min > 0) r += "_efmin" + std::to_string(c.ef_min);
+                    if (distinct) r += "_ds";
+                    return r;
                 };
                 const bool is_ea = cf.method == "editann" || cf.method == "editann_ge";
                 // entry_k column: S for editann_ge; with --label also 0 for the portal start
@@ -801,7 +834,7 @@ int main(int argc, char** argv) {
                                    "repeats,timing_regime\n", pf);
                     for (size_t i = 0; i < qs.size(); ++i)
                         std::fprintf(pf, "%s,%s,%u,%s,%s,%s,%zu,%.5f,%.6f,%u,%u,%u,%d,%d,%s\n", tag.c_str(),
-                                     csv_method(cf.method).c_str(), tau, bstr.c_str(),
+                                     csv_method(cf).c_str(), tau, bstr.c_str(),
                                      is_ea ? (cf.uc ? "1" : "0") : "-",
                                      ek.c_str(), i, lat[i],
                                      qev[i].empty_fq ? 0.0 : qev[i].recall, qev[i].kq, qev[i].hits, qev[i].invalid,
@@ -811,7 +844,7 @@ int main(int argc, char** argv) {
                 const std::string cstr = is_ea ? std::to_string(cf.uc ? 1 : 0) : "-";
                 const long hwm = vmhwm_kb();
                 std::printf("%-12s %4u %6s %5s %8.4f %6llu %7llu %7llu %9.1f %9.3f %10.1f %10.1f %9.1f\n",
-                            (cf.method == "editann_ge" ? "ge:" + std::to_string(cf.entry_k) : cf.method).c_str(), tau,
+                            (cf.method == "editann_ge" ? "ge:" + std::to_string(cf.entry_k) : cf.method == "hnsw_pf" ? csv_method(cf) : cf.method).c_str(), tau,
                             bstr.c_str(), cstr.c_str(), ev.mean_recall(),
                             (unsigned long long)ev.empty_fq, (unsigned long long)ev.invalid,
                             (unsigned long long)ev.shortfall, qps, pct(lat, 0.95), S.expanded / nq, S.discovered / nq,
@@ -829,7 +862,7 @@ int main(int argc, char** argv) {
                         P.graph.R, P.graph.alpha, P.scaffold.knn, idx.stats.knn_method.c_str(), P.witness.init.c_str(),
                         P.witness.optimize ? 1 : 0, P.witness.lambda_g, P.witness.lambda_b, P.witness.lambda_f,
                         P.witness.lambda_c, P.witness.passes, (unsigned long long)P.scaffold.seed,
-                        idx.graph.has_certificates ? 1 : 0, csv_method(cf.method).c_str(), tau, k, bstr.c_str(), cstr.c_str(),
+                        idx.graph.has_certificates ? 1 : 0, csv_method(cf).c_str(), tau, k, bstr.c_str(), cstr.c_str(),
                         gt_source.c_str(), qs.size(), (unsigned long long)ev.empty_fq, ev.mean_recall(),
                         (unsigned long long)ev.exact_match, (unsigned long long)ev.invalid,
                         (unsigned long long)ev.shortfall, (unsigned long long)ev.shortfall_queries, warmup, repeats,

@@ -110,7 +110,7 @@ uint64_t HnswPf::bytes() const {
 }
 
 std::vector<Hit> HnswPf::search(const Dataset& ds, const Query& q, uint64_t budget, QueryStats* stp,
-                                bool timing) const {
+                                bool timing, const HnswPfQuery& opt) const {
     if (!ready()) throw std::runtime_error("hnsw_pf: index not built");
     QueryStats local;
     QueryStats& st = stp ? *stp : local;
@@ -127,13 +127,15 @@ std::vector<Hit> HnswPf::search(const Dataset& ds, const Query& q, uint64_t budg
     std::unordered_set<ObjectId> verified;
     const QueryScorer qsc(ds, q.v.data());
     const uint64_t cap = std::min<uint64_t>(budget, I.n);
-    uint64_t K = std::min<uint64_t>(q.k, cap);
+    thread_local VerifyMemo memo;
+    memo.begin(opt.strings);
+    uint64_t K = opt.one_round ? cap : std::min<uint64_t>(q.k, cap);
     const auto t0 = Clock::now();
     while (true) {
         ++st.pf_rounds;
         Clock::time_point ta;
         if (timing) ta = Clock::now();
-        I.hnsw->setEf(K);
+        I.hnsw->setEf(std::max<uint64_t>(K * std::max<uint32_t>(1, opt.ef_mult), opt.ef_min));
         auto pq = I.hnsw->searchKnn(qv.data(), K);
         std::vector<ObjectId> cand;
         cand.reserve(pq.size());
@@ -151,8 +153,7 @@ std::vector<Hit> HnswPf::search(const Dataset& ds, const Query& q, uint64_t budg
             if (!verified.insert(x).second) continue;
             ++st.scan_candidates;
             if (static_cast<int64_t>(x) == q.exclude_id) continue;
-            ++st.ed_calls;
-            if (edit_distance_within(ds.str[x], q.s, q.tau) <= q.tau) newly.push_back(x);
+            if (memo.within(ds, x, q.s, q.tau, st.ed_calls) <= q.tau) newly.push_back(x);
         }
         if (timing) {
             const auto t1 = Clock::now();

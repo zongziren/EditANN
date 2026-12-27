@@ -1,6 +1,23 @@
 #include "dataset.h"
 
+#include <unordered_map>
+
+#include "string_ids.h"
+
 namespace editann {
+
+StringIds build_string_ids(const Dataset& ds) {
+    StringIds r;
+    r.id.resize(ds.size());
+    std::unordered_map<U32, uint32_t> m;
+    m.reserve(ds.size());
+    for (size_t x = 0; x < ds.size(); ++x) {
+        const auto it = m.emplace(ds.str[x], r.count);
+        if (it.second) ++r.count;
+        r.id[x] = it.first->second;
+    }
+    return r;
+}
 
 const char* metric_name(Metric m) { return m == Metric::L2 ? "l2" : "cosine"; }
 

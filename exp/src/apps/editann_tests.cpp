@@ -811,6 +811,8 @@ static void test_ed_pre(std::mt19937_64& rng, int rounds) {
         Dataset ds = gen_dataset(rng, g);
         for (uint32_t tau = 0; tau <= 5; ++tau) {
             EdPreIndex ep = build_ed_pre(ds, tau);
+            const StringIds sids = build_string_ids(ds);
+            const EdPreIndex epd = build_ed_pre(ds, tau, &sids);  // distinct-string variant: same answers
             auto qs = gen_queries(rng, ds, 30, {tau}, 1 + rng() % 12, g.alpha, r % 2 == 0);
             qs.push_back(mkq(ds, "", std::vector<float>(g.dim, 0.f), tau, 5));
             qs.push_back(mkq(ds, "a", std::vector<float>(g.dim, 0.f), tau, 1000));
@@ -826,6 +828,10 @@ static void test_ed_pre(std::mt19937_64& rng, int rounds) {
                     std::fprintf(stderr, "  ED-Pre mismatch tau=%u k=%u |s_q|=%zu |truth|=%zu |ed_pre|=%zu\n", q.tau,
                                  q.k, q.s.size(), truth.size(), a.size());
                 CHECK(ok);
+                QueryStats sd;
+                CHECK(same_hits(ed_pre_search(epd, ds, q, &sd, (nq % 2) == 1), truth));
+                CHECK(sd.long_feasible == st.long_feasible);
+                CHECK(sd.ed_calls + sd.short_ed_calls <= st.ed_calls + st.short_ed_calls + 1);
             }
             // a query with another tau is rejected
             bool threw = false;
@@ -914,7 +920,7 @@ static void test_acorn(std::mt19937_64& rng, int rounds) {
 // exact whenever HNSW returned every object.
 static void test_hnsw_pf(std::mt19937_64& rng, int rounds) {
     int f0 = g_fail;
-    section("HNSW-PF: legal; exact when all n seen");
+    section("HNSW-PF (+ efSearch settings, single round): legal; exact when all n seen");
     uint64_t nq = 0, exact_full = 0, full = 0;
     for (int r = 0; r < 3 * rounds; ++r) {
         GenSpec g;
@@ -927,14 +933,20 @@ static void test_hnsw_pf(std::mt19937_64& rng, int rounds) {
         hp.M = 8;
         hp.ef_construction = 50;
         h.build(ds, hp);
+        const StringIds sids = build_string_ids(ds);
         auto qs = gen_queries(rng, ds, 40, {0, 1, 2, 3}, 1 + rng() % 12, g.alpha, r % 2 == 0);
         for (const auto& q : qs) {
             auto truth = oracle::topk(ds, q);
-            for (uint64_t B : {uint64_t(1), uint64_t(5), uint64_t(20), static_cast<uint64_t>(ds.size())}) {
+            for (uint64_t B : {uint64_t(1), uint64_t(5), uint64_t(20), static_cast<uint64_t>(ds.size())})
+            for (const HnswPfQuery opt : {HnswPfQuery{1, false}, HnswPfQuery{2, false}, HnswPfQuery{1, true},
+                                          HnswPfQuery{3, true}, HnswPfQuery{1, false, 40, nullptr},
+                                          HnswPfQuery{1, false, 40, &sids}}) {
                 ++nq;
                 QueryStats st;
-                auto a = h.search(ds, q, B, &st, (nq % 2) == 0);
+                auto a = h.search(ds, q, B, &st, (nq % 2) == 0, opt);
                 CHECK(legal_answer(ds, q, a));
+                // one round examines at most K_max candidates (with doubling, rounds may return different sets)
+                if (opt.one_round) CHECK(st.pf_rounds == 1 && st.scan_candidates <= std::min<uint64_t>(B, ds.size()));
                 CHECK(a.size() <= truth.size());
                 // fewer than min(k, |F_Q|) answers only when the budget was exhausted
                 if (a.size() < truth.size()) CHECK(st.budget_exhausted);
@@ -1575,6 +1587,7 @@ static void test_nav_dist(std::mt19937_64& rng, int rounds) {
         gp.M = 8;
         gp.ef_construction = 50;
         ge.build(idx, ds, gp);
+        const StringIds sids = build_string_ids(ds);
         std::vector<uint32_t> taus = {0, 1, 2, bp.T, bp.T + 1};
         auto qs = gen_queries(rng, ds, 25, taus, 1 + rng() % 12, g.alpha, r % 2 == 0);
         if (!qs.empty()) qs[0].v = std::vector<float>(ds.dim, 0.0f);  // zero query
@@ -1608,6 +1621,12 @@ static void test_nav_dist(std::mt19937_64& rng, int rounds) {
                         CHECK(st.expanded <= B);
                         rescored += st.nav_rescored;
                         skipped += st.nav_skipped;
+                        SearchParams sm = sp;  // shared tests of identical strings: same search, same answer
+                        sm.strings = &sids;
+                        QueryStats sst;
+                        CHECK(same_hits(editann_search(idx, ds, q, sm, &sst), a));
+                        CHECK(sst.expanded == st.expanded && sst.long_feasible == st.long_feasible);
+                        CHECK(sst.ed_calls + sst.short_ed_calls <= st.ed_calls + st.short_ed_calls);
                         if (B == kUnlimited) CHECK(same_hits(a, truth));
                         if (ratio > 0 && st.seeded_queries && !st.budget_exhausted) {
                             CHECK(same_hits(a, truth));

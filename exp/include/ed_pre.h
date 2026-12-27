@@ -25,6 +25,7 @@
 
 #include "dataset.h"
 #include "query.h"
+#include "string_ids.h"
 
 namespace editann {
 
@@ -38,9 +39,15 @@ struct EdPreIndex {
     // logical bytes: 4 per posting id + per key (4 per code point + 8 for the list header)
     // + 4 per id in the small buckets
     uint64_t bytes = 0;
+    // Distinct-string variant: only the first object of every distinct string is indexed (and verified);
+    // a feasible string adds all its objects, members[member_off[i] .. member_off[i + 1]) for string id i.
+    std::vector<uint32_t> string_of;  // object -> distinct-string id (empty = one entry per object)
+    std::vector<uint64_t> member_off;
+    std::vector<ObjectId> members;
 };
 
-EdPreIndex build_ed_pre(const Dataset& ds, uint32_t tau);
+// ids != nullptr builds the distinct-string variant (same answers).
+EdPreIndex build_ed_pre(const Dataset& ds, uint32_t tau, const StringIds* ids = nullptr);
 
 // QueryStats fields used: scan_candidates (distinct candidates from the segment
 // lists), short_candidates / short_ed_calls (strings shorter than tau + 1),

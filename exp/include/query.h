@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "index.h"
+#include "string_ids.h"
 
 namespace editann {
 
@@ -44,6 +45,7 @@ struct SearchTrace {
 };
 
 struct SearchParams {
+    const StringIds* strings = nullptr;  // identical strings share one threshold test (string_ids.h)
     uint64_t budget = kUnlimited;  // B: maximum number of expanded (popped) long objects
     bool use_certificates = true;  // use delta_uv when the index stores them
     // Test-only: compute the true distance for every interval the search

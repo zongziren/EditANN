@@ -21,6 +21,7 @@
 
 #include "dataset.h"
 #include "query.h"
+#include "string_ids.h"
 
 namespace editann {
 
@@ -28,6 +29,14 @@ struct HnswPfParams {
     uint32_t M = 16;
     uint32_t ef_construction = 200;
     uint64_t seed = 100;  // hnswlib level generator seed
+};
+
+// Query-time settings. Default: rounds with K_r = min(k * 2^r, K_max) candidates and efSearch = K_r.
+struct HnswPfQuery {
+    uint32_t ef_mult = 1;                // efSearch = max(ef_mult * K_r, ef_min)
+    bool one_round = false;              // a single round with K = K_max candidates (no doubling, no early stop)
+    uint32_t ef_min = 0;
+    const StringIds* strings = nullptr;  // identical strings share one threshold test (string_ids.h)
 };
 
 class HnswPf {
@@ -56,7 +65,7 @@ public:
     // t_search = everything; with detailed timing t_adjacency = HNSW searches,
     // t_predicate = verification, t_score_queue = scoring + ranking.
     std::vector<Hit> search(const Dataset& ds, const Query& q, uint64_t budget, QueryStats* st,
-                            bool detailed_timing = false) const;
+                            bool detailed_timing = false, const HnswPfQuery& opt = {}) const;
 
 private:
     struct Impl;

@@ -42,7 +42,7 @@ thread_local Scratch tls;
 
 }  // namespace
 
-EdPreIndex build_ed_pre(const Dataset& ds, uint32_t tau) {
+EdPreIndex build_ed_pre(const Dataset& ds, uint32_t tau, const StringIds* ids) {
     const auto t0 = Clock::now();
     EdPreIndex idx;
     idx.tau = tau;
@@ -51,8 +51,19 @@ EdPreIndex build_ed_pre(const Dataset& ds, uint32_t tau) {
     size_t maxlen = 0;
     for (size_t x = 0; x < ds.size(); ++x) maxlen = std::max(maxlen, ds.str[x].size());
     idx.seg.assign(maxlen + 1, {});
+    if (ids) {
+        idx.string_of = ids->id;
+        idx.member_off.assign(static_cast<size_t>(ids->count) + 1, 0);
+        for (uint32_t i : ids->id) ++idx.member_off[i + 1];
+        for (size_t i = 0; i < ids->count; ++i) idx.member_off[i + 1] += idx.member_off[i];
+        idx.members.resize(ds.size());
+        auto pos = idx.member_off;
+        for (size_t x = 0; x < ds.size(); ++x) idx.members[pos[ids->id[x]]++] = static_cast<ObjectId>(x);
+        idx.bytes += 4 * ds.size() + 8 * idx.member_off.size() + 4 * ids->id.size();
+    }
     for (size_t xi = 0; xi < ds.size(); ++xi) {  // ascending ids -> ascending posting lists
         const ObjectId x = static_cast<ObjectId>(xi);
+        if (ids && idx.members[idx.member_off[ids->id[xi]]] != x) continue;  // not the first with this string
         const U32& s = ds.str[x];
         const size_t l = s.size();
         if (l < m) {
@@ -138,16 +149,22 @@ std::vector<Hit> ed_pre_search(const EdPreIndex& idx, const Dataset& ds, const Q
     std::vector<ObjectId> feas;
     Clock::time_point tp;
     if (detailed_timing) tp = Clock::now();
-    for (ObjectId x : cand) {
-        if (static_cast<int64_t>(x) == q.exclude_id) continue;
-        ++st.ed_calls;
-        if (edit_distance_within(ds.str[x], s, tau) <= tau) feas.push_back(x);
-    }
-    for (ObjectId x : small) {
-        if (static_cast<int64_t>(x) == q.exclude_id) continue;
-        ++st.short_ed_calls;
-        if (edit_distance_within(ds.str[x], s, tau) <= tau) feas.push_back(x);
-    }
+    const bool distinct = !idx.string_of.empty();
+    auto verify = [&](ObjectId x, uint64_t& calls) {
+        if (!distinct) {
+            if (static_cast<int64_t>(x) == q.exclude_id) return;
+            ++calls;
+            if (edit_distance_within(ds.str[x], s, tau) <= tau) feas.push_back(x);
+            return;
+        }
+        ++calls;
+        if (edit_distance_within(ds.str[x], s, tau) > tau) return;
+        const uint32_t i = idx.string_of[x];
+        for (uint64_t a = idx.member_off[i]; a < idx.member_off[i + 1]; ++a)
+            if (static_cast<int64_t>(idx.members[a]) != q.exclude_id) feas.push_back(idx.members[a]);
+    };
+    for (ObjectId x : cand) verify(x, st.ed_calls);
+    for (ObjectId x : small) verify(x, st.short_ed_calls);
     if (detailed_timing) {
         const auto t1 = Clock::now();
         st.t_predicate = std::chrono::duration<double>(t1 - tp).count();

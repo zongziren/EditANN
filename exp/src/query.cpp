@@ -74,6 +74,7 @@ struct Scratch {
     }
 };
 thread_local Scratch tls;
+thread_local VerifyMemo tls_memo;
 
 inline uint32_t absdiff(size_t a, size_t b) { return static_cast<uint32_t>(a > b ? a - b : b - a); }
 
@@ -88,7 +89,7 @@ void offer_all(const QueryScorer& qs, const std::vector<ObjectId>& ids, Answer& 
 // Exact verification of the short-string objects whose length lies in
 // [|s_q| - tau, |s_q| + tau]; merges feasible ones into the answer.
 void short_path(const Index& idx, const Dataset& ds, const Query& q, const QueryScorer& qsc, Answer& ans,
-                QueryStats& st) {
+                QueryStats& st, VerifyMemo& memo) {
     const auto t0 = Clock::now();
     std::vector<ObjectId> feas;
     const size_t ls = q.s.size();
@@ -98,8 +99,7 @@ void short_path(const Index& idx, const Dataset& ds, const Query& q, const Query
         for (ObjectId x : idx.short_buckets[len]) {
             ++st.short_candidates;
             if (static_cast<int64_t>(x) == q.exclude_id) continue;
-            ++st.short_ed_calls;
-            if (edit_distance_within(ds.str[x], q.s, q.tau) <= q.tau) {
+            if (memo.within(ds, x, q.s, q.tau, st.short_ed_calls) <= q.tau) {
                 ++st.short_feasible;
                 feas.push_back(x);
             }
@@ -214,7 +214,8 @@ std::vector<Hit> witness_scan(const Index& idx, const Dataset& ds, const Query& 
     const auto t_start = Clock::now();
     Answer ans(q.k);
     const QueryScorer qsc(ds, q.v.data());
-    short_path(idx, ds, q, qsc, ans, st);
+    tls_memo.begin(nullptr);
+    short_path(idx, ds, q, qsc, ans, st, tls_memo);
 
     auto t0 = Clock::now();
     const auto A = active_keys(idx, q.s);
@@ -268,7 +269,8 @@ static std::vector<Hit> witness_scan_filtered(const Index& idx, const Dataset& d
     const auto t_start = Clock::now();
     Answer ans(q.k);
     const QueryScorer qsc(ds, q.v.data());
-    short_path(idx, ds, q, qsc, ans, st);
+    tls_memo.begin(nullptr);
+    short_path(idx, ds, q, qsc, ans, st, tls_memo);
 
     auto t0 = Clock::now();
     const auto A = active_keys(idx, q.s);
@@ -373,7 +375,9 @@ std::vector<Hit> editann_search(const Index& idx, const Dataset& ds, const Query
     const QueryScorer qsc(ds, q.v.data());
 
     // (1) short-string objects: exact verification of the eligible length buckets
-    short_path(idx, ds, q, qsc, ans, st);
+    VerifyMemo& memo = tls_memo;
+    memo.begin(sp.strings);
+    short_path(idx, ds, q, qsc, ans, st, memo);
 
     // (2) activation
     auto t0 = Clock::now();
@@ -584,8 +588,7 @@ std::vector<Hit> editann_search(const Index& idx, const Dataset& ds, const Query
             ++st.count_infeasible;
             if (sp.check_intervals) check_interval(ds, q, u, sc.L[u], sc.U[u]);
         } else {
-            ++st.ed_calls;
-            const uint32_t e = edit_distance_within(ds.str[u], q.s, tau);
+            const uint32_t e = memo.within(ds, u, q.s, tau, st.ed_calls);
             if (e <= tau) {
                 feasible = true;
                 sc.L[u] = sc.U[u] = e;  // exact
