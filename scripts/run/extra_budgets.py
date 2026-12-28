@@ -6,7 +6,8 @@ For one dataset key: for EditANN (budgets B of part ea) and HNSW-PF
 recall is below r and the smallest whose recall reaches r, and print three values between them, spaced
 geometrically and rounded to integers (values already measured are dropped). Nothing is printed when the
 method does not reach r. Pass the list as XB to scripts/run/main.sh (parts eadn and pfdn).
-Usage: python3 scripts/run/extra_budgets.py <key> <ea|pf>
+With a third argument k, the values are chosen from result/k/<key>_k<k>.csv (scripts/run/k.sh, stage dn).
+Usage: python3 scripts/run/extra_budgets.py <key> <ea|pf> [k]
 """
 import csv
 import glob
@@ -27,6 +28,8 @@ def main():
     cls, tau = cfg(key)
     base = f"result/main/{key}_test_{cls}_tau{tau}"
     files = [f"{base}_ea.csv"] if which == "ea" else [f"{base}_pf.csv"] + glob.glob(f"{base}_pfx.csv")
+    if len(sys.argv) > 3:
+        files = [f"result/k/{key}_k{sys.argv[3]}.csv"]
     want = ("editann", "editann_ge") if which == "ea" else ("hnsw_pf",)
     best = {}
     for f in files:

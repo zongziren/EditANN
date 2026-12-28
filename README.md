@@ -159,7 +159,8 @@ scripts/run/pgvector_jobs.sh $K test                     # test grid of the pape
 # 5.3 (edit operations and tau: ssh, uniprot, oas, sift; k: every dataset)
 for st in fq op tau; do scripts/run/query_variation.sh $K $st; done
 XBUD=50000,100000 scripts/run/query_variation.sh sift op # larger budgets on the SIFT operation sets
-scripts/run/k.sh $K gt; scripts/run/k.sh $K time
+for st in gt time dn pfv pfe; do scripts/run/k.sh $K $st; done
+scripts/run/k.sh $K pfx                                  # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
 
 # 5.5 (every dataset; edge layout: uniprot, oas) and 5.6 (ablations and sweep: oas, sift)
 scripts/run/build_cost.sh $K                             # build time and index size of every method
@@ -173,9 +174,9 @@ and, for timing runs, a per-query file in `pq/`. Recall is averaged over the que
 `F_Q`, and the paper reports QPS over the same queries: `report/nonempty.py` recomputes QPS and mean
 latency from the per-query files into `result/nonempty/`, which the timing reports read (set
 `EDITANN_RESULTS=result` for QPS over all queries). A baseline that ran on the first 300 or 100 test
-queries is compared with EditANN on the same queries. In the main comparison (and for k = 10), HNSW-PF is the
-fastest of its efSearch settings at each recall (parts `pf`, `pfx`, `pfdn`, `pfv`, `pfe`, `pf1x`); the other
-experiments use efSearch = K_r. The reports write to `result/reports/`:
+queries is compared with EditANN on the same queries. In the main comparison and in the study of k, HNSW-PF is
+the fastest of its efSearch settings at each recall (parts `pf`, `pfx`, `pfdn`, `pfv`, `pfe`, `pf1x`; stages `time`,
+`dn`, `pfv`, `pfe`, `pfx` of `run/k.sh`); the studies of edit operations and tau use efSearch = K_r. The reports write to `result/reports/`:
 
 ```bash
 python3 scripts/report/nonempty.py             # QPS over the queries with nonempty F_Q

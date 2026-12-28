@@ -4,8 +4,9 @@
 Inputs: k = 50 / 100: result/k/<key>_k<k>.csv (scripts/run/k.sh; first 1000 test queries at the
 selected tau, warmup 1, 1 repetition; every query runs on one thread);
 k = 10: the main-comparison runs result/main/<key>_test_<cls>_tau<t>_<part>.csv, parts ea and eadn and every
-HNSW-PF part (warmup 1, 3 repetitions), so that HNSW-PF is the curve of the main comparison;
-k = 50 / 100 use efSearch = K_r.
+HNSW-PF part (warmup 1, 3 repetitions).
+HNSW-PF is one curve over the same settings at every k (the fastest at each recall): for k = 50 / 100, the rows of
+result/k/<key>_k<k>_{dn,pfv,pfe,pfx}.csv are added; the column source lists the files used.
 Per (dataset, k): best recall, invalid and qps at recall 0.90 / 0.95 of EditANN and HNSW-PF (Pareto frontier,
 log-qps interpolation; n/r = not reached), ED-Pre qps (exact), EditANN speed-up over HNSW-PF and over ED-Pre.
 Outputs: <out>.md and <out>.csv
@@ -71,6 +72,11 @@ def main():
                 p = f"{a.dir}/{key}_k{k}.csv"
                 rows = L.read_rows_of(p, cls) if os.path.exists(p) else []
                 src = "k"
+                for part in ("dn", "pfv", "pfe", "pfx"):
+                    p = f"{a.dir}/{key}_k{k}_{part}.csv"
+                    if rows and os.path.exists(p):
+                        rows += L.read_rows_of(p, cls)
+                        src += "+" + part
             if not rows:
                 missing.append(f"{key}/k{k}")
                 continue
