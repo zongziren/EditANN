@@ -7,7 +7,7 @@
 #         (budgets >= k/10 of the k = 10 grid), HNSW-PF (K grid values >= k) and ED-Pre.
 #         Output result/k/<key>_k<k>.csv (+ pq/ per-query file)
 #   HNSW-PF settings of the main comparison (timing jobs, same queries; K_max values >= k):
-#   pfv   efSearch = 2K_r and 4K_r, and a single round with efSearch = K_max and 2K_max
+#   pfv   efSearch = K_r, 2K_r and 4K_r, and a single round with efSearch = K_max and 2K_max
 #   pfe   lower bounds on efSearch: 64, 128, 256, 512, 1024 (64 is skipped at k = 100, where every K_r >= 100)
 #   pfx   (ssh, sift, gist) K_max = 200000 and 300000, in rounds and in a single round
 #   dn    extra EditANN budgets and HNSW-PF K_max values near recall 0.90 and 0.95, chosen from the results of
@@ -61,7 +61,7 @@ else
     time) cmds="$ea --budget $BUD --tag ${tg}_ea $io
 \$B/editann_bench $q --methods hnsw_pf --hnsw-index $H --pf-budget $PFB --threads 16 --tag ${tg}_pf $io
 \$B/editann_bench $q --methods ed_pre --threads 16 --tag ${tg}_edpre $io" ;;
-    pfv)  cmds="$pf --methods hnsw_pf --pf-ef-mult 2,4 --pf-budget $(ge $PFV $k) --tag ${tg}_pfv $io
+    pfv)  cmds="$pf --methods hnsw_pf --pf-ef-mult 1,2,4 --pf-budget $(ge $PFV $k) --tag ${tg}_pfv $io
 $pf --methods hnsw_pf_1r --pf-ef-mult 1,2 --pf-budget $(ge $PFV $k) --tag ${tg}_pfv1r $io" ;;
     pfe)  f=64,128,256,512,1024; [ $k = 100 ] && f=128,256,512,1024
           cmds="$pf --methods hnsw_pf --pf-ef-min $f --pf-budget $(ge $PFE $k) --tag ${tg}_pfe $io" ;;
