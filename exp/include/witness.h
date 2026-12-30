@@ -40,9 +40,11 @@ private:
 struct WitnessParams {
     uint32_t T = 2;
     uint32_t ell = 3;
-    std::string init = "fixed";  // "fixed": starts 0, ell, ..., (b-1)ell;  "random": seeded random disjoint
+    // Initial occurrences: "freq": the selection DP with the cost f_g alone (the lowest total frequency, i.e. the
+    // minimum of the load term); "fixed": starts 0, ell, ..., (b-1)ell; "random": seeded random disjoint.
+    std::string init = "freq";
     bool optimize = true;        // run Algorithm 1 after initialization
-    double lambda_g = 1.0, lambda_b = 1.0, lambda_f = 0.25, lambda_c = 1.0;
+    double lambda_g = 1.0, lambda_b = 1.0, lambda_f = 1.0, lambda_c = 1.0;
     uint32_t passes = 10;        // pass limit I
     uint64_t seed = 42;
     // Relative tolerance for the strict-decrease test (acceptance rule):
@@ -60,6 +62,7 @@ inline uint32_t witness_count(const WitnessParams& p) { return p.T + 1; }
 struct WitnessState {
     uint32_t T = 0, ell = 1, b = 1;
     ValueDict dict;                             // candidate universe U
+    std::vector<uint32_t> freq;                 // f_g per ValueId: number of long strings that contain g
     std::vector<uint8_t> is_long;               // per object
     std::vector<std::vector<Occurrence>> occ;   // O_x, exactly b entries for long objects, sorted by pos
     std::vector<std::vector<ValueId>> W;        // distinct values of O_x, sorted

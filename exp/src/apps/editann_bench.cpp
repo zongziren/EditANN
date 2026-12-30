@@ -76,8 +76,8 @@
 // Build options:
 //   --T 2 --ell 3 --R 16 --alpha 1.2 --certs 0|1
 //   --knn 16 --knn-method auto|exact|nsw|hnsw --exact-limit 5000 --nsw-M 16 --nsw-efc 100 --nsw-efs 100
-//   --beta 0 (median) --init fixed|random --optimize 0|1 --passes 10
-//   --lambda-g 1 --lambda-b 1 --lambda-f 0.25 --lambda-c 1 --seed 42 --metric l2|cosine
+//   --beta 0 (median) --init freq|fixed|random --optimize 0|1 --passes 10
+//   --lambda-g 1 --lambda-b 1 --lambda-f 1 --lambda-c 1 --seed 42 --metric l2|cosine
 //   --save-index F | --load-index F   --validate 0|1   --threads N
 // Output:
 //   --out result/x.csv (appended; header written only for a new/empty file)
@@ -271,12 +271,12 @@ int main(int argc, char** argv) {
         const uint64_t seed = a.i("seed", 42);
         bp.scaffold.seed = seed;
         bp.witness.seed = seed;
-        bp.witness.init = a.str("init", "fixed");
+        bp.witness.init = a.str("init", "freq");
         bp.witness.optimize = a.b("optimize", true);
         bp.witness.passes = static_cast<uint32_t>(a.i("passes", 10));
         bp.witness.lambda_g = a.d("lambda-g", 1.0);
         bp.witness.lambda_b = a.d("lambda-b", 1.0);
-        bp.witness.lambda_f = a.d("lambda-f", 0.25);
+        bp.witness.lambda_f = a.d("lambda-f", 1.0);
         bp.witness.lambda_c = a.d("lambda-c", 1.0);
         bp.log_objective = a.b("log-objective", true);
         const std::string save = a.str("save-index", ""), load = a.str("load-index", "");

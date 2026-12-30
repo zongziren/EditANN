@@ -234,11 +234,28 @@ WitnessState init_witnesses(const Dataset& ds, const WitnessParams& p) {
         for (size_t q = 0; q + st.ell <= s.size(); ++q) st.dict.intern(s.substr(q, st.ell));
     }
 
+    // f_g: number of long strings that contain g (a string counts once, however often g occurs in it)
+    st.freq.assign(st.dict.size(), 0);
+    std::vector<size_t> last(st.dict.size(), std::numeric_limits<size_t>::max());  // last object that counted the value
+    for (size_t x = 0; x < n; ++x) {
+        if (!st.is_long[x]) continue;
+        const U32& s = ds.str[x];
+        for (size_t q = 0; q + st.ell <= s.size(); ++q) {
+            const ValueId v = st.dict.find(s.substr(q, st.ell));
+            if (last[v] != x) { last[v] = x; ++st.freq[v]; }
+        }
+    }
+
     for (size_t x = 0; x < n; ++x) {
         if (!st.is_long[x]) continue;
         const U32& s = ds.str[x];
         std::vector<uint32_t> starts(st.b);
-        if (p.init == "fixed") {
+        if (p.init == "freq") {
+            // the selection DP with the cost of the load term alone
+            std::vector<double> cost(s.size() - st.ell + 1);
+            for (size_t q = 0; q < cost.size(); ++q) cost[q] = st.freq[st.dict.find(s.substr(q, st.ell))];
+            starts = select_disjoint(cost, st.ell, st.b);
+        } else if (p.init == "fixed") {
             for (uint32_t i = 0; i < st.b; ++i) starts[i] = i * st.ell;
         } else if (p.init == "random") {
             const size_t slack = s.size() - need;
@@ -313,7 +330,7 @@ ObjectiveTerms global_objective(const WitnessState& st, const Scaffold& sc, cons
     for (ValueId g = 0; g < mem.size(); ++g) {
         if (mem[g].empty()) continue;
         double ng = static_cast<double>(mem[g].size());
-        t.load += p.lambda_f * ng * ng;
+        t.load += p.lambda_f * static_cast<double>(st.freq[g]) * ng;
         ++epoch;
         uint32_t C = 0;
         std::vector<ObjectId> stack;
@@ -366,8 +383,7 @@ std::unordered_map<ValueId, double> marginal_costs(const WitnessState& st, const
     cost.reserve(cand.size());
     for (size_t i = 0; i < cand.size(); ++i) {
         const ValueId g = cand[i];
-        const double n_minus = static_cast<double>(st.members[g].size());  // x already removed
-        double c = pair[i] + p.lambda_f * (2.0 * n_minus + 1.0);
+        double c = pair[i] + p.lambda_f * static_cast<double>(st.freq[g]);
         if (p.lambda_c != 0.0) {
             if (!st.track_components) throw ConsistencyError("lambda_c != 0 requires component tracking");
             auto& t = touched[i];

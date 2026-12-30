@@ -221,47 +221,52 @@ static void test_select_disjoint(std::mt19937_64& rng) {
     done(f0);
 }
 
-// Paper Figure 3: T=1, ell=2, lambda_g=lambda_b=lambda_c=1, lambda_f=0.25, w=0.5.
+// Paper Figure 3: T=1, ell=2, every weight 1, w=0.5.
 static void test_figure3() {
     int f0 = g_fail;
     section("Figure 3 objective and marginal update");
     Dataset ds;
     ds.dim = 1;
-    ds.add({0.f}, S("ACGTACTG"));  // x1
-    ds.add({1.f}, S("CGTA"));      // x2: W={CG,TA}
-    ds.add({2.f}, S("CGGC"));      // x3: W={CG,GC}
-    ds.add({3.f}, S("ACAA"));      // x4: W={AC,AA}
+    ds.add({0.f}, S("ACGTTCTG"));   // x1
+    ds.add({1.f}, S("ATCGTTCTG"));  // x2: W={AT,CG}
+    ds.add({2.f}, S("AGCGTTCTG"));  // x3: W={AG,CG}
+    ds.add({3.f}, S("ACCAACCA"));   // x4: W={AC,AA}
     WitnessParams p;
     p.T = 1; p.ell = 2;
-    p.lambda_g = 1; p.lambda_b = 1; p.lambda_c = 1; p.lambda_f = 0.25;
+    p.lambda_g = 1; p.lambda_b = 1; p.lambda_c = 1; p.lambda_f = 1;
     WitnessState st = init_witnesses(ds, p);
     CHECK(st.b == 2);
     for (int x = 0; x < 4; ++x) CHECK(st.is_long[x]);
+    CHECK(edit_distance(ds.str[0], ds.str[1]) == 1 && edit_distance(ds.str[0], ds.str[2]) == 1);
+    CHECK(edit_distance(ds.str[0], ds.str[3]) > 1);
     Scaffold sc = scaffold_from_edges(4, {{0, 1, 0.5f, 1}, {0, 2, 0.5f, 1}, {0, 3, 0.5f, 0}});
     auto occ = [&](uint32_t pos, const char* v) { return Occurrence{pos, st.dict.find(S(v))}; };
-    st.occ[0] = {occ(0, "AC"), occ(6, "TG")};
+    st.occ[1] = {occ(0, "AT"), occ(2, "CG")};
+    st.occ[2] = {occ(0, "AG"), occ(2, "CG")};
+    st.occ[3] = {occ(0, "AC"), occ(3, "AA")};
+    std::vector<Occurrence> old = {occ(0, "AC"), occ(6, "TG")}, nw = {occ(1, "CG"), occ(6, "TG")};
+    st.occ[0] = old;
     st.track_components = true;
     rebuild_groups(st, sc);
     auto t = global_objective(st, sc, p);
     CHECK(std::abs(t.good - 0.0) < 1e-12);
     CHECK(std::abs(t.bad - 0.5) < 1e-12);
-    CHECK(std::abs(t.load - 3.0) < 1e-12);
+    CHECK(std::abs(t.load - 16.0) < 1e-12);
     CHECK(std::abs(t.conn - 1.0) < 1e-12);
-    CHECK(std::abs(t.total() - 4.5) < 1e-12);
+    CHECK(std::abs(t.total() - 17.5) < 1e-12);
 
     remove_object(st, sc, 0);
     auto pv = position_values(st, ds.str[0]);
     auto c = marginal_costs(st, sc, p, 0, pv);
-    std::vector<Occurrence> old = {occ(0, "AC"), occ(6, "TG")}, nw = {occ(1, "CG"), occ(6, "TG")};
     double d = assignment_cost(nw, c) - assignment_cost(old, c);
-    CHECK(std::abs(d - (-2.0)) < 1e-12);
+    CHECK(std::abs(d - (-1.5)) < 1e-12);
     insert_object(st, sc, 0, nw);
     t = global_objective(st, sc, p);
     CHECK(std::abs(t.good + 1.0) < 1e-12);
     CHECK(std::abs(t.bad - 0.0) < 1e-12);
-    CHECK(std::abs(t.load - 3.5) < 1e-12);
+    CHECK(std::abs(t.load - 17.0) < 1e-12);
     CHECK(std::abs(t.conn - 0.0) < 1e-12);
-    CHECK(std::abs(t.total() - 2.5) < 1e-12);
+    CHECK(std::abs(t.total() - 16.0) < 1e-12);
     done(f0);
 }
 
@@ -293,7 +298,7 @@ static void test_marginals(std::mt19937_64& rng, int rounds) {
         WitnessParams p;
         p.T = rng() % 3;
         p.ell = 1 + rng() % 2;
-        p.init = (r % 2) ? "random" : "fixed";
+        p.init = r % 3 == 0 ? "freq" : r % 3 == 1 ? "random" : "fixed";
         p.seed = rng();
         p.lambda_g = 0.5 + (rng() % 4) * 0.5;
         p.lambda_b = (rng() % 4) * 0.5;
@@ -320,6 +325,14 @@ static void test_marginals(std::mt19937_64& rng, int rounds) {
             insert_object(st, sc, x, O);
             const double J1 = global_objective(st, sc, p).total();
             CHECK(std::abs((J1 - J0) - assignment_cost(O, c)) < 1e-9);
+            double load = 0;  // the load term, with f_g counted independently
+            for (ValueId v = 0; v < st.members.size(); ++v) {
+                if (st.members[v].empty()) continue;
+                uint32_t d = 0;
+                for (size_t y = 0; y < ds.size(); ++y) d += st.is_long[y] && ds.str[y].find(st.dict.value(v)) != U32::npos;
+                load += p.lambda_f * d * static_cast<double>(st.members[v].size());
+            }
+            CHECK(std::abs(global_objective(st, sc, p).load - load) < 1e-9);
             CHECK(std::abs(cached_connection_term(st, p.lambda_c) - global_objective(st, sc, p).conn) < 1e-9);
             remove_object(st, sc, x);
             CHECK(std::abs(cached_connection_term(st, p.lambda_c) - global_objective(st, sc, p).conn) < 1e-9);
@@ -341,7 +354,7 @@ static void test_optimizer(std::mt19937_64& rng, int rounds) {
         WitnessParams p;
         p.T = rng() % 3;
         p.ell = 1 + rng() % 3;
-        p.init = (r % 2) ? "random" : "fixed";
+        p.init = r % 3 == 0 ? "freq" : r % 3 == 1 ? "random" : "fixed";
         p.seed = rng();
         p.lambda_c = (r % 3 == 0) ? 0.0 : 1.0;
         p.verify_each_update = true;  // throws unless each accepted update strictly decreases J by J_new - J_old
@@ -651,7 +664,7 @@ static std::vector<Config> configs(std::mt19937_64& rng) {
     { auto b = base(); b.T = 2; b.ell = 2; c.push_back({b, "T2 l2 opt"}); }
     { auto b = base(); b.T = 0; b.ell = 1; c.push_back({b, "T0 l1"}); }
     { auto b = base(); b.T = 1; b.ell = 3; b.witness.init = "random"; c.push_back({b, "T1 l3 random"}); }
-    { auto b = base(); b.T = 2; b.ell = 2; b.witness.optimize = false; c.push_back({b, "T2 fixed noopt"}); }
+    { auto b = base(); b.T = 2; b.ell = 2; b.witness.init = "fixed"; b.witness.optimize = false; c.push_back({b, "T2 fixed noopt"}); }
     { auto b = base(); b.T = 2; b.ell = 2; b.graph.R = 0; c.push_back({b, "backbone only"}); }
     { auto b = base(); b.T = 3; b.ell = 2; b.graph.certificates = true; c.push_back({b, "T3 certs"}); }
     { auto b = base(); b.T = 2; b.ell = 2; b.witness.lambda_c = 0; b.graph.certificates = true; c.push_back({b, "lc=0 certs"}); }
@@ -660,6 +673,79 @@ static std::vector<Config> configs(std::mt19937_64& rng) {
     { auto b = base(); b.T = 2; b.ell = 2; b.graph.certificates = true; b.scaffold.knn_method = "hnsw"; c.push_back({b, "hnsw scaffold T=2 certs"}); }
     { auto b = base(); b.T = 2; b.ell = 8; c.push_back({b, "mostly short"}); }
     return c;
+}
+
+// Witness initialization "freq": exactly b disjoint occurrences per long object whose summed
+// frequency f_g (number of long strings containing the value, counted independently here) is minimal;
+// an index built from it without optimization still answers B = inf exactly.
+static void test_freq_init(std::mt19937_64& rng, int rounds) {
+    int f0 = g_fail;
+    section("freq witness init: b disjoint, minimal frequency sum; B=inf exact");
+    uint64_t objs = 0, nq = 0;
+    for (int r = 0; r < 4 * rounds; ++r) {
+        GenSpec g;
+        g.n = 40 + rng() % 120;
+        g.alpha = 2 + rng() % 3;
+        g.min_len = 3; g.max_len = 14;
+        g.metric = (r % 2) ? Metric::Cosine : Metric::L2;
+        Dataset ds = gen_dataset(rng, g);
+        WitnessParams p;
+        p.T = rng() % 3;
+        p.ell = 1 + rng() % 3;
+        p.init = "freq";
+        WitnessState st = init_witnesses(ds, p);
+        auto freq = [&](const U32& v) {
+            uint32_t c = 0;
+            for (size_t y = 0; y < ds.size(); ++y) c += st.is_long[y] && ds.str[y].find(v) != U32::npos;
+            return static_cast<double>(c);
+        };
+        for (size_t x = 0; x < ds.size(); ++x) {
+            if (!st.is_long[x]) continue;
+            ++objs;
+            const U32& s = ds.str[x];
+            const auto& O = st.occ[x];
+            CHECK(O.size() == st.b);
+            double got = 0;
+            for (size_t i = 0; i < O.size(); ++i) {
+                CHECK(O[i].pos + st.ell <= s.size());
+                if (i) CHECK(O[i].pos >= O[i - 1].pos + st.ell);
+                CHECK(st.dict.value(O[i].value) == s.substr(O[i].pos, st.ell));
+                got += freq(s.substr(O[i].pos, st.ell));
+            }
+            const size_t M = s.size() - st.ell + 1;
+            std::vector<double> c(M);
+            for (size_t q = 0; q < M; ++q) c[q] = freq(s.substr(q, st.ell));
+            double best = 1e300;
+            std::function<void(size_t, uint32_t, double)> rec = [&](size_t from, uint32_t left, double acc) {
+                if (left == 0) { best = std::min(best, acc); return; }
+                for (size_t q = from; q < M; ++q) rec(q + st.ell, left - 1, acc + c[q]);
+            };
+            rec(0, st.b, 0.0);
+            CHECK(std::abs(got - best) < 1e-9);
+        }
+        BuildParams bp;
+        bp.T = p.T;
+        bp.ell = p.ell;
+        bp.witness.init = "freq";
+        bp.witness.optimize = false;
+        bp.scaffold.knn = 4 + rng() % 6;
+        bp.graph.certificates = (r % 2) == 0;
+        Index idx = build_index(ds, bp);
+        try { validate_index(idx, ds); } catch (const ConsistencyError& e) {
+            CHECK(false);
+            std::fprintf(stderr, "  [freq] %s\n", e.what());
+        }
+        auto qs = gen_queries(rng, ds, 40, {0, 1, 2, bp.T, bp.T + 1}, 1 + rng() % 12, g.alpha, r % 2 == 0);
+        for (const auto& q : qs) {
+            ++nq;
+            SearchParams sp;
+            sp.check_intervals = bp.graph.certificates;
+            CHECK(same_hits(editann_search(idx, ds, q, sp, nullptr), oracle::topk(ds, q)));
+        }
+    }
+    std::printf("(%llu long objects, %llu queries) ", static_cast<unsigned long long>(objs),
+                static_cast<unsigned long long>(nq));
+    done(f0);
 }
 
 static void test_exactness(std::mt19937_64& rng, int rounds) {
@@ -1723,6 +1809,10 @@ int main(int argc, char** argv) {
         {
             std::mt19937_64 rng_pg(seed ^ 0x5047ull);
             test_per_group_layout(rng_pg, R);
+        }
+        {
+            std::mt19937_64 rng_fq(seed ^ 0x4651ull);
+            test_freq_init(rng_fq, R);
         }
         test_certificate_error();
         test_save_load(rng, "editann_tests_tmp.idx");
