@@ -30,7 +30,7 @@ import re
 
 import curves as L
 
-KEYS = ["oas", "sift"]           # ablations (Table 4)
+KEYS = ["bgl", "uniprot", "oas", "sift", "ssh", "proteingym", "gg2", "gist"]  # ablations (Table 4: the first four)
 LAYOUT_KEYS = ["uniprot", "oas"]  # shared vs per-group edges (Section 5.5)
 RECS = (0.90, 0.95)
 DESC = {
@@ -41,6 +41,7 @@ DESC = {
     "c0": "without the connectivity-repair term (lambda_c = 0)",
     "fixed": "fixed-position witnesses (no optimization)",
     "random": "random disjoint witnesses (no optimization)",
+    "freq": "lowest-frequency witnesses, the initialization of Algorithm 1 (no optimization)",
     "skel": "backbone only (R = 0)",
     "R5": "navigation degree R = 5", "R10": "navigation degree R = 10", "R40": "navigation degree R = 40",
     "nocert": "certificates off (--use-certs 0)",
@@ -50,7 +51,7 @@ DESC = {
     "start": "additional start vertices, no candidate-first order",
     "cf_start": "candidate-first order with preloading and additional start vertices",
 }
-ORDER = ["main", "g0", "b0", "f0", "c0", "fixed", "random", "skel", "R5", "R10", "R40", "nocert", "gfb", "plain", "cf",
+ORDER = ["main", "g0", "b0", "f0", "c0", "fixed", "random", "freq", "skel", "R5", "R10", "R40", "nocert", "gfb", "plain", "cf",
          "start", "cf_start"]
 SEARCH = ["plain", "cf", "start", "cf_start"]  # run only when one option differs from the final configuration
 FAMILY = ["skel", "R5", "R10", "main", "R40"]

@@ -16,8 +16,9 @@ the paper *EditANN: Witness-Guided Graph Search for Edit-Distance-Filtered Vecto
   *witnesses*. If the string is within `tau <= T` edits of the query string, at least one witness
   appears unchanged in the query, so the query's own substrings activate every group that can
   contain an answer. Objects with shorter strings are kept in length buckets and verified exactly.
-- Witnesses are chosen jointly over a vector k-NN scaffold so that nearby vectors with similar
-  strings share groups, while large and fragmented groups are penalized.
+- Witnesses start from the disjoint substrings with the lowest total frequency and are then optimized jointly over a
+  vector k-NN scaffold: the objective adds the load of the groups (group size times the number of strings that contain the
+  witness) to the sharing of witnesses between nearby vectors and to the number of disconnected parts of each group.
 - Each witness group gets a connected backbone plus vector navigation edges; edges shared by several
   groups are stored once with their group labels. A query searches the union of its active groups
   from their entry vertices, may pass through objects that fail the predicate, and admits an object
@@ -83,6 +84,8 @@ recall, invalid answers (always 0), QPS and work counters; `--out` appends the r
 | `--ell` | witness length; strings shorter than `(T+1)*ell` go to the exact short-string path |
 | `--R`, `--alpha` | navigation edges per vertex and group, and the pruning factor |
 | `--knn`, `--knn-method hnsw` | size and construction of the vector scaffold |
+| `--init freq`, `--passes` | initial witnesses (lowest total frequency; `fixed` and `random` are ablation variants) and the pass limit of the optimization (`--optimize 0`: none) |
+| `--lambda-g`, `--lambda-b`, `--lambda-f`, `--lambda-c` | weights of the objective: compatible sharing, incompatible sharing, group load, connectivity repair (all 1) |
 | `--certs 1` / `--use-certs 1` | store / use edit distances on edges |
 | `--budget` | search budget `B` (number of expanded objects; `inf` = exhaustive, equal to exact search) |
 
@@ -162,10 +165,10 @@ XBUD=50000,100000 scripts/run/query_variation.sh sift op # larger budgets on the
 for st in gt time dn pfv pfe; do scripts/run/k.sh $K $st; done
 scripts/run/k.sh $K pfx                                  # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
 
-# 5.5 (every dataset; edge layout: uniprot, oas) and 5.6 (ablations and sweep: oas, sift)
+# 5.5 (every dataset; edge layout: uniprot, oas) and 5.6 (ablations: every dataset, Table 4 shows bgl, uniprot, oas, sift; sweep: oas, sift)
 scripts/run/build_cost.sh $K                             # build time and index size of every method
 scripts/run/ablation.sh $K layout                        # K in uniprot, oas
-for st in build time; do scripts/run/ablation.sh $K $st; done   # K in oas, sift
+for st in build time; do scripts/run/ablation.sh $K $st; done   # with XBUD=50000,100000 for bgl
 scripts/run/sweep.sh $K build; scripts/run/sweep.sh $K time      # K in oas, sift
 ```
 

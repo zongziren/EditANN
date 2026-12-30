@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Parameter sweep (Section 5.6) (build parameters; one factor at a time around the final index of a
-# representative dataset: T, ell, R = 20, alpha 1.2, knn 16, passes 10, lambda_g/b/f/c = 1/1/0.25/1).
+# representative dataset: T, ell, R = 20, alpha 1.2, knn 16, passes 10, lambda_g/b/f/c = 1/1/1/1).
 # Navigation degree R comes from the 5.6 variants (skel = 0, R5, R10, R40; main = 20); the budget B is the
 # x of every curve.
 #   T<t>      T in {T-1 (if >= tau), T+1, T+2}, same ell
@@ -8,7 +8,7 @@
 #   knn<x>    scaffold neighbours 8, 32
 #   a<x>      alpha 1.0, 1.4
 #   p<x>      optimization passes 1, 3, 20
-#   lg/lb/lf/lc<x>   one objective coefficient changed: lambda_g, lambda_b, lambda_c in {0.5, 2}, lambda_f in {0.1, 1}
+#   lg/lb/lf/lc<x>   one objective coefficient changed: 0.5 or 2 instead of 1
 #   build  (build jobs, 32 threads): index (+ global-entry sidecar when S > 0) in
 #          result/index/sweep/; manifest has the group-size / component distribution.
 #   time   (timing jobs): final query configuration on the first 1000 test queries
@@ -23,10 +23,10 @@ cfg "$key"
 cls=$CLS
 O=result/sweep; I=result/index/sweep
 mkdir -p $O/pq $I
-BUD=1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000
+BUD=1,2,3,5,10,20,50,100,140,200,280,400,500,700,1000,1400,2000,2800,4000,5000,7000,10000,20000
 tl=""; [ $((T - 1)) -ge $TAU ] && tl="T$((T - 1))"
 el=$(for f in 0.5 0.75 1.25 1.5; do LC_ALL=C awk -v l=$ELL -v f=$f 'BEGIN{x=int(l*f+0.5); if(x<2)x=2; if(x!=l)print "ell"x}'; done | sort -u -V | tr '\n' ' ')
-VARIANTS=${VARIANTS:-"$tl T$((T + 1)) T$((T + 2)) $el knn8 knn32 a1.0 a1.4 p1 p3 p20 lg0.5 lg2 lb0.5 lb2 lf0.1 lf1 lc0.5 lc2"}
+VARIANTS=${VARIANTS:-"$tl T$((T + 1)) T$((T + 2)) $el knn8 knn32 a1.0 a1.4 p1 p3 p20 lg0.5 lg2 lb0.5 lb2 lf0.5 lf2 lc0.5 lc2"}
 geom() {  # variant -> "T ell"
   case $1 in T*) echo "${1#T} $ELL" ;; ell*) echo "$T ${1#ell}" ;; *) echo "$T $ELL" ;; esac
 }

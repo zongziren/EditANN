@@ -5,11 +5,12 @@
 #            g0 / b0 / f0 / c0   objective term removed (lambda_g / lambda_b / lambda_f (load) / lambda_c = 0)
 #            fixed               fixed-position witnesses (init fixed, no optimization)
 #            random              random disjoint witnesses (init random, no optimization)
+#            freq                lowest-frequency witnesses (init freq, no optimization): the initialization of Algorithm 1
 #            skel                backbone only (navigation degree R = 0)
 #            R5 / R10 / R40      navigation degree 5 / 10 / 40 (memory-matched comparisons, R sweep)
 #          VARIANTS overrides the list.
 #   time   (timing jobs): the final query configuration on the first 1000 test queries (warmup 1, repeats 1;
-#          budgets as in scripts/run/main.sh) on every variant index, plus on the main index:
+#          budgets BUD, plus XBUD; the paper uses XBUD=50000,100000 on bgl) on every variant index, plus on the main index:
 #            main                the final configuration (reference)
 #            nocert              certificates not used (--use-certs 0)
 #            gfb                 graph-free control with a budget (witness_sort_budget): the candidates of
@@ -21,7 +22,7 @@
 #            (candidate-first order with preloading), start (additional start vertices), cf_start (both).
 #   layout (timing jobs; Section 5.5): shared physical edges vs per-group edges (editann_bench --edge-layout) on the main index, the same binary for both, final query configuration;
 #          output <key>_layout_shared.csv / <key>_layout_pergroup.csv (the per-group size is in the manifest)
-# Usage: [VARIANTS="g0 b0 ..."] scripts/run/ablation.sh <key> <build|time|layout>
+# Usage: [VARIANTS="g0 b0 ..."] [XBUD=50000,100000] scripts/run/ablation.sh <key> <build|time|layout>
 # Output: result/ablation/<key>_<variant>.csv (+ .build.txt, pq/ per-query file)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
@@ -31,13 +32,13 @@ cfg "$key"
 cls=$CLS
 O=result/ablation; I=result/index/ablation
 mkdir -p $O/pq $I
-BUD=1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000
-VARIANTS=${VARIANTS:-"g0 b0 f0 c0 fixed random skel R5 R10 R40"}
+BUD=1,2,3,5,10,20,50,100,140,200,280,400,500,700,1000,1400,2000,2800,4000,5000,7000,10000,20000${XBUD:+,$XBUD}
+VARIANTS=${VARIANTS:-"g0 b0 f0 c0 fixed random freq skel R5 R10 R40"}
 opt() {
   case $1 in
   g0) echo "--lambda-g 0 --R 20" ;; b0) echo "--lambda-b 0 --R 20" ;; f0) echo "--lambda-f 0 --R 20" ;;
   c0) echo "--lambda-c 0 --R 20" ;; fixed) echo "--init fixed --optimize 0 --R 20" ;;
-  random) echo "--init random --optimize 0 --R 20" ;; skel) echo "--R 0" ;;
+  random) echo "--init random --optimize 0 --R 20" ;; freq) echo "--init freq --optimize 0 --R 20" ;; skel) echo "--R 0" ;;
   R5) echo "--R 5" ;; R10) echo "--R 10" ;; R40) echo "--R 40" ;;
   *) echo "unknown variant $1" >&2; exit 1 ;;
   esac
