@@ -4,8 +4,8 @@
 # configuration) and one part, one timing job on the test queries:
 #   ea    EditANN final configuration (candidate-first order with preloading ratio RHO, 0 = off; additional
 #         start vertices S, 0 = portals only; candidate test; --nav-dist hnswlib; certificates; --label editann),
-#         budgets as below (B = 50000, 100000
-#         added when recall at B = 20000 < 0.95), and Witness-Scan on the same index
+#         the 31 budgets BUD below on every dataset (B = 50000, 100000 added when recall at B = 20000 < 0.95, which
+#         no dataset of the paper needs), and Witness-Scan on the same index
 #   ead   EditANN once more with --detailed-timing 1 (warmup 0, repeats 1; not used for QPS)
 #   pf    HNSW-PF (M=16, efc=200; K_max grid below) and ED-Pre
 #   pfx   HNSW-PF with K_max = 200000 and 300000 (used on ssh, sift and gist; merged into the HNSW-PF curve)
@@ -21,11 +21,11 @@
 #   cgk   CGK-LSH (m grid below, for every truncation length in CGKL)
 #   wsc   exact controls without the graph: Witness-Scan with the length and count tests (witness_scan_cf)
 #         and with verification in vector order (witness_sort)
-#   eadn / pfdn  extra EditANN budgets / HNSW-PF K_max values XB near recall 0.90 and 0.95 (chosen from the
-#         ea / pf / pfx results by scripts/run/extra_budgets.py; merged into the curves)
-#   eaddn ead at the budgets XB of eadn, so that the breakdown has the budget grid of the curves
+#   pfdn  extra HNSW-PF K_max values XB near recall 0.90 and 0.95 (chosen from the pf / pfx results by
+#         scripts/run/extra_budgets.py; merged into the curve)
+#   eadn / eaddn  optional, not used in the paper: ea / ead at further EditANN budgets XB (merged into the curves)
 #   eaw   EditANN on the first MQ test queries (default 300; warmup 0, repeats 1; counters only, not used for
-#         QPS), at the budgets of ea and those of XB (the budgets of eadn): the work table compares baselines
+#         QPS), at the budgets of ea (and XB, if eadn was run): the work table compares baselines
 #         that ran on these queries with it (scripts/report/work.py)
 # 1000 test queries, warmup 1, repeats 3. Queries always run one at a time on one thread; --threads 16 only speeds up
 # building the baseline indexes. A part listed in MQS of scripts/common/config.sh runs on the
@@ -37,7 +37,7 @@ cd "$(dirname "$0")/../.."
 . scripts/common/config.sh
 key=$1; part=$2
 cfg "$key"
-BUD=1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000
+BUD=1,2,3,5,10,20,30,50,70,100,140,200,280,400,500,600,700,840,1000,1190,1410,1680,2000,2400,2800,3400,4000,5000,7000,10000,20000
 PFB=10,12,15,20,30,40,50,70,100,150,200,300,500,1000,2000,5000,10000,100000
 PFV=10,12,15,20,30,40,50,70,100,150,200,300,500,1000,2000,5000,10000,20000
 PFE=10,50,100,150,200,300,500,1000,2000,5000,10000,20000

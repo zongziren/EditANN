@@ -5,7 +5,8 @@ For one dataset key: for EditANN (budgets B of part ea) and HNSW-PF
 (K_max of parts pf and pfx), find for each target recall r in {0.90, 0.95} the largest grid value whose
 recall is below r and the smallest whose recall reaches r, and print three values between them, spaced
 geometrically and rounded to integers (values already measured are dropped). Nothing is printed when the
-method does not reach r. Pass the list as XB to scripts/run/main.sh (parts eadn and pfdn).
+method does not reach r. Pass the list as XB to scripts/run/main.sh (part pfdn; for EditANN the grid of part ea is
+already dense, and the paper uses no extra budgets).
 With a third argument k, the values are chosen from result/k/<key>_k<k>.csv (scripts/run/k.sh, stage dn).
 Usage: python3 scripts/run/extra_budgets.py <key> <ea|pf> [k]
 """

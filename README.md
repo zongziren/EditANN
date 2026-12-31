@@ -132,7 +132,7 @@ of each script lists its stages, grids and outputs.
 | 5.2 main comparison | `run/main.sh`, `run/acorn.sh`, `run/pgvector*.sh` | `result/main/`, `result/acorn/`, `result/pgvector/` | `report/main.py`, `report/work.py`, `report/distinct.py`, `report/preload.py`, `report/acorn.py`, `report/pgvector.py` |
 | 5.3 edit operations, tau | `run/query_variation.sh` | `result/edit_ops/`, `result/tau/`, `result/fq_size/` | `report/query_variation.py` |
 | 5.3 result size k | `run/k.sh` | `result/k/` | `report/k.py` |
-| 5.4 query-time breakdown | `run/main.sh` (parts `ead`, `eaddn`) | `result/main/` | `report/breakdown.py` |
+| 5.4 query-time breakdown | `run/main.sh` (part `ead`) | `result/main/` | `report/breakdown.py` |
 | 5.5 build time, index size, edge layout | `run/build_cost.sh`, `run/ablation.sh` (stage `layout`) | `result/build_cost/`, `result/ablation/` | `report/build_cost.py`, `report/ablation.py` |
 | 5.6 ablations, parameter sweep | `run/ablation.sh`, `run/sweep.sh` | `result/ablation/`, `result/sweep/` | `report/ablation.py`, `report/sweep.py` |
 
@@ -147,9 +147,8 @@ scripts/run/main.sh $K pfx                               # ssh, sift, gist: HNSW
 for p in pfv pfe; do scripts/run/main.sh $K $p; done     # HNSW-PF: efSearch = K_r, 2K_r, 4K_r; single round; lower bounds on efSearch
 scripts/run/main.sh $K pf1x                              # ssh, sift, gist: single round with K_max = 2e5, 3e5
 scripts/run/main.sh $K dd                                # ssh, bgl, sift, gist: ED-Pre and EditANN with one threshold test per distinct string
-XB=$(python3 scripts/run/extra_budgets.py $K ea) && [ -n "$XB" ] && for p in eadn eaddn; do XB=$XB scripts/run/main.sh $K $p; done
 XB=$(python3 scripts/run/extra_budgets.py $K pf) && [ -n "$XB" ] && XB=$XB scripts/run/main.sh $K pfdn
-XB=$(python3 scripts/run/extra_budgets.py $K ea) scripts/run/main.sh $K eaw   # oas, gg2: EditANN work on the first 300 queries
+scripts/run/main.sh $K eaw                               # oas, gg2: EditANN work on the first 300 queries
 scripts/run/preload.sh $K                                # per-query P_Q (share of preloaded queries; no search)
 scripts/run/acorn.sh $K build                            # ACORN-1 and ACORN-gamma, gamma in GAMMAS (12 80 256)
 scripts/run/acorn.sh $K time                             # validation (report/acorn.py chooses gamma)
@@ -162,7 +161,7 @@ scripts/run/pgvector_jobs.sh $K test                     # test grid of the pape
 # 5.3 (edit operations and tau: ssh, uniprot, oas, sift; k: every dataset)
 for st in fq op tau; do scripts/run/query_variation.sh $K $st; done
 XBUD=50000,100000 scripts/run/query_variation.sh sift op # larger budgets on the SIFT operation sets
-for st in gt time dn pfv pfe; do scripts/run/k.sh $K $st; done
+for st in gt time pfv pfe; do scripts/run/k.sh $K $st; done
 scripts/run/k.sh $K pfx                                  # ssh, sift, gist: HNSW-PF with K_max = 2e5, 3e5
 
 # 5.5 (every dataset; edge layout: uniprot, oas) and 5.6 (ablations: every dataset, Table 4 shows bgl, uniprot, oas, sift; sweep: oas, sift)
@@ -179,7 +178,7 @@ latency from the per-query files into `result/nonempty/`, which the timing repor
 `EDITANN_RESULTS=result` for QPS over all queries). A baseline that ran on the first 300 or 100 test
 queries is compared with EditANN on the same queries. In the main comparison and in the study of k, HNSW-PF is
 the fastest of its efSearch settings at each recall (parts `pf`, `pfx`, `pfdn`, `pfv`, `pfe`, `pf1x`; stages `time`,
-`dn`, `pfv`, `pfe`, `pfx` of `run/k.sh`); the studies of edit operations and tau use efSearch = K_r. The reports write to `result/reports/`:
+`pfv`, `pfe`, `pfx` of `run/k.sh`); the studies of edit operations and tau use efSearch = K_r. The reports write to `result/reports/`:
 
 ```bash
 python3 scripts/report/nonempty.py             # QPS over the queries with nonempty F_Q

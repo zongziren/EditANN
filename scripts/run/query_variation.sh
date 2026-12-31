@@ -25,7 +25,7 @@ case $key in
   ssh) TAUS="1 2 3" ;; uniprot) TAUS="2 3 5 8 10" ;; oas) TAUS="2 4 6 8" ;; sift) TAUS="1 2 3" ;;
   *) echo "no candidate tau list for $key" >&2; exit 1 ;;
 esac
-BUD=1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000
+BUD=1,2,3,5,10,20,50,100,140,200,280,400,500,700,1000,1400,2000,2800,4000,5000,7000,10000,20000
 X=""; [ -n "${XBUD:-}" ] && { BUD=$XBUD; X=_large; }
 PFB=10,12,15,20,30,40,50,70,100,150,200,300,500,1000,2000,5000,10000,100000
 m="--methods editann"; [ "$S" -gt 0 ] && m="--methods editann_ge --entry-k $S"

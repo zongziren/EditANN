@@ -4,13 +4,13 @@
 #   gt    (build jobs) ground truth for k = 50 and 100 (generate_groundtruth, oracle check on 5 queries)
 #         dataset/<D>/groundtruth_test_<cls>_tau<t>_k<k>.txt
 #   time  (timing jobs) first 1000 test queries, warmup 1, repeats 1: EditANN final configuration
-#         (budgets >= k/10 of the k = 10 grid), HNSW-PF (K grid values >= k) and ED-Pre.
+#         (the budgets >= k/10 of the grid below), HNSW-PF (K grid values >= k) and ED-Pre.
 #         Output result/k/<key>_k<k>.csv (+ pq/ per-query file)
 #   HNSW-PF settings of the main comparison (timing jobs, same queries; K_max values >= k):
 #   pfv   efSearch = K_r, 2K_r and 4K_r, and a single round with efSearch = K_max and 2K_max
 #   pfe   lower bounds on efSearch: 64, 128, 256, 512, 1024 (64 is skipped at k = 100, where every K_r >= 100)
 #   pfx   (ssh, sift, gist) K_max = 200000 and 300000, in rounds and in a single round
-#   dn    extra EditANN budgets and HNSW-PF K_max values near recall 0.90 and 0.95, chosen from the results of
+#   dn    (optional, not used in the paper) extra EditANN budgets and HNSW-PF K_max values near recall 0.90 and 0.95, chosen from the results of
 #         stage time by scripts/run/extra_budgets.py
 #         Output result/k/<key>_k<k>_<stage>.csv; scripts/report/k.py merges the HNSW-PF rows into one curve
 # Usage: scripts/run/k.sh <key> <gt|time|pfv|pfe|pfx|dn>
@@ -47,7 +47,7 @@ else
   case $key in ssh|bgl|sift|gist) PFV=$PFV,50000,100000; PFE=$PFE,50000,100000 ;; esac
   n=0
   for k in 50 100; do
-    BUD=$(echo 1,2,3,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000 | tr , '\n' | LC_ALL=C awk -v k=$k '$1*10>=k' | paste -sd,)
+    BUD=$(echo 1,2,3,5,10,20,50,100,140,200,280,400,500,700,1000,1400,2000,2800,4000,5000,7000,10000,20000,50000 | tr , '\n' | LC_ALL=C awk -v k=$k '$1*10>=k' | paste -sd,)
     PFB=$(ge 50,70,100,150,200,300,500,1000,2000,5000,10000,100000 $k)
     name=${key}_k$k; [ $stage = time ] || name+=_$stage
     o=$O/$name.csv; p=$O/pq/$name.csv
