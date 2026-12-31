@@ -700,7 +700,7 @@ int main(int argc, char** argv) {
             };
 
             // warm-up passes (fixed order), then `repeats` measured passes with the
-            // configuration order shuffled per repetition (paper Section 5.1)
+            // configuration order shuffled per repetition
             for (int w = 0; w < warmup; ++w)
                 for (const auto& c : configs) (void)run_pass(c, false);
             struct Acc {

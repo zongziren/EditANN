@@ -1,5 +1,5 @@
 #pragma once
-// eval.h -- answer quality against ground truth (paper Section 2.1).
+// eval.h -- answer quality against ground truth (recall: paper Section 5.1).
 //
 //   k_Q    = min(k, |F_Q|)  (= number of ground-truth ids, after truncation to k)
 //   Recall = |R_Q ∩ N*(Q)| / k_Q, only defined when F_Q is nonempty.

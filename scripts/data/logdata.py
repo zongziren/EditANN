@@ -17,8 +17,8 @@ Subcommands
   sample    --work DIR/_work --out DIR --n N --n-heldout H --seed S --window W [--dedupe]
       seeded permutation of all message indices: the first H are the held-out pool
       (never in the database), the next N the database (so databases built with the same
-      seed are nested prefixes). --dedupe (paper Section 5.1: "exact duplicate records are
-      removed, while distinct records sharing a string are retained"): before the
+      seed are nested prefixes). --dedupe (exact duplicate records are removed, distinct
+      records that share a string are kept; used for SSH and BGL): before the
       permutation, every line whose (message, context text) pair already occurred earlier
       in the log is dropped -- such records have the same string and, since the vector is
       a deterministic function of the context text, the same vector. --n 0 takes every
