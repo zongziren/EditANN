@@ -1,0 +1,36 @@
+=== oas_f0_build  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=8 ell=12 b=9 long_threshold=108
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00497586 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=0 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14294615 compatible_pairs=10013274
+|U|=4197220 |W|=1205482 M=8999892 max_group=118249 multi_component_groups=34418 bridges=324192
+|E|=7775388 L_E=43159647 backbone_edges=3177663
+objective_init: good=-27063251.330333 bad=774116.868260 load=0.000000 conn=2315427.000000 total=-23973707.462073
+objective_final: good=-39412933.340626 bad=601800.074225 load=0.000000 conn=324192.000000 total=-38486941.266401
+pass 1: accepted=944944 rejected=55056 objective_after=-36961645.036991 seconds=317.537
+pass 2: accepted=424703 rejected=575297 objective_after=-38182731.253317 seconds=348.603
+pass 3: accepted=158887 rejected=841113 objective_after=-38369536.270730 seconds=352.224
+pass 4: accepted=68332 rejected=931668 objective_after=-38429246.303355 seconds=353.196
+pass 5: accepted=31748 rejected=968252 objective_after=-38455488.276023 seconds=353.725
+pass 6: accepted=16085 rejected=983915 objective_after=-38469329.169998 seconds=349.584
+pass 7: accepted=8767 rejected=991233 objective_after=-38477772.450651 seconds=380.755
+pass 8: accepted=4570 rejected=995430 objective_after=-38482874.116184 seconds=356.350
+pass 9: accepted=2546 rejected=997454 objective_after=-38485423.407760 seconds=353.335
+pass 10: accepted=1496 rejected=998504 objective_after=-38486941.266401 seconds=351.199
+build_seconds: witness_init=208.122 scaffold=133.625 optimize=3638.474 graph=442.004 certificates=141.194 total=4564.079
+build_substages: compat_h=37.367 (in scaffold) components=1623.706 (in optimize)
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_f0_build)
+group_size: count=1205482 min=1 p50=1 p90=1 p99=113 max=118249 mean=7.466
+group_components_C_g: count=1205482 min=1 p50=1 p90=1 p99=4 max=4770 mean=1.269
+index_bytes: dictionary=84284208 memberships=35999568 physical_edges=202384708 edge_labels=234841700 certificates=31101552 short_buckets=864 object_flags=1000000 total_excl_raw=589612600 aux_occurrences=96109640 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=11137268
+

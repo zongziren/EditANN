@@ -1,0 +1,37 @@
+=== gg2_s55_mh  dataset=dataset/gg2_v4l150_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=910e01ca3c5d1e75
+n=1000000 dim=768 metric=cosine
+T=11 ell=10 b=12 long_threshold=120
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0258463 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=12208000 compatible_pairs=9090871
+|U|=709479 |W|=313335 M=11999935 max_group=4178 multi_component_groups=174209 bridges=2528852
+|E|=9866977 L_E=31483630 backbone_edges=6799204
+objective_init: good=-36870910.096583 bad=3071347.947849 load=155048853605.750000 conn=1108750.000000 total=155016162793.601257
+objective_final: good=-19438979.122774 bad=656076.349385 load=3474063551.750000 conn=2528852.000000 total=3457809500.976611
+pass 1: accepted=999908 rejected=92 objective_after=3607865827.912736 seconds=296.099
+pass 2: accepted=748545 rejected=251455 objective_after=3489494416.297691 seconds=208.965
+pass 3: accepted=493363 rejected=506637 objective_after=3474275843.803095 seconds=208.526
+pass 4: accepted=370228 rejected=629772 objective_after=3467734915.268531 seconds=209.819
+pass 5: accepted=296475 rejected=703525 objective_after=3464217372.017470 seconds=210.024
+pass 6: accepted=248603 rejected=751397 objective_after=3462013305.205135 seconds=210.658
+pass 7: accepted=213672 rejected=786328 objective_after=3460489031.459516 seconds=210.835
+pass 8: accepted=187570 rejected=812430 objective_after=3459356094.901639 seconds=210.775
+pass 9: accepted=166422 rejected=833578 objective_after=3458483317.115902 seconds=210.881
+pass 10: accepted=150286 rejected=849714 objective_after=3457809500.976611 seconds=211.226
+build_seconds: witness_init=19.566 scaffold=138.269 optimize=2368.350 graph=242.631 certificates=21.509 total=2790.473
+build_substages: compat_h=13.699 (in scaffold) components=1393.504 (in optimize)
+loaded_from=result/index/phase6/s55/gg2_v4l150_1m_T11_ell10_R20_certs1_knnhnsw.idx
+
+--- size/distribution (gg2_s55_mh)
+group_size: count=313335 min=1 p50=3 p90=49 p99=733 max=4178 mean=38.297
+group_components_C_g: count=313335 min=1 p50=2 p90=17 p99=132 max=2588 mean=9.071
+index_bytes: dictionary=19234384 memberships=47999740 physical_edges=254674433 edge_labels=204870344 certificates=39467908 short_buckets=960 object_flags=1000000 total_excl_raw=567247769 aux_occurrences=102266700 raw_vectors=3072000000 raw_strings=600000000
+vmhwm_after_build_kb=4417672
+load_seconds=4.99127
+
+--- minhash_lsh tau=10 q=5 r=3 b_max=512 seed=42 bytes=6144012288 build_seconds=28.912
+

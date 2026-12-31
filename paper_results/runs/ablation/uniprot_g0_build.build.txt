@@ -1,0 +1,37 @@
+=== uniprot_g0_build  dataset=dataset/uniparc_ecoli_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=6ffdc1499a2dad8d
+n=999016 dim=384 metric=cosine
+T=10 ell=9 b=11 long_threshold=99
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0294612 seed=42
+witness: init=freq optimize=1 lambda_g=0 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999016 |D_S|=0 scaffold_edges=12495187 compatible_pairs=6888911
+|U|=16311009 |W|=2199255 M=10988487 max_group=1200 multi_component_groups=250023 bridges=958978
+|E|=7438983 L_E=29629020 backbone_edges=3927766
+objective_init: good=0.000000 bad=2649421.000176 load=3070524401.000000 conn=1478237.000000 total=3074652059.000176
+objective_final: good=0.000000 bad=767376.334753 load=3070936762.000000 conn=958978.000000 total=3072663116.334753
+pass 1: accepted=537007 rejected=462009 objective_after=3072877794.862350 seconds=349.257
+pass 2: accepted=177179 rejected=821837 objective_after=3072697702.657353 seconds=342.950
+pass 3: accepted=44539 rejected=954477 objective_after=3072671375.018876 seconds=342.210
+pass 4: accepted=11963 rejected=987053 objective_after=3072665470.818441 seconds=343.400
+pass 5: accepted=3319 rejected=995697 objective_after=3072663920.339432 seconds=343.714
+pass 6: accepted=1032 rejected=997984 objective_after=3072663389.146901 seconds=343.765
+pass 7: accepted=328 rejected=998688 objective_after=3072663223.071102 seconds=343.545
+pass 8: accepted=146 rejected=998870 objective_after=3072663144.357921 seconds=343.592
+pass 9: accepted=55 rejected=998961 objective_after=3072663126.511552 seconds=343.267
+pass 10: accepted=25 rejected=998991 objective_after=3072663116.334753 seconds=343.437
+build_seconds: witness_init=474.282 scaffold=103.843 optimize=3566.488 graph=134.612 certificates=245.605 total=4525.928
+build_substages: compat_h=43.983 (in scaffold) components=842.084 (in optimize)
+count_filter=1
+count_seed_ratio=64
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (uniprot_g0_build)
+group_size: count=2199255 min=1 p50=1 p90=4 p99=107 max=1200 mean=4.996
+group_components_C_g: count=2199255 min=1 p50=1 p90=2 p99=10 max=142 mean=1.436
+index_bytes: dictionary=130321652 memberships=43953948 physical_edges=193966711 edge_labels=178027952 certificates=29755932 short_buckets=792 object_flags=999016 total_excl_raw=577026003 aux_occurrences=131898508 raw_vectors=1534488576 raw_strings=1617355484
+vmhwm_after_build_kb=10172376
+

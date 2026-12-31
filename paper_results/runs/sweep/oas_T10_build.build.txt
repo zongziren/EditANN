@@ -1,0 +1,36 @@
+=== oas_T10_build  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=10 ell=12 b=11 long_threshold=132
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0049755 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14297042 compatible_pairs=10907402
+|U|=4197220 |W|=1031152 M=10999909 max_group=27633 multi_component_groups=295117 bridges=2634891
+|E|=10613062 L_E=41915519 backbone_edges=5500800
+objective_init: good=-34964200.683824 bad=606518.941293 load=68836655473.000000 conn=2738094.000000 total=68805035885.257477
+objective_final: good=-35640013.125325 bad=560163.878558 load=68836912026.000000 conn=2634891.000000 total=68804467067.753235
+pass 1: accepted=122512 rejected=877488 objective_after=68804513044.449081 seconds=344.487
+pass 2: accepted=12423 rejected=987577 objective_after=68804479309.976257 seconds=345.685
+pass 3: accepted=2463 rejected=997537 objective_after=68804471780.622223 seconds=346.503
+pass 4: accepted=799 rejected=999201 objective_after=68804468623.800629 seconds=346.529
+pass 5: accepted=316 rejected=999684 objective_after=68804467632.234680 seconds=360.992
+pass 6: accepted=139 rejected=999861 objective_after=68804467228.264359 seconds=408.569
+pass 7: accepted=59 rejected=999941 objective_after=68804467137.210846 seconds=343.928
+pass 8: accepted=28 rejected=999972 objective_after=68804467085.427338 seconds=343.367
+pass 9: accepted=14 rejected=999986 objective_after=68804467068.196030 seconds=345.070
+pass 10: accepted=1 rejected=999999 objective_after=68804467067.753235 seconds=347.613
+build_seconds: witness_init=193.018 scaffold=145.338 optimize=3692.512 graph=422.291 certificates=216.021 total=4669.679
+build_substages: compat_h=49.093 (in scaffold) components=1569.655 (in optimize)
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_T10_build)
+group_size: count=1031152 min=1 p50=1 p90=9 p99=175 max=27633 mean=10.668
+group_components_C_g: count=1031152 min=1 p50=1 p90=5 p99=44 max=1342 mean=3.555
+index_bytes: dictionary=66133120 memberships=43999636 physical_edges=273326558 edge_labels=252566580 certificates=42452248 short_buckets=1056 object_flags=1000000 total_excl_raw=679479198 aux_occurrences=108623040 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=11442816
+

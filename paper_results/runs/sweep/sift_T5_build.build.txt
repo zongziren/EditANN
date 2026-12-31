@@ -1,0 +1,34 @@
+=== sift_T5_build  dataset=dataset/sift1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=85c6c63775a97f28
+n=1000000 dim=128 metric=l2
+T=5 ell=4 b=6 long_threshold=24
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=227.233 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=621947 |D_S|=378053 scaffold_edges=8234752 compatible_pairs=185884
+|U|=79080 |W|=45676 M=3683782 max_group=93891 multi_component_groups=31183 bridges=2551442
+|E|=1792644 L_E=3930409 backbone_edges=1689091
+objective_init: good=-315366.529997 bad=206539.157462 load=94895878658.000000 conn=2586125.000000 total=94898355955.627472
+objective_final: good=-316749.738040 bad=216858.892199 load=94874048165.000000 conn=2551442.000000 total=94876499716.154160
+pass 1: accepted=13110 rejected=608837 objective_after=94876586265.095673 seconds=64.446
+pass 2: accepted=561 rejected=621386 objective_after=94876499796.345139 seconds=65.105
+pass 3: accepted=40 rejected=621907 objective_after=94876499720.831650 seconds=65.454
+pass 4: accepted=2 rejected=621945 objective_after=94876499716.154160 seconds=65.445
+pass 5: accepted=0 rejected=621947 objective_after=94876499716.154160 seconds=65.459
+build_seconds: witness_init=7.462 scaffold=31.345 optimize=367.172 graph=9.147 certificates=1.281 total=416.466
+build_substages: compat_h=0.169 (in scaffold) components=252.484 (in optimize)
+count_filter=1
+count_seed_ratio=128
+nav_dist=hnswlib (L2SqrSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (sift_T5_build)
+group_size: count=45676 min=1 p50=3 p90=22 p99=1265 max=93891 mean=80.650
+group_components_C_g: count=45676 min=1 p50=3 p90=22 p99=1230 max=12326 mean=56.860
+index_bytes: dictionary=1620512 memberships=14735128 physical_edges=52816108 edge_labels=30062796 certificates=7170576 short_buckets=1512404 object_flags=1000000 total_excl_raw=108917524 aux_occurrences=30766976 raw_vectors=512000000 raw_strings=196941472
+vmhwm_after_build_kb=1849064
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/sift1m_bgl_random_T5.idx.ge.hnsw M=16 efc=200 n_long=621947 main_fingerprint=1db07639d3fa46bd build_seconds=24.765 bytes_excl_vectors=89905324 file_bytes=410830072 main_bytes_total=108917524 main_plus_ge_bytes=198822848 main_build_s=416.466 main_plus_ge_build_s=441.231
+

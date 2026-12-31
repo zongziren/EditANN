@@ -1,0 +1,32 @@
+=== oas_test_noise_reembed_tau6_sweeppq_ell6  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=8 ell=6 b=9 long_threshold=54
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0049808 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14297463 compatible_pairs=9997422
+|U|=4096 |W|=3355 M=8981872 max_group=20082 multi_component_groups=3285 bridges=2052769
+|E|=10815606 L_E=43121814 backbone_edges=5196644
+objective_init: good=-33304857.774708 bad=1694082.012841 load=172664422818.000000 conn=2052880.000000 total=172634864922.238129
+objective_final: good=-33308069.872380 bad=1693753.709939 load=172664398958.000000 conn=2052769.000000 total=172634837410.837555
+pass 1: accepted=502 rejected=999498 objective_after=172634837444.387848 seconds=269.830
+pass 2: accepted=40 rejected=999960 objective_after=172634837412.051056 seconds=269.787
+pass 3: accepted=5 rejected=999995 objective_after=172634837410.837555 seconds=269.260
+pass 4: accepted=0 rejected=1000000 objective_after=172634837410.837555 seconds=268.689
+build_seconds: witness_init=55.450 scaffold=132.906 optimize=1138.870 graph=437.307 certificates=203.423 total=1968.040
+build_substages: compat_h=36.221 (in scaffold) components=597.377 (in optimize)
+loaded_from=result/index/phase7/var/oas_turner_1m_ell6.idx
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_test_noise_reembed_tau6_sweeppq_ell6)
+group_size: count=3355 min=1 p50=2220 p90=6164 p99=10025 max=20082 mean=2677.160
+group_components_C_g: count=3355 min=1 p50=350 p90=1632 p99=2866 max=5057 mean=612.854
+index_bytes: dictionary=140128 memberships=35927488 physical_edges=278390158 edge_labels=259012112 certificates=43262424 short_buckets=432 object_flags=1000000 total_excl_raw=617732742 aux_occurrences=72067100 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=8206984
+load_seconds=5.96071
+

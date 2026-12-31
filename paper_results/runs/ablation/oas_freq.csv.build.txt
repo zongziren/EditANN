@@ -1,0 +1,28 @@
+=== oas_test_noise_reembed_tau6_s56pq_freq  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=8 ell=12 b=9 long_threshold=108
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00497019 seed=42
+witness: init=freq optimize=0 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14291557 compatible_pairs=10012964
+|U|=4197220 |W|=945592 M=8999923 max_group=22812 multi_component_groups=329101 bridges=2315312
+|E|=9689849 L_E=32053403 backbone_edges=4770895
+objective_init: good=-27060242.526766 bad=771283.704714 load=1824545297.250000 conn=2315312.000000 total=1800571650.427949
+objective_final: good=-27060242.526766 bad=771283.704714 load=1824545297.250000 conn=2315312.000000 total=1800571650.427949
+build_seconds: witness_init=175.707 scaffold=114.796 optimize=28.964 graph=299.019 certificates=125.770 total=744.699
+build_substages: compat_h=26.647 (in scaffold) components=9.143 (in optimize)
+loaded_from=result/index/phase6/s56/oas_turner_1m_T8_ell12_freq.idx
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_test_noise_reembed_tau6_s56pq_freq)
+group_size: count=945592 min=1 p50=1 p90=9 p99=162 max=22812 mean=9.518
+group_components_C_g: count=945592 min=1 p50=1 p90=5 p99=40 max=1142 mean=3.449
+index_bytes: dictionary=61341760 memberships=35999692 physical_edges=250246233 edge_labels=205732412 certificates=38759396 short_buckets=864 object_flags=1000000 total_excl_raw=593080357 aux_occurrences=90911840 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=8416392
+load_seconds=6.47839
+

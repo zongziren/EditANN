@@ -1,0 +1,8 @@
+dataset=sift1m_bgl_random key=sift table=t_sift dim=128 opclass=vector_l2_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=1000000
+load_seconds=37.6427
+vacuum_analyze_seconds=1.34031
+index_build_seconds=39.0467
+table_bytes=634994688
+index_bytes=820207616
+server=18.7 pgvector=0.8.7

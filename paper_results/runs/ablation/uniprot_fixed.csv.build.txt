@@ -1,0 +1,29 @@
+=== uniprot_test_noise_tau10_s56pq_fixed  dataset=dataset/uniparc_ecoli_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=6ffdc1499a2dad8d
+n=999016 dim=384 metric=cosine
+T=10 ell=9 b=11 long_threshold=99
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0294086 seed=42
+witness: init=fixed optimize=0 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999016 |D_S|=0 scaffold_edges=12488933 compatible_pairs=6895514
+|U|=16311009 |W|=989133 M=10989123 max_group=4175 multi_component_groups=313754 bridges=840276
+|E|=6837870 L_E=50521937 backbone_edges=2308835
+objective_init: good=-29567750.092519 bad=7305617.309241 load=1044151855.250000 conn=840276.000000 total=1022729998.466722
+objective_final: good=-29567750.092519 bad=7305617.309241 load=1044151855.250000 conn=840276.000000 total=1022729998.466722
+build_seconds: witness_init=136.406 scaffold=66.940 optimize=18.931 graph=270.501 certificates=148.904 total=642.134
+build_substages: compat_h=25.206 (in scaffold) components=5.908 (in optimize)
+loaded_from=result/index/phase6/s56/uniparc_ecoli_1m_T10_ell9_fixed.idx
+count_filter=1
+count_seed_ratio=64
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (uniprot_test_noise_tau10_s56pq_fixed)
+group_size: count=989133 min=1 p50=1 p90=6 p99=315 max=4175 mean=11.110
+group_components_C_g: count=989133 min=1 p50=1 p90=3 p99=11 max=135 mean=1.850
+index_bytes: dictionary=51910460 memberships=43956492 physical_edges=178938886 edge_labels=256790716 certificates=27351480 short_buckets=792 object_flags=999016 total_excl_raw=559947842 aux_occurrences=107696068 raw_vectors=1534488576 raw_strings=1617355484
+vmhwm_after_build_kb=5528612
+load_seconds=6.31788
+

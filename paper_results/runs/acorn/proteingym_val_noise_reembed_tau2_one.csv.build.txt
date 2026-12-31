@@ -1,0 +1,37 @@
+=== proteingym_val_noise_reembed_tau2_one  dataset=dataset/proteingym
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2ade23b36010780b
+n=533882 dim=480 metric=cosine
+T=4 ell=8 b=5 long_threshold=40
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=6.46114e-05 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=529739 |D_S|=4143 scaffold_edges=6426122 compatible_pairs=6147447
+|U|=3448453 |W|=559948 M=2647763 max_group=632 multi_component_groups=30578 bridges=57936
+|E|=2951047 L_E=6306619 backbone_edges=1378268
+objective_init: good=-12056735.591419 bad=61698.202746 load=2697302236.750000 conn=7683.000000 total=2685314882.361327
+objective_final: good=-4196526.193220 bad=977.070963 load=37757486.750000 conn=57936.000000 total=33619873.627743
+pass 1: accepted=521877 rejected=7862 objective_after=34908159.038322 seconds=155.866
+pass 2: accepted=286380 rejected=243359 objective_after=34046771.402960 seconds=138.867
+pass 3: accepted=184981 rejected=344758 objective_after=33849588.413341 seconds=149.818
+pass 4: accepted=128590 rejected=401149 objective_after=33760335.443328 seconds=183.359
+pass 5: accepted=94957 rejected=434782 objective_after=33709661.188494 seconds=182.476
+pass 6: accepted=72891 rejected=456848 objective_after=33677747.516931 seconds=178.208
+pass 7: accepted=57905 rejected=471834 objective_after=33655934.042994 seconds=189.546
+pass 8: accepted=46361 rejected=483378 objective_after=33640503.888928 seconds=181.930
+pass 9: accepted=38438 rejected=491301 objective_after=33628925.559467 seconds=176.332
+pass 10: accepted=32323 rejected=497416 objective_after=33619873.627743 seconds=163.313
+build_seconds: witness_init=115.073 scaffold=57.264 optimize=1730.859 graph=33.569 certificates=148.532 total=2085.561
+build_substages: compat_h=13.895 (in scaffold) components=246.814 (in optimize)
+loaded_from=result/index/phase5b/full/proteingym_T4_ell8_R20_certs1_knnhnsw.idx
+
+--- size/distribution (proteingym_val_noise_reembed_tau2_one)
+group_size: count=559948 min=1 p50=1 p90=6 p99=74 max=632 mean=4.729
+group_components_C_g: count=559948 min=1 p50=1 p90=1 p99=3 max=84 mean=1.103
+index_bytes: dictionary=30786528 memberships=10591052 physical_edges=78047239 edge_labels=48834860 certificates=11804188 short_buckets=16892 object_flags=533882 total_excl_raw=180614641 aux_occurrences=32388520 raw_vectors=1025053440 raw_strings=926691876
+vmhwm_after_build_kb=2286724
+load_seconds=2.78936
+
+--- acorn_1 M=32 gamma=1 M_beta=64 loaded_from=result/index/phase6/acorn/proteingym_M32_one.acorn_1 seconds=3.91103 vmhwm_kb=3543684
+

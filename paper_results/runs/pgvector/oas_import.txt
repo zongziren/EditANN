@@ -1,0 +1,8 @@
+dataset=oas_turner_1m key=oas table=t_oas dim=768 opclass=vector_cosine_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=1000000
+load_seconds=257.94
+vacuum_analyze_seconds=2.05301
+index_build_seconds=66.0727
+table_bytes=4584218624
+index_bytes=4096008192
+server=18.7 pgvector=0.8.7

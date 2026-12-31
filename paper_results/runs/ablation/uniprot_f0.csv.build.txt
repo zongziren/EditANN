@@ -1,0 +1,39 @@
+=== uniprot_test_noise_tau10_s56pq_f0  dataset=dataset/uniparc_ecoli_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=6ffdc1499a2dad8d
+n=999016 dim=384 metric=cosine
+T=10 ell=9 b=11 long_threshold=99
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0294692 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=0 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999016 |D_S|=0 scaffold_edges=12497690 compatible_pairs=6889787
+|U|=16311009 |W|=1907984 M=10988006 max_group=1265 multi_component_groups=83024 bridges=162684
+|E|=6152637 L_E=40171660 backbone_edges=2761115
+objective_init: good=-19330904.996647 bad=2648000.364208 load=0.000000 conn=1477439.000000 total=-15205465.632439
+objective_final: good=-28020377.657512 bad=571895.428591 load=0.000000 conn=162684.000000 total=-27285798.228921
+pass 1: accepted=931012 rejected=68004 objective_after=-24623532.065956 seconds=362.947
+pass 2: accepted=509678 rejected=489338 objective_after=-26017687.705951 seconds=350.775
+pass 3: accepted=281821 rejected=717195 objective_after=-26497123.780667 seconds=351.985
+pass 4: accepted=173156 rejected=825860 objective_after=-26771000.109116 seconds=354.843
+pass 5: accepted=112995 rejected=886021 objective_after=-26946673.215713 seconds=356.927
+pass 6: accepted=77693 rejected=921323 objective_after=-27063470.708501 seconds=360.355
+pass 7: accepted=55499 rejected=943517 objective_after=-27144785.759617 seconds=361.259
+pass 8: accepted=41522 rejected=957494 objective_after=-27204175.602085 seconds=357.739
+pass 9: accepted=31657 rejected=967359 objective_after=-27251035.521625 seconds=362.969
+pass 10: accepted=23934 rejected=975082 objective_after=-27285798.228921 seconds=378.058
+build_seconds: witness_init=429.141 scaffold=81.876 optimize=3699.336 graph=202.084 certificates=182.337 total=4595.772
+build_substages: compat_h=35.705 (in scaffold) components=931.216 (in optimize)
+loaded_from=result/index/phase7/var/uniparc_ecoli_1m_f0.idx
+count_filter=1
+count_seed_ratio=64
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (uniprot_test_noise_tau10_s56pq_f0)
+group_size: count=1907984 min=1 p50=1 p90=4 p99=143 max=1265 mean=5.759
+group_components_C_g: count=1907984 min=1 p50=1 p90=1 p99=3 max=32 mean=1.085
+index_bytes: dictionary=100728512 memberships=43952024 physical_edges=161808061 edge_labels=209907744 certificates=24610548 short_buckets=792 object_flags=999016 total_excl_raw=542006697 aux_occurrences=126073088 raw_vectors=1534488576 raw_strings=1617355484
+vmhwm_after_build_kb=5723272
+load_seconds=5.44467
+

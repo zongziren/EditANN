@@ -1,0 +1,50 @@
+dataset,in_table_4,variant,search_option,qps@0.90,final_qps@0.90,relative_qps@0.90,qps@0.95,final_qps@0.95,relative_qps@0.95
+SSH,0,Backbone only (R=0),,342.39,300.57,1.1391,157.91,138.82,1.1375
+BGL,1,"Fixed positions, not optimized",,245.68,779.75,0.3151,115.49,397.49,0.2905
+BGL,1,"Random positions, not optimized",,162.94,779.75,0.2090,85.45,397.49,0.2150
+BGL,1,"Lowest-frequency positions, not optimized",,691.35,779.75,0.8866,352.79,397.49,0.8875
+BGL,1,Compatible sharing (lambda_g) removed,,766.21,779.75,0.9826,387.38,397.49,0.9745
+BGL,1,Incompatible sharing (lambda_b) removed,,684.97,779.75,0.8784,349.78,397.49,0.8800
+BGL,1,Group load (lambda_f) removed,,230.00,779.75,0.2950,91.11,397.49,0.2292
+BGL,1,Connectivity repair (lambda_c) removed,,749.10,779.75,0.9607,375.00,397.49,0.9434
+BGL,1,Backbone only (R=0),,469.06,779.75,0.6016,58.82,397.49,0.1480
+BGL,1,"No graph, budgeted verification",,37.85,779.75,0.0485,36.90,397.49,0.0928
+BGL,1,No certificates,,772.98,779.75,0.9913,393.85,397.49,0.9908
+BGL,1,Candidate-first order,removed,436.25,779.75,0.5595,182.45,397.49,0.4590
+BGL,1,Additional start vertices,removed,84.34,779.75,0.1082,38.30,397.49,0.0963
+UniParc,1,"Fixed positions, not optimized",,1360.46,2790.67,0.4875,1291.00,1622.99,0.7954
+UniParc,1,"Random positions, not optimized",,1135.84,2790.67,0.4070,1016.22,1622.99,0.6261
+UniParc,1,"Lowest-frequency positions, not optimized",,2454.58,2790.67,0.8796,1608.21,1622.99,0.9909
+UniParc,1,Compatible sharing (lambda_g) removed,,2641.99,2790.67,0.9467,1567.99,1622.99,0.9661
+UniParc,1,Incompatible sharing (lambda_b) removed,,2529.28,2790.67,0.9063,1592.03,1622.99,0.9809
+UniParc,1,Group load (lambda_f) removed,,1981.58,2790.67,0.7101,1338.81,1622.99,0.8249
+UniParc,1,Connectivity repair (lambda_c) removed,,2509.54,2790.67,0.8993,1577.42,1622.99,0.9719
+UniParc,1,Backbone only (R=0),,1669.61,2790.67,0.5983,1294.78,1622.99,0.7978
+UniParc,1,"No graph, budgeted verification",,1804.30,2790.67,0.6465,1493.32,1622.99,0.9201
+UniParc,1,No certificates,,1389.81,2790.67,0.4980,1145.67,1622.99,0.7059
+UniParc,1,Candidate-first order,removed,1001.49,2790.67,0.3589,378.36,1622.99,0.2331
+UniParc,1,Additional start vertices,added,1929.22,2790.67,0.6913,1309.79,1622.99,0.8070
+OAS,1,"Fixed positions, not optimized",,97.13,2512.06,0.0387,61.89,1236.03,0.0501
+OAS,1,"Random positions, not optimized",,928.92,2512.06,0.3698,525.29,1236.03,0.4250
+OAS,1,"Lowest-frequency positions, not optimized",,2434.34,2512.06,0.9691,1196.36,1236.03,0.9679
+OAS,1,Compatible sharing (lambda_g) removed,,2517.78,2512.06,1.0023,1224.69,1236.03,0.9908
+OAS,1,Incompatible sharing (lambda_b) removed,,2410.70,2512.06,0.9597,1222.92,1236.03,0.9894
+OAS,1,Group load (lambda_f) removed,,2041.29,2512.06,0.8126,1114.09,1236.03,0.9013
+OAS,1,Connectivity repair (lambda_c) removed,,2460.42,2512.06,0.9794,1134.34,1236.03,0.9177
+OAS,1,Backbone only (R=0),,1417.80,2512.06,0.5644,843.29,1236.03,0.6823
+OAS,1,"No graph, budgeted verification",,486.79,2512.06,0.1938,459.21,1236.03,0.3715
+OAS,1,No certificates,,1907.98,2512.06,0.7595,912.68,1236.03,0.7384
+OAS,1,Candidate-first order,added,2319.85,2512.06,0.9235,1176.88,1236.03,0.9521
+OAS,1,Additional start vertices,added,1564.52,2512.06,0.6228,985.92,1236.03,0.7977
+SIFT,1,"Fixed positions, not optimized",,125.67,310.24,0.4051,90.85,244.29,0.3719
+SIFT,1,"Random positions, not optimized",,90.71,310.24,0.2924,73.36,244.29,0.3003
+SIFT,1,"Lowest-frequency positions, not optimized",,309.10,310.24,0.9963,243.15,244.29,0.9953
+SIFT,1,Compatible sharing (lambda_g) removed,,303.71,310.24,0.9789,238.88,244.29,0.9779
+SIFT,1,Incompatible sharing (lambda_b) removed,,307.14,310.24,0.9900,242.07,244.29,0.9909
+SIFT,1,Group load (lambda_f) removed,,108.45,310.24,0.3496,85.80,244.29,0.3512
+SIFT,1,Connectivity repair (lambda_c) removed,,308.00,310.24,0.9928,242.27,244.29,0.9917
+SIFT,1,Backbone only (R=0),,282.10,310.24,0.9093,222.10,244.29,0.9092
+SIFT,1,"No graph, budgeted verification",,60.69,310.24,0.1956,59.80,244.29,0.2448
+SIFT,1,No certificates,,316.81,310.24,1.0212,249.62,244.29,1.0218
+SIFT,1,Candidate-first order,removed,70.61,310.24,0.2276,43.20,244.29,0.1768
+SIFT,1,Additional start vertices,removed,304.57,310.24,0.9817,249.06,244.29,1.0195

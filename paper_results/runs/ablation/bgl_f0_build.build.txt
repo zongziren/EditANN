@@ -1,0 +1,39 @@
+=== bgl_f0_build  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00885731 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=0 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11437609 compatible_pairs=3106871
+|U|=914936 |W|=285819 M=2891338 max_group=118026 multi_component_groups=26208 bridges=195342
+|E|=3097757 L_E=6485063 backbone_edges=1677134
+objective_init: good=-3360440.686639 bad=2415780.997543 load=0.000000 conn=785426.000000 total=-159233.689096
+objective_final: good=-3763739.266906 bad=365193.592893 load=0.000000 conn=195342.000000 total=-3203203.674013
+pass 1: accepted=556996 rejected=439744 objective_after=-2190031.085612 seconds=70.027
+pass 2: accepted=335874 rejected=660866 objective_after=-2770046.915134 seconds=90.103
+pass 3: accepted=167901 rejected=828839 objective_after=-2965699.852620 seconds=97.444
+pass 4: accepted=87836 rejected=908904 objective_after=-3064238.063206 seconds=158.468
+pass 5: accepted=45649 rejected=951091 objective_after=-3116871.943030 seconds=102.242
+pass 6: accepted=25532 rejected=971208 objective_after=-3151079.482355 seconds=103.058
+pass 7: accepted=14409 rejected=982331 objective_after=-3174598.981338 seconds=150.633
+pass 8: accepted=8055 rejected=988685 objective_after=-3186201.440910 seconds=104.919
+pass 9: accepted=5256 rejected=991484 objective_after=-3194544.750649 seconds=104.489
+pass 10: accepted=3493 rejected=993247 objective_after=-3203203.674013 seconds=104.802
+build_seconds: witness_init=13.667 scaffold=67.195 optimize=1125.425 graph=31.022 certificates=1.988 total=1239.444
+build_substages: compat_h=1.004 (in scaffold) components=757.689 (in optimize)
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (bgl_f0_build)
+group_size: count=285819 min=1 p50=1 p90=2 p99=54 max=118026 mean=10.116
+group_components_C_g: count=285819 min=1 p50=1 p90=1 p99=13 max=740 mean=1.683
+index_bytes: dictionary=13340512 memberships=11565352 physical_edges=85443933 edge_labels=50722316 certificates=12391028 short_buckets=13184 object_flags=1000000 total_excl_raw=174476325 aux_occurrences=29638140 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=4841744
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/loghub_bgl_dn1m_f0.idx.ge.hnsw M=16 efc=200 n_long=996740 main_fingerprint=cfccf6cf3899bcd7 build_seconds=52.794 bytes_excl_vectors=144093072 file_bytes=1679072768 main_bytes_total=174476325 main_plus_ge_bytes=318569397 main_build_s=1239.444 main_plus_ge_build_s=1292.238
+

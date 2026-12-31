@@ -1,0 +1,41 @@
+=== ssh_test_opmix_tau2_ea  dataset=dataset/loghub_ssh_dn600k
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=ec5547d0fcabc16f
+n=600000 dim=384 metric=cosine
+T=3 ell=9 b=4 long_threshold=36
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00214481 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=598048 |D_S|=1952 scaffold_edges=7812042 compatible_pairs=4752056
+|U|=344470 |W|=43309 M=2392191 max_group=139709 multi_component_groups=19841 bridges=313282
+|E|=3534850 L_E=11182672 backbone_edges=1248456
+objective_init: good=-7162426.411486 bad=2618182.030401 load=78767214269.000000 conn=318529.000000 total=78762988553.618912
+objective_final: good=-6914687.544716 bad=1300453.710134 load=78767430217.000000 conn=313282.000000 total=78762129265.165421
+pass 1: accepted=52975 rejected=545073 objective_after=78762224608.870193 seconds=68.878
+pass 2: accepted=16781 rejected=581267 objective_after=78762171948.173203 seconds=63.966
+pass 3: accepted=5339 rejected=592709 objective_after=78762168021.136353 seconds=63.201
+pass 4: accepted=4685 rejected=593363 objective_after=78762140918.577881 seconds=63.341
+pass 5: accepted=2467 rejected=595581 objective_after=78762129905.550949 seconds=62.681
+pass 6: accepted=517 rejected=597531 objective_after=78762129551.156006 seconds=62.358
+pass 7: accepted=273 rejected=597775 objective_after=78762129416.492538 seconds=62.466
+pass 8: accepted=182 rejected=597866 objective_after=78762129313.894409 seconds=62.545
+pass 9: accepted=72 rejected=597976 objective_after=78762129272.215424 seconds=62.372
+pass 10: accepted=27 rejected=598021 objective_after=78762129265.165421 seconds=62.556
+build_seconds: witness_init=10.053 scaffold=26.588 optimize=652.720 graph=75.252 certificates=2.335 total=767.002
+build_substages: compat_h=1.526 (in scaffold) components=438.297 (in optimize)
+loaded_from=result/index/phase7/final/loghub_ssh_dn600k_T3_ell9.idx
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (ssh_test_opmix_tau2_ea)
+group_size: count=43309 min=1 p50=1 p90=20 p99=330 max=139709 mean=55.235
+group_components_C_g: count=43309 min=1 p50=1 p90=18 p99=70 max=1482 mean=8.234
+index_bytes: dictionary=2429884 memberships=9568764 physical_edges=93171258 edge_labels=73009496 certificates=14139400 short_buckets=8096 object_flags=600000 total_excl_raw=192926898 aux_occurrences=20003716 raw_vectors=921600000 raw_strings=182366608
+vmhwm_after_build_kb=2261640
+load_seconds=1.52902
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/final/loghub_ssh_dn600k_T3_ell9.idx.ge.hnsw M=16 efc=200 n_long=598048 main_fingerprint=a7302e4b90aa5f58 build_seconds=17.467 bytes_excl_vectors=86450800 file_bytes=1007444816 main_bytes_total=192926898 main_plus_ge_bytes=279377698 main_build_s=767.002 main_plus_ge_build_s=784.468
+

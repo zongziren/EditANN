@@ -1,0 +1,8 @@
+dataset=gist1m_bgl_random key=gist table=t_gist dim=960 opclass=vector_l2_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=1000000
+load_seconds=309.192
+vacuum_analyze_seconds=1.28511
+index_build_seconds=165.739
+table_bytes=4250157056
+index_bytes=8057815040
+server=18.7 pgvector=0.8.7

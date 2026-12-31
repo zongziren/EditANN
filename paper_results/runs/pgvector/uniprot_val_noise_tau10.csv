@@ -1,0 +1,8 @@
+tag,dataset,n,dim,metric,method,tau,k,budget,ef_search,max_scan_tuples,queries,empty_fq,recall,exact_match,invalid,shortfall,shortfall_queries,warmup,repeats,qps,mean_ms,p50_ms,p95_ms,p99_ms,entry_k,answer_changes,timing_regime,server_version
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x1000,40,1000,300,28,0.927972,254,0,78,25,0,1,592.265,1.688434,0.729059,4.785131,6.487467,-,0,pinned_node0,18.7
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x3000,40,3000,300,28,0.959344,265,0,35,16,0,1,270.768,3.693201,0.757251,13.234352,16.503659,-,0,pinned_node0,18.7
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x10000,40,10000,300,28,0.969271,270,0,17,11,0,1,97.641,10.241559,0.761884,41.444112,50.890910,-,0,pinned_node0,18.7
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x30000,40,30000,300,28,0.977972,274,0,10,7,0,1,34.054,29.364782,0.817194,129.017614,139.394621,-,0,pinned_node0,18.7
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x100000,40,100000,300,28,0.981403,276,0,6,5,0,1,9.947,100.534032,0.886821,441.409309,478.407857,-,0,pinned_node0,18.7
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x300000,40,300000,300,28,0.985692,279,0,2,2,0,1,3.086,323.999106,0.918961,1435.878621,1562.157873,-,0,pinned_node0,18.7
+uniprot_val_noise_tau10_pg,dataset/uniparc_ecoli_1m,999016,384,cosine,pgvector_hnsw,10,10,40x1000000,40,1000000,300,28,0.986305,280,0,1,1,0,1,0.631,1584.836542,0.811929,6784.034549,7255.831397,-,0,pinned_node0,18.7

@@ -1,0 +1,31 @@
+=== bgl_test_heldout_tau1_s56pq_freq  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00890541 seed=42
+witness: init=freq optimize=0 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11469259 compatible_pairs=3105731
+|U|=914936 |W|=215596 M=2908234 max_group=302059 multi_component_groups=86825 bridges=785885
+|E|=6031976 L_E=10272391 backbone_edges=1903864
+objective_init: good=-3365106.239684 bad=2429144.098651 load=50347115883.000000 conn=785885.000000 total=50346965805.858963
+objective_final: good=-3365106.239684 bad=2429144.098651 load=50347115883.000000 conn=785885.000000 total=50346965805.858963
+build_seconds: witness_init=12.542 scaffold=60.368 optimize=7.404 graph=67.436 certificates=2.294 total=150.167
+build_substages: compat_h=0.850 (in scaffold) components=2.276 (in optimize)
+loaded_from=result/index/phase6/s56/loghub_bgl_dn1m_T2_ell6_freq.idx
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (bgl_test_heldout_tau1_s56pq_freq)
+group_size: count=215596 min=1 p50=1 p90=9 p99=113 max=302059 mean=13.489
+group_components_C_g: count=215596 min=1 p50=1 p90=7 p99=49 max=1828 mean=4.645
+index_bytes: dictionary=8996224 memberships=11632936 physical_edges=158799408 edge_labels=89345380 certificates=24127904 short_buckets=13184 object_flags=1000000 total_excl_raw=293915036 aux_occurrences=28233680 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=3686540
+load_seconds=2.49622
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase6/s56/loghub_bgl_dn1m_T2_ell6_freq.idx.ge.hnsw M=16 efc=200 n_long=996740 main_fingerprint=d5c9b35029531ca3 build_seconds=47.352 bytes_excl_vectors=144093004 file_bytes=1679072700 main_bytes_total=293915036 main_plus_ge_bytes=438008040 main_build_s=150.167 main_plus_ge_build_s=197.518
+

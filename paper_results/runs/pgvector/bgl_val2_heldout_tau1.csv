@@ -1,0 +1,13 @@
+tag,dataset,n,dim,metric,method,tau,k,budget,ef_search,max_scan_tuples,queries,empty_fq,recall,exact_match,invalid,shortfall,shortfall_queries,warmup,repeats,qps,mean_ms,p50_ms,p95_ms,p99_ms,entry_k,answer_changes,timing_regime,server_version
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,10x1000,10,1000,300,33,0.774086,182,0,411,69,0,1,582.179,1.717685,1.593503,3.370236,4.103538,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,10x10000,10,10000,300,33,0.918258,242,0,105,24,0,1,96.245,10.390179,2.690651,33.537421,44.525331,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,10x100000,10,100000,300,33,0.978652,272,0,11,4,0,1,11.989,83.406461,2.737862,420.987543,438.938782,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,20x1000,20,1000,300,33,0.777457,184,0,405,69,0,1,546.643,1.829347,1.710701,3.564530,4.327420,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,20x10000,20,10000,300,33,0.918258,242,0,105,24,0,1,96.041,10.412272,2.775572,32.876052,44.048709,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,20x100000,20,100000,300,33,0.978652,272,0,11,4,0,1,12.350,80.969340,2.734820,409.607033,427.971220,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,100x1000,100,1000,300,33,0.800054,199,0,366,62,0,1,487.059,2.053140,1.931329,4.165164,5.042438,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,100x10000,100,10000,300,33,0.921255,245,0,103,24,0,1,90.349,11.068205,3.172305,36.375941,49.708821,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,100x100000,100,100000,300,33,0.980150,275,0,11,4,0,1,12.200,81.968495,2.897004,415.964239,431.017611,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,200x1000,200,1000,300,33,0.817322,205,0,338,59,0,1,385.588,2.593439,2.454339,5.193888,7.056927,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,200x10000,200,10000,300,33,0.921629,245,0,103,24,0,1,96.792,10.331381,3.057150,32.220315,42.635204,-,0,pinned_node0,18.7
+bgl_val2_heldout_tau1_pg,dataset/loghub_bgl_dn1m,1000000,384,cosine,pgvector_hnsw,1,10,200x100000,200,100000,300,33,0.980150,275,0,11,4,0,1,12.057,82.939701,3.223584,417.789530,433.913042,-,0,pinned_node0,18.7

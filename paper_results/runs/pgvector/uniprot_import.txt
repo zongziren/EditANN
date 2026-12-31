@@ -1,0 +1,8 @@
+dataset=uniparc_ecoli_1m key=uniprot table=t_uniprot dim=384 opclass=vector_cosine_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=999016
+load_seconds=128.747
+vacuum_analyze_seconds=3.9058
+index_build_seconds=34.1232
+table_bytes=2188394496
+index_bytes=2030641152
+server=18.7 pgvector=0.8.7

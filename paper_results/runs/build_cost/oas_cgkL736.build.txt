@@ -1,0 +1,69 @@
+=== oas_s55_cgkL736  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=8 ell=12 b=9 long_threshold=108
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00497645 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14296784 compatible_pairs=10002341
+|U|=4197220 |W|=1372509 M=8999869 max_group=406 multi_component_groups=346949 bridges=1962194
+|E|=7956700 L_E=22850811 backbone_edges=4589245
+objective_init: good=-35658420.558364 bad=2143897.775690 load=180955308549.500000 conn=1349627.000000 total=180923143653.717316
+objective_final: good=-20081732.921190 bad=143265.642925 load=187185605.750000 conn=1962194.000000 total=169209332.471735
+pass 1: accepted=999982 rejected=18 objective_after=177201024.869241 seconds=302.699
+pass 2: accepted=728674 rejected=271326 objective_after=171193649.679789 seconds=216.338
+pass 3: accepted=433486 rejected=566514 objective_after=170236852.184340 seconds=218.380
+pass 4: accepted=284821 rejected=715179 objective_after=169848737.178420 seconds=219.725
+pass 5: accepted=204135 rejected=795865 objective_after=169633576.585137 seconds=220.137
+pass 6: accepted=153230 rejected=846770 objective_after=169492374.246159 seconds=221.291
+pass 7: accepted=120403 rejected=879597 objective_after=169391222.616087 seconds=220.989
+pass 8: accepted=96967 rejected=903033 objective_after=169314623.497916 seconds=220.932
+pass 9: accepted=78752 rejected=921248 objective_after=169256670.521530 seconds=221.896
+pass 10: accepted=66121 rejected=933879 objective_after=169209332.471735 seconds=221.346
+build_seconds: witness_init=56.621 scaffold=115.311 optimize=2423.986 graph=188.713 certificates=103.266 total=2888.502
+build_substages: compat_h=26.567 (in scaffold) components=790.035 (in optimize)
+loaded_from=result/index/phase6/s55/oas_turner_1m_T8_ell12_R20_certs1_knnhnsw.idx
+
+--- size/distribution (oas_s55_cgkL736)
+group_size: count=1372509 min=1 p50=1 p90=13 p99=96 max=406 mean=6.557
+group_components_C_g: count=1372509 min=1 p50=1 p90=4 p99=29 max=250 mean=2.430
+index_bytes: dictionary=93637720 memberships=35999476 physical_edges=206917508 edge_labels=155056852 certificates=31826800 short_buckets=864 object_flags=1000000 total_excl_raw=524439220 aux_occurrences=99450180 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=5445256
+load_seconds=6.66013
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=4 L=736 seed=42 bytes=588000840 build_seconds=1.891
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=6 L=736 seed=42 bytes=588001232 build_seconds=1.877
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=8 L=736 seed=42 bytes=588001624 build_seconds=1.874
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=10 L=736 seed=42 bytes=588002016 build_seconds=1.813
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=12 L=736 seed=42 bytes=588002408 build_seconds=1.824
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=16 L=736 seed=42 bytes=588003192 build_seconds=1.861
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=20 L=736 seed=42 bytes=588003976 build_seconds=1.880
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=24 L=736 seed=42 bytes=588004760 build_seconds=1.915
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=32 L=736 seed=42 bytes=588006328 build_seconds=1.961
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=48 L=736 seed=42 bytes=588009464 build_seconds=2.085
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=64 L=736 seed=42 bytes=588012600 build_seconds=2.212
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=96 L=736 seed=42 bytes=588018872 build_seconds=2.454
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=128 L=736 seed=42 bytes=588025144 build_seconds=2.682
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=192 L=736 seed=42 bytes=588037688 build_seconds=3.167
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=256 L=736 seed=42 bytes=588050232 build_seconds=3.647
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=384 L=736 seed=42 bytes=588075320 build_seconds=4.588
+
+--- cgk_lsh tau=6 r=7 z_max=7 m=512 L=736 seed=42 bytes=588100408 build_seconds=5.561
+

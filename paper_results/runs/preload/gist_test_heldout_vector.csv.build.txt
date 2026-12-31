@@ -1,0 +1,34 @@
+=== gist_test_heldout_vector  dataset=dataset/gist1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2573c149d94b4f34
+n=1000000 dim=960 metric=l2
+T=4 ell=4 b=5 long_threshold=20
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=1.12886 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=969656 |D_S|=30344 scaffold_edges=14962209 compatible_pairs=1302811
+|U|=80003 |W|=46361 M=4808578 max_group=333907 multi_component_groups=31693 bridges=2856405
+|E|=3710727 L_E=8687219 backbone_edges=2628533
+objective_init: good=-1724806.420443 bad=759391.671095 load=469209408478.000000 conn=2899597.000000 total=469211342660.250671
+objective_final: good=-1676594.479558 bad=691943.505463 load=469195778973.000000 conn=2856405.000000 total=469197650727.025879
+pass 1: accepted=43613 rejected=926043 objective_after=469197721066.737183 seconds=131.172
+pass 2: accepted=16003 rejected=953653 objective_after=469197653711.335266 seconds=134.725
+pass 3: accepted=4544 rejected=965112 objective_after=469197651386.529236 seconds=135.138
+pass 4: accepted=1124 rejected=968532 objective_after=469197650887.319641 seconds=135.194
+pass 5: accepted=288 rejected=969368 objective_after=469197650765.230225 seconds=135.298
+pass 6: accepted=68 rejected=969588 objective_after=469197650739.783936 seconds=135.203
+pass 7: accepted=22 rejected=969634 objective_after=469197650728.695496 seconds=135.323
+pass 8: accepted=6 rejected=969650 objective_after=469197650727.025879 seconds=135.297
+pass 9: accepted=0 rejected=969656 objective_after=469197650727.025879 seconds=135.299
+build_seconds: witness_init=8.100 scaffold=244.770 optimize=1302.191 graph=64.815 certificates=0.977 total=1620.936
+build_substages: compat_h=0.238 (in scaffold) components=1027.512 (in optimize)
+loaded_from=result/index/phase7/final/gist1m_bgl_random_T4_ell4.idx
+
+--- size/distribution (gist_test_heldout_vector)
+group_size: count=46361 min=1 p50=4 p90=51 p99=1071 max=333907 mean=103.720
+group_components_C_g: count=46361 min=1 p50=4 p90=51 p99=1044 max=18002 mean=62.612
+index_bytes: dictionary=1636952 memberships=19234312 physical_edges=100768183 edge_labels=64434700 certificates=14842908 short_buckets=121536 object_flags=1000000 total_excl_raw=202038591 aux_occurrences=39713460 raw_vectors=3840000000 raw_strings=196941472
+vmhwm_after_build_kb=4282500
+load_seconds=5.09242
+

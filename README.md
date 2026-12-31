@@ -40,6 +40,7 @@ scripts/
   data/                   dataset construction, embeddings, queries and ground truth, index build
   run/                    experiment job scripts, one per experiment of the paper
   report/                 reports as Markdown tables (they only read result files)
+paper_results/            results of the paper: values of every table and figure, benchmark CSVs, per-query files
 ```
 
 ## Requirements
@@ -191,6 +192,19 @@ python3 scripts/report/query_variation.py --mode op; python3 scripts/report/quer
 python3 scripts/report/k.py; python3 scripts/report/breakdown.py; python3 scripts/report/build_cost.py
 python3 scripts/report/ablation.py; python3 scripts/report/sweep.py
 ```
+
+## Results of the paper
+
+`paper_results/` holds the measurements of the paper: the values of every table and figure (`tables/`), all measured
+settings (`points/`), the benchmark CSVs with their manifests (`runs/`) and the per-query latencies of the main comparison
+(`per_query/`). `paper_results/README.md` maps each table and figure to its files, and
+
+```bash
+python3 scripts/report/check_results.py
+```
+
+recomputes the QPS of the main comparison from the per-query files, and the speed-ups of Section 5.2, Table 3 and Table 4
+from the benchmark CSVs.
 
 ## Correctness checks
 

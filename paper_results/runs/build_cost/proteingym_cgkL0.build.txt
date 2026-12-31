@@ -1,0 +1,69 @@
+=== proteingym_s55_cgkL0  dataset=dataset/proteingym
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2ade23b36010780b
+n=533882 dim=480 metric=cosine
+T=4 ell=8 b=5 long_threshold=40
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=6.58035e-05 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=529739 |D_S|=4143 scaffold_edges=6447974 compatible_pairs=6173930
+|U|=3448453 |W|=559961 M=2647747 max_group=632 multi_component_groups=30769 bridges=57886
+|E|=2960964 L_E=6339239 backbone_edges=1374442
+objective_init: good=-12162070.936749 bad=63674.252042 load=2697302236.750000 conn=7687.000000 total=2685211527.065293
+objective_final: good=-4236071.867216 bad=994.141780 load=37758486.250000 conn=57886.000000 total=33581294.524564
+pass 1: accepted=521926 rejected=7813 objective_after=34880582.119842 seconds=113.827
+pass 2: accepted=286170 rejected=243569 objective_after=34014349.286395 seconds=113.037
+pass 3: accepted=185350 rejected=344389 objective_after=33815577.027394 seconds=112.885
+pass 4: accepted=128926 rejected=400813 objective_after=33725335.614740 seconds=113.711
+pass 5: accepted=95655 rejected=434084 objective_after=33673895.742653 seconds=113.546
+pass 6: accepted=73633 rejected=456106 objective_after=33641463.125498 seconds=113.314
+pass 7: accepted=58580 rejected=471159 objective_after=33618735.262045 seconds=113.301
+pass 8: accepted=47326 rejected=482413 objective_after=33602611.281173 seconds=113.162
+pass 9: accepted=38781 rejected=490958 objective_after=33590606.462534 seconds=113.494
+pass 10: accepted=32439 rejected=497300 objective_after=33581294.524564 seconds=113.425
+build_seconds: witness_init=33.936 scaffold=40.570 optimize=1160.481 graph=31.479 certificates=94.925 total=1361.582
+build_substages: compat_h=10.188 (in scaffold) components=213.416 (in optimize)
+loaded_from=result/index/phase6/s55/proteingym_T4_ell8_R20_certs1_knnhnsw.idx
+
+--- size/distribution (proteingym_s55_cgkL0)
+group_size: count=559961 min=1 p50=1 p90=6 p99=73 max=632 mean=4.728
+group_components_C_g: count=559961 min=1 p50=1 p90=1 p99=3 max=61 mean=1.103
+index_bytes: dictionary=30787048 memberships=10590988 physical_edges=78295164 edge_labels=49044676 certificates=11843856 short_buckets=16892 object_flags=533882 total_excl_raw=181112506 aux_occurrences=32388780 raw_vectors=1025053440 raw_strings=926691876
+vmhwm_after_build_kb=2287236
+load_seconds=2.766
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=4 L=434 seed=42 bytes=313923456 build_seconds=0.662
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=6 L=434 seed=42 bytes=313923848 build_seconds=0.599
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=8 L=434 seed=42 bytes=313924240 build_seconds=0.604
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=10 L=434 seed=42 bytes=313924632 build_seconds=0.613
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=12 L=434 seed=42 bytes=313925024 build_seconds=0.618
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=16 L=434 seed=42 bytes=313925808 build_seconds=0.638
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=20 L=434 seed=42 bytes=313926592 build_seconds=0.654
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=24 L=434 seed=42 bytes=313927376 build_seconds=0.670
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=32 L=434 seed=42 bytes=313928944 build_seconds=0.704
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=48 L=434 seed=42 bytes=313932080 build_seconds=0.768
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=64 L=434 seed=42 bytes=313935216 build_seconds=0.831
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=96 L=434 seed=42 bytes=313941488 build_seconds=0.962
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=128 L=434 seed=42 bytes=313947760 build_seconds=1.094
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=192 L=434 seed=42 bytes=313960304 build_seconds=1.356
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=256 L=434 seed=42 bytes=313972848 build_seconds=1.618
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=384 L=434 seed=42 bytes=313997936 build_seconds=2.140
+
+--- cgk_lsh tau=2 r=7 z_max=7 m=512 L=434 seed=42 bytes=314023024 build_seconds=2.662
+

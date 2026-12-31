@@ -1,0 +1,37 @@
+=== sift_s55_pf  dataset=dataset/sift1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=85c6c63775a97f28
+n=1000000 dim=128 metric=l2
+T=3 ell=4 b=4 long_threshold=16
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=221.122 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999752 |D_S|=248 scaffold_edges=13093688 compatible_pairs=447638
+|U|=80012 |W|=65543 M=3958375 max_group=72431 multi_component_groups=48646 bridges=2569529
+|E|=2995688 L_E=4091396 backbone_edges=2914104
+objective_init: good=-668930.097619 bad=2334250.282004 load=147590294660.000000 conn=1795837.000000 total=147593755817.184387
+objective_final: good=-274416.811283 bad=315638.938244 load=19142002428.250000 conn=2569529.000000 total=19144613179.376961
+pass 1: accepted=965270 rejected=34482 objective_after=19664796001.558346 seconds=120.575
+pass 2: accepted=318031 rejected=681721 objective_after=19164693825.859978 seconds=146.410
+pass 3: accepted=124670 rejected=875082 objective_after=19151637036.251335 seconds=145.580
+pass 4: accepted=66055 rejected=933697 objective_after=19149132994.107754 seconds=144.982
+pass 5: accepted=41961 rejected=957791 objective_after=19147683990.928108 seconds=143.410
+pass 6: accepted=29394 rejected=970358 objective_after=19146818019.548038 seconds=143.050
+pass 7: accepted=22509 rejected=977243 objective_after=19146098283.331345 seconds=142.534
+pass 8: accepted=17696 rejected=982056 objective_after=19145545885.633667 seconds=142.395
+pass 9: accepted=14831 rejected=984921 objective_after=19145019003.584332 seconds=142.422
+pass 10: accepted=12123 rejected=987629 objective_after=19144613179.376961 seconds=143.223
+build_seconds: witness_init=2.705 scaffold=48.554 optimize=1484.367 graph=10.171 certificates=1.209 total=1547.079
+build_substages: compat_h=0.174 (in scaffold) components=1215.338 (in optimize)
+loaded_from=result/index/phase6/s55/sift1m_bgl_random_T3_ell4_R20_certs1_knnhnsw.idx
+
+--- size/distribution (sift_s55_pf)
+group_size: count=65543 min=1 p50=3 p90=51 p99=733 max=72431 mean=60.394
+group_components_C_g: count=65543 min=1 p50=3 p90=51 p99=659 max=20346 mean=40.204
+index_bytes: dictionary=2621608 memberships=15833500 physical_edges=82892208 edge_labels=40331096 certificates=11982752 short_buckets=1120 object_flags=1000000 total_excl_raw=154662284 aux_occurrences=33302924 raw_vectors=512000000 raw_strings=196941472
+vmhwm_after_build_kb=987784
+load_seconds=1.04839
+
+--- hnsw_pf M=16 efc=200 file=result/index/phase6/s55/sift1m_bgl_random_hnsw_M16_efc200.bin seconds=39.5485 bytes_excl_vectors=144565180 vmhwm_kb=1789064
+

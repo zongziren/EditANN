@@ -1,0 +1,8 @@
+tag,dataset,n,dim,metric,method,tau,k,budget,ef_search,max_scan_tuples,queries,empty_fq,recall,exact_match,invalid,shortfall,shortfall_queries,warmup,repeats,qps,mean_ms,p50_ms,p95_ms,p99_ms,entry_k,answer_changes,timing_regime,server_version
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x1000,40,1000,300,201,0.973401,293,0,4,3,0,1,229.732,4.352900,4.946776,6.811979,7.270709,-,0,pinned_node0,18.7
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x3000,40,3000,300,201,0.983502,294,0,2,2,0,1,88.482,11.301714,13.103126,17.809744,19.021237,-,0,pinned_node0,18.7
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x10000,40,10000,300,201,0.996970,296,0,0,0,0,1,28.557,35.017082,41.632169,54.822158,56.961806,-,0,pinned_node0,18.7
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x30000,40,30000,300,201,0.996970,296,0,0,0,0,1,9.454,105.778032,128.406264,154.034971,163.940202,-,0,pinned_node0,18.7
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x100000,40,100000,300,201,0.996970,296,0,0,0,0,1,2.657,376.294079,464.041564,528.252962,549.077173,-,0,pinned_node0,18.7
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x300000,40,300000,300,201,0.996970,296,0,0,0,0,1,0.805,1242.608360,1547.947212,1732.119918,1799.442925,-,0,pinned_node0,18.7
+oas_val_noise_reembed_tau6_pg,dataset/oas_turner_1m,1000000,768,cosine,pgvector_hnsw,6,10,40x1000000,40,1000000,300,201,0.996970,296,0,0,0,0,1,0.183,5477.426088,6918.970225,7137.633939,7251.080466,-,0,pinned_node0,18.7

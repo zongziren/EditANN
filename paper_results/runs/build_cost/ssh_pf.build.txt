@@ -1,0 +1,37 @@
+=== ssh_s55_pf  dataset=dataset/loghub_ssh_dn600k
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=ec5547d0fcabc16f
+n=600000 dim=384 metric=cosine
+T=3 ell=9 b=4 long_threshold=36
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00209981 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=598048 |D_S|=1952 scaffold_edges=7764493 compatible_pairs=4748667
+|U|=344470 |W|=118805 M=2392186 max_group=6737 multi_component_groups=25593 bridges=300122
+|E|=3165119 L_E=7922408 backbone_edges=1512487
+objective_init: good=-7578378.995745 bad=5350077.012007 load=48947857655.250000 conn=56943.000000 total=48945686296.266258
+objective_final: good=-5294656.409206 bad=192864.838582 load=1316772924.500000 conn=300122.000000 total=1311971254.929376
+pass 1: accepted=592108 rejected=5940 objective_after=1329580985.682216 seconds=59.684
+pass 2: accepted=280188 rejected=317860 objective_after=1314315533.662897 seconds=43.523
+pass 3: accepted=150531 rejected=447517 objective_after=1312869974.130036 seconds=45.277
+pass 4: accepted=101031 rejected=497017 objective_after=1312484609.069898 seconds=46.551
+pass 5: accepted=74805 rejected=523243 objective_after=1312317441.458860 seconds=46.880
+pass 6: accepted=59215 rejected=538833 objective_after=1312208439.711937 seconds=47.350
+pass 7: accepted=49489 rejected=548559 objective_after=1312125847.380094 seconds=47.390
+pass 8: accepted=41154 rejected=556894 objective_after=1312063653.155060 seconds=47.688
+pass 9: accepted=35751 rejected=562297 objective_after=1312012580.132202 seconds=47.635
+pass 10: accepted=31665 rejected=566383 objective_after=1311971254.929376 seconds=47.859
+build_seconds: witness_init=3.236 scaffold=26.739 optimize=503.398 graph=43.331 certificates=2.157 total=578.930
+build_substages: compat_h=1.517 (in scaffold) components=299.827 (in optimize)
+loaded_from=result/index/phase6/s55/loghub_ssh_dn600k_T3_ell9_R20_certs1_knnhnsw.idx
+
+--- size/distribution (ssh_s55_pf)
+group_size: count=118805 min=1 p50=1 p90=7 p99=274 max=6737 mean=20.135
+group_components_C_g: count=118805 min=1 p50=1 p90=6 p99=42 max=2478 mean=3.526
+index_bytes: dictionary=6275996 memberships=9568744 physical_edges=83927983 edge_labels=57010592 certificates=12660476 short_buckets=8096 object_flags=600000 total_excl_raw=170051887 aux_occurrences=21513636 raw_vectors=921600000 raw_strings=182366608
+vmhwm_after_build_kb=1584776
+load_seconds=1.52686
+
+--- hnsw_pf M=16 efc=200 file=result/index/phase6/s55/loghub_ssh_dn600k_hnsw_M16_efc200.bin seconds=17.4863 bytes_excl_vectors=86733668 vmhwm_kb=2432648
+

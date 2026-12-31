@@ -1,0 +1,39 @@
+=== ssh_skel_build  dataset=dataset/loghub_ssh_dn600k
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=ec5547d0fcabc16f
+n=600000 dim=384 metric=cosine
+T=3 ell=9 b=4 long_threshold=36
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00218421 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=0 alpha=1.2 certificates=1
+|D_L|=598048 |D_S|=1952 scaffold_edges=7823095 compatible_pairs=4743992
+|U|=344470 |W|=43309 M=2392191 max_group=139931 multi_component_groups=19852 bridges=319086
+|E|=1239819 L_E=2348882 backbone_edges=1239819
+objective_init: good=-7223692.043901 bad=2573666.235664 load=78767214269.000000 conn=323545.000000 total=78762887788.191757
+objective_final: good=-6998594.116220 bad=1315022.419438 load=78767381411.000000 conn=319086.000000 total=78762016925.303223
+pass 1: accepted=59103 rejected=538945 objective_after=78762080266.798599 seconds=82.666
+pass 2: accepted=18456 rejected=579592 objective_after=78762021828.985657 seconds=71.231
+pass 3: accepted=5485 rejected=592563 objective_after=78762018912.337997 seconds=70.888
+pass 4: accepted=2064 rejected=595984 objective_after=78762018035.260635 seconds=68.191
+pass 5: accepted=796 rejected=597252 objective_after=78762017560.337204 seconds=74.894
+pass 6: accepted=348 rejected=597700 objective_after=78762017215.987778 seconds=65.482
+pass 7: accepted=172 rejected=597876 objective_after=78762017073.060638 seconds=65.527
+pass 8: accepted=95 rejected=597953 objective_after=78762016973.481949 seconds=65.660
+pass 9: accepted=38 rejected=598010 objective_after=78762016933.982590 seconds=65.552
+pass 10: accepted=16 rejected=598032 objective_after=78762016925.303223 seconds=65.650
+build_seconds: witness_init=10.924 scaffold=30.731 optimize=715.379 graph=5.874 certificates=1.053 total=764.013
+build_substages: compat_h=1.724 (in scaffold) components=482.857 (in optimize)
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (ssh_skel_build)
+group_size: count=43309 min=1 p50=1 p90=20 p99=333 max=139931 mean=55.235
+group_components_C_g: count=43309 min=1 p50=1 p90=18 p99=72 max=1958 mean=8.368
+index_bytes: dictionary=2429884 memberships=9568764 physical_edges=35795483 edge_labels=19314088 certificates=4959276 short_buckets=8096 object_flags=600000 total_excl_raw=72675591 aux_occurrences=20003716 raw_vectors=921600000 raw_strings=182366608
+vmhwm_after_build_kb=2859472
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/loghub_ssh_dn600k_skel.idx.ge.hnsw M=16 efc=200 n_long=598048 main_fingerprint=91ffc06c3f22e07a build_seconds=19.445 bytes_excl_vectors=86450664 file_bytes=1007444680 main_bytes_total=72675591 main_plus_ge_bytes=159126255 main_build_s=764.013 main_plus_ge_build_s=783.458
+

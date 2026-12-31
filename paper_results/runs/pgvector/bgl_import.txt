@@ -1,0 +1,8 @@
+dataset=loghub_bgl_dn1m key=bgl table=t_bgl dim=384 opclass=vector_cosine_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=1000000
+load_seconds=126.862
+vacuum_analyze_seconds=2.61812
+index_build_seconds=43.5086
+table_bytes=1838055424
+index_bytes=1923014656
+server=18.7 pgvector=0.8.7

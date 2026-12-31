@@ -1,0 +1,38 @@
+=== proteingym_test_noise_reembed_tau2_k100_ea  dataset=dataset/proteingym
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2ade23b36010780b
+n=533882 dim=480 metric=cosine
+T=4 ell=8 b=5 long_threshold=40
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=6.54459e-05 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=529739 |D_S|=4143 scaffold_edges=6407593 compatible_pairs=6106152
+|U|=3448453 |W|=461068 M=2648695 max_group=8006 multi_component_groups=15578 bridges=47179
+|E|=3967483 L_E=12991372 backbone_edges=1061260
+objective_init: good=-9015396.624083 bad=8901.933653 load=7211310487.000000 conn=71681.000000 total=7202375673.309570
+objective_final: good=-9090057.489694 bad=8812.426345 load=7211324079.000000 conn=47179.000000 total=7202290012.936650
+pass 1: accepted=30259 rejected=499480 objective_after=7202300419.620951 seconds=137.046
+pass 2: accepted=3676 rejected=526063 objective_after=7202293409.628680 seconds=136.470
+pass 3: accepted=1010 rejected=528729 objective_after=7202291354.590061 seconds=135.551
+pass 4: accepted=323 rejected=529416 objective_after=7202290562.062731 seconds=135.085
+pass 5: accepted=128 rejected=529611 objective_after=7202290123.191048 seconds=134.972
+pass 6: accepted=55 rejected=529684 objective_after=7202290021.324203 seconds=135.175
+pass 7: accepted=11 rejected=529728 objective_after=7202290013.261721 seconds=135.545
+pass 8: accepted=3 rejected=529736 objective_after=7202290012.936650 seconds=135.220
+pass 9: accepted=0 rejected=529739 objective_after=7202290012.936650 seconds=136.011
+build_seconds: witness_init=100.841 scaffold=40.609 optimize=1238.715 graph=103.042 certificates=147.740 total=1631.104
+build_substages: compat_h=10.078 (in scaffold) components=350.187 (in optimize)
+loaded_from=result/index/phase7/final/proteingym_T4_ell8.idx
+count_filter=1
+count_seed_ratio=16
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (proteingym_test_noise_reembed_tau2_k100_ea)
+group_size: count=461068 min=1 p50=1 p90=1 p99=20 max=8006 mean=5.745
+group_components_C_g: count=461068 min=1 p50=1 p90=1 p99=4 max=230 mean=1.102
+index_bytes: dictionary=22637024 memberships=10594780 physical_edges=103458139 edge_labels=83705360 certificates=15869932 short_buckets=16892 object_flags=533882 total_excl_raw=236816009 aux_occurrences=30410920 raw_vectors=1025053440 raw_strings=926691876
+vmhwm_after_build_kb=3324368
+load_seconds=2.75256
+

@@ -1,0 +1,8 @@
+tag,dataset,n,dim,metric,method,tau,k,budget,ef_search,max_scan_tuples,queries,empty_fq,recall,exact_match,invalid,shortfall,shortfall_queries,warmup,repeats,qps,mean_ms,p50_ms,p95_ms,p99_ms,entry_k,answer_changes,timing_regime,server_version
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x1000,40,1000,300,147,0.810509,197,0,99,35,0,1,211.153,4.735893,4.111359,11.881083,14.831586,-,0,pinned_node0,18.7
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x3000,40,3000,300,147,0.856694,206,0,62,21,0,1,78.209,12.786254,12.043582,30.936313,40.676376,-,0,pinned_node0,18.7
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x10000,40,10000,300,147,0.888562,214,0,42,13,0,1,30.331,32.970049,33.235917,85.987746,130.109789,-,0,pinned_node0,18.7
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x30000,40,30000,300,147,0.899020,217,0,35,10,0,1,13.094,76.371535,41.605444,230.191521,260.588542,-,0,pinned_node0,18.7
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x100000,40,100000,300,147,0.902288,218,0,34,9,0,1,4.304,232.353521,41.567675,624.934696,693.942423,-,0,pinned_node0,18.7
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x300000,40,300000,300,147,0.902288,218,0,34,9,0,1,1.456,686.578436,41.403479,1814.473949,2011.216167,-,0,pinned_node0,18.7
+proteingym_val_noise_reembed_tau2_pg,dataset/proteingym,533882,480,cosine,pgvector_hnsw,2,10,40x1000000,40,1000000,300,147,0.902288,218,0,34,9,0,1,1.188,841.914275,41.653404,2231.928329,2453.531095,-,0,pinned_node0,18.7

@@ -1,0 +1,38 @@
+=== gg2_work300  dataset=dataset/gg2_v4l150_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=910e01ca3c5d1e75
+n=1000000 dim=768 metric=cosine
+T=11 ell=10 b=12 long_threshold=120
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0258438 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=12207467 compatible_pairs=9092885
+|U|=709479 |W|=288361 M=11999953 max_group=58610 multi_component_groups=162257 bridges=2065501
+|E|=10984971 L_E=42195792 backbone_edges=6906951
+objective_init: good=-25817762.498705 bad=1646104.651714 load=162796071457.000000 conn=2073120.000000 total=162773972919.153015
+objective_final: good=-25892077.494326 bad=1640402.001423 load=162796110032.000000 conn=2065501.000000 total=162773923857.507111
+pass 1: accepted=13646 rejected=986354 objective_after=162773927412.710815 seconds=263.775
+pass 2: accepted=1752 rejected=998248 objective_after=162773924707.897461 seconds=263.129
+pass 3: accepted=395 rejected=999605 objective_after=162773924117.257965 seconds=263.678
+pass 4: accepted=114 rejected=999886 objective_after=162773923919.970612 seconds=263.194
+pass 5: accepted=36 rejected=999964 objective_after=162773923899.547424 seconds=262.892
+pass 6: accepted=17 rejected=999983 objective_after=162773923882.313019 seconds=263.131
+pass 7: accepted=15 rejected=999985 objective_after=162773923861.263916 seconds=263.495
+pass 8: accepted=5 rejected=999995 objective_after=162773923858.171509 seconds=263.034
+pass 9: accepted=2 rejected=999998 objective_after=162773923857.507111 seconds=263.559
+pass 10: accepted=0 rejected=1000000 objective_after=162773923857.507111 seconds=263.532
+build_seconds: witness_init=62.413 scaffold=138.201 optimize=2806.583 graph=395.677 certificates=23.936 total=3426.955
+build_substages: compat_h=13.701 (in scaffold) components=1675.395 (in optimize)
+loaded_from=result/index/phase7/final/gg2_v4l150_1m_T11_ell10.idx
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (gg2_work300)
+group_size: count=288361 min=1 p50=2 p90=41 p99=682 max=58610 mean=41.614
+group_components_C_g: count=288361 min=1 p50=2 p90=15 p99=117 max=1878 mean=8.163
+index_bytes: dictionary=18035632 memberships=47999812 physical_edges=282624283 edge_labels=256662944 certificates=43939884 short_buckets=960 object_flags=1000000 total_excl_raw=650263515 aux_occurrences=101767220 raw_vectors=3072000000 raw_strings=600000000
+vmhwm_after_build_kb=7493252
+load_seconds=5.04889
+

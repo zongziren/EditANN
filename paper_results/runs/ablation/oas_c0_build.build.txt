@@ -1,0 +1,36 @@
+=== oas_c0_build  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=8 ell=12 b=9 long_threshold=108
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00497121 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=0 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14295437 compatible_pairs=10014266
+|U|=4197220 |W|=961026 M=8999922 max_group=22814 multi_component_groups=337969 bridges=2370935
+|E|=9542726 L_E=31903707 backbone_edges=4757938
+objective_init: good=-27063322.939433 bad=771907.263300 load=32348732370.000000 conn=0.000000 total=32322440954.323868
+objective_final: good=-27690587.400662 bad=628835.029831 load=32348975497.000000 conn=0.000000 total=32321913744.629169
+pass 1: accepted=110696 rejected=889304 objective_after=32321957255.401951 seconds=151.962
+pass 2: accepted=11692 rejected=988308 objective_after=32321925592.876507 seconds=154.104
+pass 3: accepted=2204 rejected=997796 objective_after=32321919458.468136 seconds=154.250
+pass 4: accepted=768 rejected=999232 objective_after=32321916818.697556 seconds=155.389
+pass 5: accepted=303 rejected=999697 objective_after=32321915526.308708 seconds=154.893
+pass 6: accepted=121 rejected=999879 objective_after=32321914974.622330 seconds=155.570
+pass 7: accepted=109 rejected=999891 objective_after=32321914173.684521 seconds=154.893
+pass 8: accepted=38 rejected=999962 objective_after=32321913938.489391 seconds=155.449
+pass 9: accepted=29 rejected=999971 objective_after=32321913822.629730 seconds=154.706
+pass 10: accepted=11 rejected=999989 objective_after=32321913744.629169 seconds=154.765
+build_seconds: witness_init=239.381 scaffold=133.560 optimize=1663.844 graph=301.141 certificates=178.172 total=2516.565
+build_substages: compat_h=36.252 (in scaffold) components=0.000 (in optimize)
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_c0_build)
+group_size: count=961026 min=1 p50=1 p90=9 p99=159 max=22814 mean=9.365
+group_components_C_g: count=961026 min=1 p50=1 p90=5 p99=40 max=1142 mean=3.467
+index_bytes: dictionary=62206064 memberships=35999688 physical_edges=246568158 edge_labels=203956644 certificates=38170904 short_buckets=864 object_flags=1000000 total_excl_raw=587902322 aux_occurrences=91220520 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=11116448
+

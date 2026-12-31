@@ -1,0 +1,138 @@
+=== gist_test_heldout_vector_tau3_T4_ell4_R128_S64_cgkL0  dataset=dataset/gist1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2573c149d94b4f34
+n=1000000 dim=960 metric=l2
+T=4 ell=4 b=5 long_threshold=20
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=1.12889 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=969656 |D_S|=30344 scaffold_edges=14962338 compatible_pairs=1302751
+|U|=80003 |W|=64445 M=4789157 max_group=166958 multi_component_groups=47773 bridges=2944427
+|E|=3421658 L_E=6595661 backbone_edges=2947928
+objective_init: good=-1989757.326091 bad=1229410.672369 load=131929655711.000000 conn=2461830.000000 total=131931357194.346283
+objective_final: good=-1068390.709680 bad=351800.904423 load=51734739991.750000 conn=2944427.000000 total=51736967828.944740
+pass 1: accepted=781593 rejected=188063 objective_after=51833850924.686203 seconds=180.700
+pass 2: accepted=220389 rejected=749267 objective_after=51753376271.507149 seconds=153.843
+pass 3: accepted=88422 rejected=881234 objective_after=51746171847.341728 seconds=155.201
+pass 4: accepted=49101 rejected=920555 objective_after=51742920094.523804 seconds=156.249
+pass 5: accepted=33051 rejected=936605 objective_after=51740922866.951462 seconds=157.011
+pass 6: accepted=24269 rejected=945387 objective_after=51739583105.558136 seconds=157.735
+pass 7: accepted=19597 rejected=950059 objective_after=51738673045.886261 seconds=157.334
+pass 8: accepted=15735 rejected=953921 objective_after=51737897107.489288 seconds=157.937
+pass 9: accepted=13135 rejected=956521 objective_after=51737363421.967468 seconds=157.470
+pass 10: accepted=11204 rejected=958452 objective_after=51736967828.944740 seconds=157.932
+build_seconds: witness_init=2.805 scaffold=272.588 optimize=1694.146 graph=37.947 certificates=1.967 total=2009.540
+build_substages: compat_h=0.304 (in scaffold) components=1374.355 (in optimize)
+loaded_from=result/index/phase5b/full/gist1m_bgl_random_T4_ell4_R20_certs1_knnhnsw.idx
+
+--- size/distribution (gist_test_heldout_vector_tau3_T4_ell4_R128_S64_cgkL0)
+group_size: count=64445 min=1 p50=3 p90=55 p99=943 max=166958 mean=74.314
+group_components_C_g: count=64445 min=1 p50=3 p90=54 p99=808 max=17515 mean=46.689
+index_bytes: dictionary=2070968 memberships=19156628 physical_edges=93541458 edge_labels=53755916 certificates=13686632 short_buckets=121536 object_flags=1000000 total_excl_raw=183333138 aux_occurrences=40075140 raw_vectors=3840000000 raw_strings=196941472
+vmhwm_after_build_kb=4268168
+load_seconds=5.36154
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=4 L=49 seed=42 bytes=588000840 build_seconds=0.906
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=6 L=49 seed=42 bytes=588001232 build_seconds=0.917
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=8 L=49 seed=42 bytes=588001624 build_seconds=0.908
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=10 L=49 seed=42 bytes=588002016 build_seconds=0.898
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=12 L=49 seed=42 bytes=588002408 build_seconds=0.985
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=16 L=49 seed=42 bytes=588003192 build_seconds=1.031
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=20 L=49 seed=42 bytes=588003976 build_seconds=0.992
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=24 L=49 seed=42 bytes=588004760 build_seconds=1.067
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=32 L=49 seed=42 bytes=588006328 build_seconds=1.220
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=48 L=49 seed=42 bytes=588009464 build_seconds=1.492
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=64 L=49 seed=42 bytes=588012600 build_seconds=1.722
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=96 L=49 seed=42 bytes=588018872 build_seconds=2.196
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=128 L=49 seed=42 bytes=588025144 build_seconds=2.657
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=192 L=49 seed=42 bytes=588037688 build_seconds=3.522
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=256 L=49 seed=42 bytes=588050232 build_seconds=4.318
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=384 L=49 seed=42 bytes=588075320 build_seconds=6.030
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=512 L=49 seed=42 bytes=588100408 build_seconds=7.794
+
+=== gist_test_heldout_vector_tau3_T4_ell4_R128_S64_cgkL98  dataset=dataset/gist1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2573c149d94b4f34
+n=1000000 dim=960 metric=l2
+T=4 ell=4 b=5 long_threshold=20
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=1.12889 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=969656 |D_S|=30344 scaffold_edges=14962338 compatible_pairs=1302751
+|U|=80003 |W|=64445 M=4789157 max_group=166958 multi_component_groups=47773 bridges=2944427
+|E|=3421658 L_E=6595661 backbone_edges=2947928
+objective_init: good=-1989757.326091 bad=1229410.672369 load=131929655711.000000 conn=2461830.000000 total=131931357194.346283
+objective_final: good=-1068390.709680 bad=351800.904423 load=51734739991.750000 conn=2944427.000000 total=51736967828.944740
+pass 1: accepted=781593 rejected=188063 objective_after=51833850924.686203 seconds=180.700
+pass 2: accepted=220389 rejected=749267 objective_after=51753376271.507149 seconds=153.843
+pass 3: accepted=88422 rejected=881234 objective_after=51746171847.341728 seconds=155.201
+pass 4: accepted=49101 rejected=920555 objective_after=51742920094.523804 seconds=156.249
+pass 5: accepted=33051 rejected=936605 objective_after=51740922866.951462 seconds=157.011
+pass 6: accepted=24269 rejected=945387 objective_after=51739583105.558136 seconds=157.735
+pass 7: accepted=19597 rejected=950059 objective_after=51738673045.886261 seconds=157.334
+pass 8: accepted=15735 rejected=953921 objective_after=51737897107.489288 seconds=157.937
+pass 9: accepted=13135 rejected=956521 objective_after=51737363421.967468 seconds=157.470
+pass 10: accepted=11204 rejected=958452 objective_after=51736967828.944740 seconds=157.932
+build_seconds: witness_init=2.805 scaffold=272.588 optimize=1694.146 graph=37.947 certificates=1.967 total=2009.540
+build_substages: compat_h=0.304 (in scaffold) components=1374.355 (in optimize)
+loaded_from=result/index/phase5b/full/gist1m_bgl_random_T4_ell4_R20_certs1_knnhnsw.idx
+
+--- size/distribution (gist_test_heldout_vector_tau3_T4_ell4_R128_S64_cgkL98)
+group_size: count=64445 min=1 p50=3 p90=55 p99=943 max=166958 mean=74.314
+group_components_C_g: count=64445 min=1 p50=3 p90=54 p99=808 max=17515 mean=46.689
+index_bytes: dictionary=2070968 memberships=19156628 physical_edges=93541458 edge_labels=53755916 certificates=13686632 short_buckets=121536 object_flags=1000000 total_excl_raw=183333138 aux_occurrences=40075140 raw_vectors=3840000000 raw_strings=196941472
+vmhwm_after_build_kb=4268168
+load_seconds=5.11912
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=4 L=98 seed=42 bytes=588000840 build_seconds=0.895
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=6 L=98 seed=42 bytes=588001232 build_seconds=0.837
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=8 L=98 seed=42 bytes=588001624 build_seconds=0.853
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=10 L=98 seed=42 bytes=588002016 build_seconds=0.857
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=12 L=98 seed=42 bytes=588002408 build_seconds=0.910
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=16 L=98 seed=42 bytes=588003192 build_seconds=0.987
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=20 L=98 seed=42 bytes=588003976 build_seconds=1.020
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=24 L=98 seed=42 bytes=588004760 build_seconds=1.121
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=32 L=98 seed=42 bytes=588006328 build_seconds=1.214
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=48 L=98 seed=42 bytes=588009464 build_seconds=1.434
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=64 L=98 seed=42 bytes=588012600 build_seconds=1.678
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=96 L=98 seed=42 bytes=588018872 build_seconds=2.103
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=128 L=98 seed=42 bytes=588025144 build_seconds=2.560
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=192 L=98 seed=42 bytes=588037688 build_seconds=3.439
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=256 L=98 seed=42 bytes=588050232 build_seconds=4.333
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=384 L=98 seed=42 bytes=588075320 build_seconds=6.100
+
+--- cgk_lsh tau=3 r=7 z_max=7 m=512 L=98 seed=42 bytes=588100408 build_seconds=7.859
+

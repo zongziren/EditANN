@@ -1,0 +1,29 @@
+=== bgl_random_build  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00883842 seed=42
+witness: init=random optimize=0 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11433287 compatible_pairs=3105619
+|U|=914936 |W|=173903 M=2986433 max_group=219369 multi_component_groups=70334 bridges=1304195
+|E|=4438181 L_E=5130642 backbone_edges=2713973
+objective_init: good=-559058.208163 bad=758928.134726 load=24513866635.250000 conn=1304195.000000 total=24515370700.176563
+objective_final: good=-559058.208163 bad=758928.134726 load=24513866635.250000 conn=1304195.000000 total=24515370700.176563
+build_seconds: witness_init=7.294 scaffold=67.001 optimize=9.544 graph=23.357 certificates=2.880 total=110.195
+build_substages: compat_h=1.003 (in scaffold) components=2.713 (in optimize)
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (bgl_random_build)
+group_size: count=173903 min=1 p50=1 p90=10 p99=142 max=219369 mean=17.173
+group_components_C_g: count=173903 min=1 p50=1 p90=8 p99=97 max=6052 mean=8.500
+index_bytes: dictionary=7662048 memberships=11945732 physical_edges=118954533 edge_labels=56028024 certificates=17752724 short_buckets=13184 object_flags=1000000 total_excl_raw=213356245 aux_occurrences=27399820 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=4907404
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase6/s56/loghub_bgl_dn1m_T2_ell6_random.idx.ge.hnsw M=16 efc=200 n_long=996740 main_fingerprint=cf5933137a5bbc5a build_seconds=52.647 bytes_excl_vectors=144093004 file_bytes=1679072700 main_bytes_total=213356245 main_plus_ge_bytes=357449249 main_build_s=110.195 main_plus_ge_build_s=162.843
+

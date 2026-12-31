@@ -1,0 +1,34 @@
+=== sift_ell3_build  dataset=dataset/sift1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=85c6c63775a97f28
+n=1000000 dim=128 metric=l2
+T=3 ell=3 b=4 long_threshold=12
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=221.122 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999756 |D_S|=244 scaffold_edges=13093724 compatible_pairs=447535
+|U|=15666 |W|=11658 M=3960626 max_group=361901 multi_component_groups=9427 bridges=2792330
+|E|=3834799 L_E=6584306 backbone_edges=2560106
+objective_init: good=-410594.329364 bad=1096322.358735 load=325629446195.000000 conn=2794676.000000 total=325632926599.029358
+objective_final: good=-410594.195391 bad=1095075.348160 load=325629438140.000000 conn=2792330.000000 total=325632914951.152771
+pass 1: accepted=3821 rejected=995935 objective_after=325632915147.770630 seconds=84.292
+pass 2: accepted=391 rejected=999365 objective_after=325632914963.767761 seconds=75.100
+pass 3: accepted=28 rejected=999728 objective_after=325632914952.331116 seconds=74.483
+pass 4: accepted=3 rejected=999753 objective_after=325632914951.152771 seconds=74.232
+pass 5: accepted=0 rejected=999756 objective_after=325632914951.152771 seconds=74.202
+build_seconds: witness_init=12.470 scaffold=69.559 optimize=432.752 graph=16.750 certificates=1.330 total=532.950
+build_substages: compat_h=0.367 (in scaffold) components=293.352 (in optimize)
+count_filter=1
+count_seed_ratio=128
+nav_dist=hnswlib (L2SqrSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (sift_ell3_build)
+group_size: count=11658 min=1 p50=14 p90=474 p99=4164 max=361901 mean=339.735
+group_components_C_g: count=11658 min=1 p50=14 p90=470 p99=3916 max=20492 mean=240.521
+index_bytes: dictionary=364232 memberships=15842504 physical_edges=103869983 edge_labels=57015624 certificates=15339196 short_buckets=1072 object_flags=1000000 total_excl_raw=193432611 aux_occurrences=32225352 raw_vectors=512000000 raw_strings=196941472
+vmhwm_after_build_kb=2401276
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/sift1m_bgl_random_ell3.idx.ge.hnsw M=16 efc=200 n_long=999756 main_fingerprint=e627dd30bbe5d9fa build_seconds=44.585 bytes_excl_vectors=144529864 file_bytes=660404056 main_bytes_total=193432611 main_plus_ge_bytes=337962475 main_build_s=532.950 main_plus_ge_build_s=577.535
+

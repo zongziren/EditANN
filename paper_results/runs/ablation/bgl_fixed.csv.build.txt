@@ -1,0 +1,31 @@
+=== bgl_test_heldout_tau1_s56pq_fixed  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00885481 seed=42
+witness: init=fixed optimize=0 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11468093 compatible_pairs=3109980
+|U|=914936 |W|=72615 M=2990211 max_group=337900 multi_component_groups=17431 bridges=353048
+|E|=7110109 L_E=14799258 backbone_edges=1865359
+objective_init: good=-4543928.324578 bad=5606501.413504 load=75981269425.750000 conn=353048.000000 total=75982685046.838928
+objective_final: good=-4543928.324578 bad=5606501.413504 load=75981269425.750000 conn=353048.000000 total=75982685046.838928
+build_seconds: witness_init=4.799 scaffold=67.621 optimize=6.632 graph=107.300 certificates=6.274 total=192.717
+build_substages: compat_h=1.003 (in scaffold) components=2.303 (in optimize)
+loaded_from=result/index/phase6/s56/loghub_bgl_dn1m_T2_ell6_fixed.idx
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (bgl_test_heldout_tau1_s56pq_fixed)
+group_size: count=72615 min=1 p50=1 p90=3 p99=252 max=337900 mean=41.179
+group_components_C_g: count=72615 min=1 p50=1 p90=3 p99=71 max=1825 mean=5.862
+index_bytes: dictionary=3372256 memberships=11960844 physical_edges=185752733 edge_labels=116077912 certificates=28440436 short_buckets=13184 object_flags=1000000 total_excl_raw=346617365 aux_occurrences=25374060 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=3703320
+load_seconds=2.46636
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase6/s56/loghub_bgl_dn1m_T2_ell6_fixed.idx.ge.hnsw M=16 efc=200 n_long=996740 main_fingerprint=ab123e7d88295660 build_seconds=52.796 bytes_excl_vectors=144093140 file_bytes=1679072836 main_bytes_total=346617365 main_plus_ge_bytes=490710505 main_build_s=192.717 main_plus_ge_build_s=245.513
+

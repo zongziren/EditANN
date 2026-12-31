@@ -1,0 +1,39 @@
+=== sift_f0_build  dataset=dataset/sift1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=85c6c63775a97f28
+n=1000000 dim=128 metric=l2
+T=3 ell=4 b=4 long_threshold=16
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=221.122 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=0 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999752 |D_S|=248 scaffold_edges=13093772 compatible_pairs=447671
+|U|=80012 |W|=70887 M=3867596 max_group=174891 multi_component_groups=20992 bridges=1166774
+|E|=2463610 L_E=4270761 backbone_edges=2346758
+objective_init: good=-456335.299220 bad=1196820.083935 load=0.000000 conn=2570739.000000 total=3311223.784715
+objective_final: good=-465937.410445 bad=698594.571211 load=0.000000 conn=1166774.000000 total=1399431.160766
+pass 1: accepted=593557 rejected=406195 objective_after=2088457.492963 seconds=142.807
+pass 2: accepted=423949 rejected=575803 objective_after=1665383.019618 seconds=284.578
+pass 3: accepted=219945 rejected=779807 objective_after=1520742.386101 seconds=329.671
+pass 4: accepted=103258 rejected=896494 objective_after=1464777.117232 seconds=366.470
+pass 5: accepted=52230 rejected=947522 objective_after=1438078.762180 seconds=376.510
+pass 6: accepted=30663 rejected=969089 objective_after=1422007.234735 seconds=348.991
+pass 7: accepted=19420 rejected=980332 objective_after=1411550.842949 seconds=348.399
+pass 8: accepted=11946 rejected=987806 objective_after=1405067.836468 seconds=350.027
+pass 9: accepted=6649 rejected=993103 objective_after=1401324.028433 seconds=381.032
+pass 10: accepted=3213 rejected=996539 objective_after=1399431.160766 seconds=347.098
+build_seconds: witness_init=8.821 scaffold=54.377 optimize=3347.693 graph=12.767 certificates=0.986 total=3424.718
+build_substages: compat_h=0.228 (in scaffold) components=2968.435 (in optimize)
+count_filter=1
+count_seed_ratio=128
+nav_dist=hnswlib (L2SqrSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (sift_f0_build)
+group_size: count=70887 min=1 p50=1 p90=10 p99=264 max=174891 mean=54.560
+group_components_C_g: count=70887 min=1 p50=1 p90=10 p99=225 max=13511 mean=17.460
+index_bytes: dictionary=2749864 memberships=15470384 physical_edges=69590258 edge_labels=36791932 certificates=9854440 short_buckets=1120 object_flags=1000000 total_excl_raw=135457998 aux_occurrences=33409804 raw_vectors=512000000 raw_strings=196941472
+vmhwm_after_build_kb=2218920
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/sift1m_bgl_random_f0.idx.ge.hnsw M=16 efc=200 n_long=999752 main_fingerprint=bc7202b0edd6891e build_seconds=44.550 bytes_excl_vectors=144529372 file_bytes=660401500 main_bytes_total=135457998 main_plus_ge_bytes=279987370 main_build_s=3424.718 main_plus_ge_build_s=3469.267
+

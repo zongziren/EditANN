@@ -1,0 +1,35 @@
+=== oas_lc0.5_build  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=8 ell=12 b=9 long_threshold=108
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00496632 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=0.5 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14290609 compatible_pairs=10020246
+|U|=4197220 |W|=1037208 M=8999921 max_group=22814 multi_component_groups=287358 bridges=2249517
+|E|=9486246 L_E=31943388 backbone_edges=4674083
+objective_init: good=-27065833.749883 bad=771262.003256 load=32348732370.000000 conn=1157020.000000 total=32323594818.253372
+objective_final: good=-27696611.685429 bad=648268.992465 load=32348970339.000000 conn=1124758.500000 total=32323046754.807037
+pass 1: accepted=147969 rejected=852031 objective_after=32323090650.015751 seconds=291.552
+pass 2: accepted=13337 rejected=986663 objective_after=32323057567.795422 seconds=292.515
+pass 3: accepted=2438 rejected=997562 objective_after=32323051026.147385 seconds=293.694
+pass 4: accepted=751 rejected=999249 objective_after=32323048911.331642 seconds=293.297
+pass 5: accepted=303 rejected=999697 objective_after=32323047979.814552 seconds=293.472
+pass 6: accepted=155 rejected=999845 objective_after=32323047416.663170 seconds=291.811
+pass 7: accepted=72 rejected=999928 objective_after=32323046828.893322 seconds=291.341
+pass 8: accepted=12 rejected=999988 objective_after=32323046754.807037 seconds=291.240
+pass 9: accepted=0 rejected=1000000 objective_after=32323046754.807037 seconds=290.212
+build_seconds: witness_init=236.686 scaffold=140.401 optimize=2747.635 graph=302.225 certificates=177.089 total=3604.517
+build_substages: compat_h=36.276 (in scaffold) components=1023.228 (in optimize)
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_lc0.5_build)
+group_size: count=1037208 min=1 p50=1 p90=8 p99=149 max=22814 mean=8.677
+group_components_C_g: count=1037208 min=1 p50=1 p90=5 p99=37 max=1149 mean=3.169
+index_bytes: dictionary=66472256 memberships=35999684 physical_edges=245156158 edge_labels=203663528 certificates=37944984 short_buckets=864 object_flags=1000000 total_excl_raw=590237474 aux_occurrences=92744160 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=11133760
+

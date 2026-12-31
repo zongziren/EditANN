@@ -1,0 +1,8 @@
+tag,dataset,n,dim,metric,method,tau,k,budget,ef_search,max_scan_tuples,queries,empty_fq,recall,exact_match,invalid,shortfall,shortfall_queries,warmup,repeats,qps,mean_ms,p50_ms,p95_ms,p99_ms,entry_k,answer_changes,timing_regime,server_version
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x1000,40,1000,300,87,0.772144,219,0,301,47,0,1,691.184,1.446793,0.699954,3.642708,4.198896,-,0,pinned_node0,18.7
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x3000,40,3000,300,87,0.784507,222,0,283,45,0,1,253.776,3.940480,0.765026,12.071186,19.910054,-,0,pinned_node0,18.7
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x10000,40,10000,300,87,0.797574,226,0,265,42,0,1,91.852,10.887105,0.776445,36.599792,43.633100,-,0,pinned_node0,18.7
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x30000,40,30000,300,87,0.801095,227,0,254,41,0,1,29.728,33.638662,0.821387,121.515414,128.647608,-,0,pinned_node0,18.7
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x100000,40,100000,300,87,0.830673,228,0,209,37,0,1,8.583,116.505537,0.819131,418.988891,446.455673,-,0,pinned_node0,18.7
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x300000,40,300000,300,87,0.857277,236,0,188,27,0,1,2.648,377.674308,0.830178,1372.695193,1408.298549,-,0,pinned_node0,18.7
+ssh_val_noise_tau2_pg,dataset/loghub_ssh_dn600k,600000,384,cosine,pgvector_hnsw,2,10,40x1000000,40,1000000,300,87,0.868858,240,0,177,23,0,1,1.490,671.023410,0.821816,2450.177304,2544.263533,-,0,pinned_node0,18.7

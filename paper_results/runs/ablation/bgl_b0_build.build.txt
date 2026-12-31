@@ -1,0 +1,34 @@
+=== bgl_b0_build  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00882959 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=0 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11425694 compatible_pairs=3103809
+|U|=914936 |W|=245068 M=2908221 max_group=302058 multi_component_groups=78850 bridges=755560
+|E|=6017183 L_E=10247258 backbone_edges=1886420
+objective_init: good=-3353385.187003 bad=0.000000 load=244535195473.000000 conn=785863.000000 total=244532627950.812988
+objective_final: good=-3355476.912267 bad=0.000000 load=244535196799.000000 conn=755560.000000 total=244532596882.087738
+pass 1: accepted=22616 rejected=974124 objective_after=244532597203.577820 seconds=62.669
+pass 2: accepted=144 rejected=996596 objective_after=244532596914.760681 seconds=64.167
+pass 3: accepted=19 rejected=996721 objective_after=244532596896.444214 seconds=64.627
+pass 4: accepted=6 rejected=996734 objective_after=244532596882.087738 seconds=64.630
+pass 5: accepted=0 rejected=996740 objective_after=244532596882.087738 seconds=64.580
+build_seconds: witness_init=13.127 scaffold=115.957 optimize=341.331 graph=69.036 certificates=3.050 total=542.636
+build_substages: compat_h=1.745 (in scaffold) components=205.518 (in optimize)
+count_filter=1
+count_seed_ratio=32
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (bgl_b0_build)
+group_size: count=245068 min=1 p50=1 p90=8 p99=90 max=302058 mean=11.867
+group_components_C_g: count=245068 min=1 p50=1 p90=6 p99=40 max=1825 mean=4.083
+index_bytes: dictionary=9939328 memberships=11632884 physical_edges=158429583 edge_labels=89126504 certificates=24068732 short_buckets=13184 object_flags=1000000 total_excl_raw=294210215 aux_occurrences=28823120 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=5198452
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/loghub_bgl_dn1m_b0.idx.ge.hnsw M=16 efc=200 n_long=996740 main_fingerprint=2799e28f9837f7c5 build_seconds=52.887 bytes_excl_vectors=144093004 file_bytes=1679072700 main_bytes_total=294210215 main_plus_ge_bytes=438303219 main_build_s=542.636 main_plus_ge_build_s=595.523
+

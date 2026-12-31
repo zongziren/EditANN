@@ -1,0 +1,35 @@
+=== uniprot_s55_base0  dataset=dataset/uniparc_ecoli_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=6ffdc1499a2dad8d
+n=999016 dim=384 metric=cosine
+T=10 ell=9 b=11 long_threshold=99
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.0294663 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999016 |D_S|=0 scaffold_edges=12494622 compatible_pairs=6891515
+|U|=16311009 |W|=3132633 M=10988170 max_group=83 multi_component_groups=308103 bridges=545276
+|E|=4842823 L_E=19645709 backbone_edges=2871228
+objective_init: good=-29574741.115249 bad=7311389.572154 load=1044151855.250000 conn=840045.000000 total=1022728548.706905
+objective_final: good=-14079044.009862 bad=300620.794120 load=28378361.000000 conn=545276.000000 total=15145213.784257
+pass 1: accepted=970577 rejected=28439 objective_after=18318667.421163 seconds=284.175
+pass 2: accepted=721379 rejected=277637 objective_after=16107565.326578 seconds=265.163
+pass 3: accepted=518097 rejected=480919 objective_after=15606899.675724 seconds=270.008
+pass 4: accepted=358819 rejected=640197 objective_after=15395123.230433 seconds=273.157
+pass 5: accepted=244448 rejected=754568 objective_after=15287542.340494 seconds=275.123
+pass 6: accepted=165695 rejected=833321 objective_after=15227045.466256 seconds=276.758
+pass 7: accepted=111449 rejected=887567 objective_after=15191182.895517 seconds=276.327
+pass 8: accepted=76070 rejected=922946 objective_after=15169101.316730 seconds=277.743
+pass 9: accepted=52229 rejected=946787 objective_after=15154565.779495 seconds=278.122
+pass 10: accepted=35635 rejected=963381 objective_after=15145213.784257 seconds=277.573
+build_seconds: witness_init=134.099 scaffold=66.884 optimize=2880.419 graph=66.710 certificates=94.171 total=3243.984
+build_substages: compat_h=25.160 (in scaffold) components=470.229 (in optimize)
+loaded_from=result/index/phase6/s55/uniparc_ecoli_1m_T10_ell9_R20_certs1_knnhnsw.idx
+
+--- size/distribution (uniprot_s55_base0)
+group_size: count=3132633 min=1 p50=1 p90=10 p99=22 max=83 mean=3.508
+group_components_C_g: count=3132633 min=1 p50=1 p90=1 p99=4 max=27 mean=1.174
+index_bytes: dictionary=171390284 memberships=43952680 physical_edges=129062711 edge_labels=117325428 certificates=19371292 short_buckets=792 object_flags=999016 total_excl_raw=482102203 aux_occurrences=150566068 raw_vectors=1534488576 raw_strings=1617355484
+vmhwm_after_build_kb=4447484
+load_seconds=6.31343
+

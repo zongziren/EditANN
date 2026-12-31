@@ -1,0 +1,30 @@
+=== sift_p1_build  dataset=dataset/sift1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=85c6c63775a97f28
+n=1000000 dim=128 metric=l2
+T=3 ell=4 b=4 long_threshold=16
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=221.122 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=1 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=999752 |D_S|=248 scaffold_edges=13093702 compatible_pairs=447641
+|U|=80012 |W|=47178 M=3992536 max_group=361901 multi_component_groups=32271 bridges=2564461
+|E|=3557404 L_E=5874436 backbone_edges=2610598
+objective_init: good=-456313.778874 bad=1196812.314165 load=381426789303.000000 conn=2570637.000000 total=381430100438.535278
+objective_final: good=-408991.347348 bad=893931.876246 load=381426760440.000000 conn=2564461.000000 total=381429809841.528870
+pass 1: accepted=168832 rejected=830920 objective_after=381429809841.528870 seconds=112.964
+build_seconds: witness_init=8.039 scaffold=48.535 optimize=133.604 graph=14.494 certificates=0.912 total=205.653
+build_substages: compat_h=0.174 (in scaffold) components=96.020 (in optimize)
+count_filter=1
+count_seed_ratio=128
+nav_dist=hnswlib (L2SqrSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (sift_p1_build)
+group_size: count=47178 min=1 p50=4 p90=49 p99=836 max=361901 mean=84.627
+group_components_C_g: count=47178 min=1 p50=4 p90=49 p99=827 max=20339 mean=55.357
+index_bytes: dictionary=1656560 memberships=15970144 physical_edges=96935108 edge_labels=51956984 certificates=14229616 short_buckets=1120 object_flags=1000000 total_excl_raw=181749532 aux_occurrences=32935624 raw_vectors=512000000 raw_strings=196941472
+vmhwm_after_build_kb=2386400
+
+--- ge_entry (EditANN-GE sidecar) file=result/index/phase7/var/sift1m_bgl_random_p1.idx.ge.hnsw M=16 efc=200 n_long=999752 main_fingerprint=7342d71f92d0ffc7 build_seconds=39.476 bytes_excl_vectors=144529508 file_bytes=660401636 main_bytes_total=181749532 main_plus_ge_bytes=326279040 main_build_s=205.653 main_plus_ge_build_s=245.129
+

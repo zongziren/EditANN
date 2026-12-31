@@ -1,0 +1,38 @@
+=== bgl_test_heldout_tau1_s56pq_orig  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00884044 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11496740 compatible_pairs=3124756
+|U|=914936 |W|=246015 M=2908206 max_group=207769 multi_component_groups=79391 bridges=761281
+|E|=4486363 L_E=7943968 backbone_edges=1882580
+objective_init: good=-3380295.264386 bad=2423236.203204 load=244535195473.000000 conn=786042.000000 total=244535024455.938812
+objective_final: good=-3275288.845744 bad=1337803.366360 load=244535198425.000000 conn=761281.000000 total=244534022220.520630
+pass 1: accepted=240562 rejected=756178 objective_after=244534155998.025574 seconds=61.872
+pass 2: accepted=69290 rejected=927450 objective_after=244534056651.795990 seconds=66.775
+pass 3: accepted=22393 rejected=974347 objective_after=244534036967.632965 seconds=69.085
+pass 4: accepted=8937 rejected=987803 objective_after=244534029738.968597 seconds=69.080
+pass 5: accepted=4028 rejected=992712 objective_after=244534026143.962860 seconds=69.246
+pass 6: accepted=1998 rejected=994742 objective_after=244534024324.321655 seconds=69.208
+pass 7: accepted=1049 rejected=995691 objective_after=244534023278.154388 seconds=68.951
+pass 8: accepted=563 rejected=996177 objective_after=244534022718.826782 seconds=69.116
+pass 9: accepted=312 rejected=996428 objective_after=244534022370.533844 seconds=69.318
+pass 10: accepted=166 rejected=996574 objective_after=244534022220.520630 seconds=68.977
+build_seconds: witness_init=12.637 scaffold=60.466 optimize=717.206 graph=43.812 certificates=1.975 total=836.225
+build_substages: compat_h=0.852 (in scaffold) components=444.242 (in optimize)
+loaded_from=result/index/phase7/final/loghub_bgl_dn1m_T2_ell6.idx
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann_orig
+
+--- size/distribution (bgl_test_heldout_tau1_s56pq_orig)
+group_size: count=246015 min=1 p50=1 p90=8 p99=96 max=207769 mean=11.821
+group_components_C_g: count=246015 min=1 p50=1 p90=6 p99=41 max=1820 mean=4.094
+index_bytes: dictionary=9969632 memberships=11632824 physical_edges=120159083 edge_labels=67666784 certificates=17945452 short_buckets=13184 object_flags=1000000 total_excl_raw=228386959 aux_occurrences=28842060 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=3629192
+load_seconds=2.4726
+

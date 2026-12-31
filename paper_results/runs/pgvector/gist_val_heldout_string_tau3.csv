@@ -1,0 +1,8 @@
+tag,dataset,n,dim,metric,method,tau,k,budget,ef_search,max_scan_tuples,queries,empty_fq,recall,exact_match,invalid,shortfall,shortfall_queries,warmup,repeats,qps,mean_ms,p50_ms,p95_ms,p99_ms,entry_k,answer_changes,timing_regime,server_version
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x1000,40,1000,300,6,0.368027,16,0,933,120,0,1,430.917,2.320632,2.308499,3.409906,3.978753,-,0,pinned_node0,18.7
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x3000,40,3000,300,6,0.530612,31,0,630,87,0,1,189.570,5.275097,4.722106,7.970461,8.731210,-,0,pinned_node0,18.7
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x10000,40,10000,300,6,0.667007,56,0,389,51,0,1,81.258,12.306518,11.351332,24.288783,27.893835,-,0,pinned_node0,18.7
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x30000,40,30000,300,6,0.758503,81,0,260,37,0,1,36.797,27.176069,11.654599,74.171080,85.552087,-,0,pinned_node0,18.7
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x100000,40,100000,300,6,0.827017,110,0,136,22,0,1,14.745,67.818038,12.295030,270.848179,318.100581,-,0,pinned_node0,18.7
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x300000,40,300000,300,6,0.862331,130,0,65,12,0,1,6.787,147.339467,11.719757,938.580782,1108.770644,-,0,pinned_node0,18.7
+gist_val_heldout_string_tau3_pg,dataset/gist1m_bgl_random,1000000,960,l2,pgvector_hnsw,3,10,40x1000000,40,1000000,300,6,0.891837,146,0,0,0,0,1,2.497,400.459072,11.738088,3640.810815,6156.727232,-,0,pinned_node0,18.7

@@ -1,0 +1,37 @@
+=== bgl_s55_edpre  dataset=dataset/loghub_bgl_dn1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=3420fbc50de0c216
+n=1000000 dim=384 metric=cosine
+T=2 ell=6 b=3 long_threshold=18
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00886291 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=996740 |D_S|=3260 scaffold_edges=11435393 compatible_pairs=3103139
+|U|=914936 |W|=304250 M=2947353 max_group=82967 multi_component_groups=94003 bridges=782800
+|E|=3198796 L_E=5407326 backbone_edges=1920581
+objective_init: good=-4541379.628928 bad=5588443.437054 load=75981269425.750000 conn=353330.000000 total=75982669819.558121
+objective_final: good=-2576197.693747 bad=347917.006011 load=14132176230.750000 conn=782800.000000 total=14130730750.062263
+pass 1: accepted=976677 rejected=20063 objective_after=14149523598.891573 seconds=61.126
+pass 2: accepted=243094 rejected=753646 objective_after=14134789745.743418 seconds=59.725
+pass 3: accepted=112020 rejected=884720 objective_after=14132880787.771559 seconds=61.447
+pass 4: accepted=71559 rejected=925181 objective_after=14132039150.569376 seconds=61.775
+pass 5: accepted=51542 rejected=945198 objective_after=14131587527.098768 seconds=62.212
+pass 6: accepted=40004 rejected=956736 objective_after=14131300442.333994 seconds=62.105
+pass 7: accepted=32302 rejected=964438 objective_after=14131092179.634607 seconds=62.172
+pass 8: accepted=27644 rejected=969096 objective_after=14130932443.676470 seconds=62.198
+pass 9: accepted=23441 rejected=973299 objective_after=14130814573.532564 seconds=62.338
+pass 10: accepted=20211 rejected=976529 objective_after=14130730750.062263 seconds=62.351
+build_seconds: witness_init=4.456 scaffold=60.525 optimize=655.650 graph=22.014 certificates=1.446 total=744.233
+build_substages: compat_h=0.847 (in scaffold) components=396.080 (in optimize)
+loaded_from=result/index/phase6/s55/loghub_bgl_dn1m_T2_ell6_R20_certs1_knnhnsw.idx
+
+--- size/distribution (bgl_s55_edpre)
+group_size: count=304250 min=1 p50=1 p90=7 p99=102 max=82967 mean=9.687
+group_components_C_g: count=304250 min=1 p50=1 p90=5 p99=44 max=1789 mean=3.573
+index_bytes: dictionary=13930304 memberships=11789412 physical_edges=87969908 edge_labels=47219680 certificates=12795184 short_buckets=13184 object_flags=1000000 total_excl_raw=174717672 aux_occurrences=30006760 raw_vectors=1536000000 raw_strings=236290556
+vmhwm_after_build_kb=2088576
+load_seconds=2.42169
+
+--- ed_pre tau=1 keys=278197 postings=1999594 bytes=62704180 build_seconds=0.459199
+

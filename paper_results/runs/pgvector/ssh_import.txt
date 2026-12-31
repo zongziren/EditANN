@@ -1,0 +1,8 @@
+dataset=loghub_ssh_dn600k key=ssh table=t_ssh dim=384 opclass=vector_cosine_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=600000
+load_seconds=75.9564
+vacuum_analyze_seconds=2.02577
+index_build_seconds=24.3842
+table_bytes=1226153984
+index_bytes=1142497280
+server=18.7 pgvector=0.8.7

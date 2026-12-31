@@ -1,0 +1,37 @@
+=== gist_s55_edpre  dataset=dataset/gist1m_bgl_random
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=2573c149d94b4f34
+n=1000000 dim=960 metric=l2
+T=4 ell=4 b=5 long_threshold=20
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=1.12887 seed=42
+witness: init=fixed optimize=1 lambda_g=1 lambda_b=1 lambda_f=0.25 lambda_c=1 passes=10 seed=42
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=969656 |D_S|=30344 scaffold_edges=14962195 compatible_pairs=1302636
+|U|=80003 |W|=64442 M=4789301 max_group=166959 multi_component_groups=47770 bridges=2944043
+|E|=3421316 L_E=6595741 backbone_edges=2948409
+objective_init: good=-1989855.654271 bad=1229193.704058 load=131929655711.000000 conn=2461411.000000 total=131931356460.049789
+objective_final: good=-1068506.905720 bad=351984.607582 load=51734804202.750000 conn=2944043.000000 total=51737031723.451859
+pass 1: accepted=781681 rejected=187975 objective_after=51833972641.989807 seconds=176.500
+pass 2: accepted=220201 rejected=749455 objective_after=51753493903.937645 seconds=149.117
+pass 3: accepted=88195 rejected=881461 objective_after=51746260077.207573 seconds=151.055
+pass 4: accepted=48988 rejected=920668 objective_after=51742932179.514519 seconds=151.588
+pass 5: accepted=33025 rejected=936631 objective_after=51740972736.537842 seconds=151.994
+pass 6: accepted=23712 rejected=945944 objective_after=51739694472.157280 seconds=152.449
+pass 7: accepted=19489 rejected=950167 objective_after=51738697263.257690 seconds=152.567
+pass 8: accepted=15594 rejected=954062 objective_after=51737996138.274696 seconds=152.895
+pass 9: accepted=13043 rejected=956613 objective_after=51737509936.852509 seconds=153.366
+pass 10: accepted=11416 rejected=958240 objective_after=51737031723.451859 seconds=153.498
+build_seconds: witness_init=2.765 scaffold=244.492 optimize=1645.654 graph=37.258 certificates=1.416 total=1932.005
+build_substages: compat_h=0.238 (in scaffold) components=1339.612 (in optimize)
+loaded_from=result/index/phase6/s55/gist1m_bgl_random_T4_ell4_R20_certs1_knnhnsw.idx
+
+--- size/distribution (gist_s55_edpre)
+group_size: count=64442 min=1 p50=3 p90=55 p99=942 max=166959 mean=74.320
+group_components_C_g: count=64442 min=1 p50=3 p90=55 p99=807 max=17661 mean=46.685
+index_bytes: dictionary=2070896 memberships=19157204 physical_edges=93532908 edge_labels=53753500 certificates=13685264 short_buckets=121536 object_flags=1000000 total_excl_raw=183321308 aux_occurrences=40075080 raw_vectors=3840000000 raw_strings=196941472
+vmhwm_after_build_kb=4264584
+load_seconds=5.07589
+
+--- ed_pre tau=3 keys=155872 postings=3999284 bytes=31692760 build_seconds=0.425994
+

@@ -1,0 +1,38 @@
+=== oas_test_noise_reembed_tau6_sweeppq_T9  dataset=dataset/oas_turner_1m
+software_version=editann 2.1.0
+compiler=11.4.0
+dataset_fingerprint=9e778569fec87b5e
+n=1000000 dim=768 metric=cosine
+T=9 ell=12 b=10 long_threshold=120
+scaffold: knn=16 method=hnsw (requested hnsw) nsw_M=16 ef_c=100 ef_s=100 beta=0.00498408 seed=42
+witness: init=freq optimize=1 lambda_g=1 lambda_b=1 lambda_f=1 lambda_c=1 passes=10 seed=42 load=df
+graph: R=20 alpha=1.2 certificates=1
+|D_L|=1000000 |D_S|=0 scaffold_edges=14302000 compatible_pairs=10497584
+|U|=4197220 |W|=1046315 M=9999920 max_group=26538 multi_component_groups=287022 bridges=2431354
+|E|=10071753 L_E=36896828 backbone_edges=5088074
+objective_init: good=-31037860.030628 bad=675546.567751 load=48415550297.000000 conn=2535030.000000 total=48387723013.537125
+objective_final: good=-31695168.534909 bad=605975.032536 load=48415810328.000000 conn=2431354.000000 total=48387152488.497627
+pass 1: accepted=132228 rejected=867772 objective_after=48387201873.963158 seconds=318.614
+pass 2: accepted=13473 rejected=986527 objective_after=48387167885.385269 seconds=320.843
+pass 3: accepted=2723 rejected=997277 objective_after=48387160143.473267 seconds=321.746
+pass 4: accepted=985 rejected=999015 objective_after=48387156896.619522 seconds=320.782
+pass 5: accepted=471 rejected=999529 objective_after=48387155140.598946 seconds=320.307
+pass 6: accepted=284 rejected=999716 objective_after=48387153193.946236 seconds=359.432
+pass 7: accepted=98 rejected=999902 objective_after=48387152780.120018 seconds=320.108
+pass 8: accepted=52 rejected=999948 objective_after=48387152546.825813 seconds=319.309
+pass 9: accepted=24 rejected=999976 objective_after=48387152493.590393 seconds=320.697
+pass 10: accepted=5 rejected=999995 objective_after=48387152488.497627 seconds=320.534
+build_seconds: witness_init=187.956 scaffold=139.037 optimize=3385.832 graph=352.425 certificates=182.947 total=4248.709
+build_substages: compat_h=42.583 (in scaffold) components=1352.220 (in optimize)
+loaded_from=result/index/phase7/var/oas_turner_1m_T9.idx
+count_filter=1
+nav_dist=hnswlib (InnerProductDistanceSIMD16Ext [sse])
+editann_label=editann
+
+--- size/distribution (oas_test_noise_reembed_tau6_sweeppq_T9)
+group_size: count=1046315 min=1 p50=1 p90=8 p99=161 max=26538 mean=9.557
+group_components_C_g: count=1046315 min=1 p50=1 p90=5 p99=40 max=1225 mean=3.324
+index_bytes: dictionary=66982248 memberships=39999680 physical_edges=259793833 edge_labels=228161344 certificates=40287012 short_buckets=960 object_flags=1000000 total_excl_raw=636225077 aux_occurrences=100926300 raw_vectors=3072000000 raw_strings=1471657092
+vmhwm_after_build_kb=8497788
+load_seconds=6.58945
+

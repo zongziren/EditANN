@@ -1,0 +1,8 @@
+dataset=proteingym key=proteingym table=t_proteingym dim=480 opclass=vector_cosine_ops m=16 ef_construction=64 parallel_maintenance_workers=31
+rows=533882
+load_seconds=85.5171
+vacuum_analyze_seconds=1.24476
+index_build_seconds=26.5731
+table_bytes=1396998144
+index_bytes=1452253184
+server=18.7 pgvector=0.8.7
