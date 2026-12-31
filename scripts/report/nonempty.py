@@ -16,6 +16,8 @@ they are.
 Same query set: when a baseline of a main-comparison cell ran on the first n < 1000 test queries, the EditANN
 rows of that cell (parts ea and eadn) restricted to the same n queries are written to <cell>_eaq<n>.csv, and
 report/main.py uses them for that baseline's speed-up.
+In these files recall, QPS, latency, queries and empty_fq are over the n queries; the work counters are still means
+over all queries of the run (part eaw has the counters of the first n queries).
 Usage: python3 scripts/report/nonempty.py
 """
 import csv
@@ -83,7 +85,10 @@ def recompute(rows, idx, n=None):
         r["mean_ms"] = f"{lat / len(sel):.4f}" if sel else "0"
         if n is not None:
             r["recall"] = f"{sum(qs[q][1] for q in sel) / len(sel):.6f}" if sel else "0"
-            r["queries"] = str(n)
+            some = [q for q in qs if q < n]
+            tot = sum(qs[q][0] for q in some)
+            r["queries"], r["empty_fq"] = str(len(some)), str(len(some) - len(sel))
+            r["qps_all"], r["mean_ms_all"] = f"{1000.0 * len(some) / tot:.3f}", f"{tot / len(some):.4f}"
         out.append(r)
     return out
 
